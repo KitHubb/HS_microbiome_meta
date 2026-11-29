@@ -1,0 +1,5 @@
+study_id	lesion_status_quality	n_matched_subject_site_pairs	n_matched_subjects	included	reason
+Schneider_2020	clear	20	11	TRUE	Clear HSL/HSN labels with at least three matched subjects
+Naik_2020	unclear	0	0	FALSE	Public metadata do not distinguish lesional from non-lesional HS skin
+Lam_2021	clear	3	3	TRUE	Clear HSL/HSN labels with at least three matched subjects
+McCarthy_2022	clear but insufficient/unmatched HSN	0	0	FALSE	Only two HSN samples; anatomical site is not recovered, so no valid subject-site pairs

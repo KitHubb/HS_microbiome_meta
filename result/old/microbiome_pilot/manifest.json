@@ -1,0 +1,14 @@
+{
+  "samples": 226,
+  "subjects": 94,
+  "genera_nonzero": 1105,
+  "rarefaction_depth": 2180,
+  "seed": 42,
+  "scope": "Genus-level descriptive pilot; no disease hypothesis tests",
+  "reference": "https://github.com/KitHubb/Swab_comparison/tree/da1c7adad7c56ddc94f3b665fa1a5d4d35440ae6",
+  "validation": "Relative-abundance input match; integer subsampling; independent Shannon/Simpson; composition sums; distance and coordinates checks passed",
+  "input_md5": {
+    "D:/KSY/Project/기타/HS_meta_analysis/05_ppt/04_final_tables/combined_primary_genus_counts_union.tsv": "7cc1fb68f9a949bfcc53cb60a5b01258",
+    "D:/KSY/Project/기타/HS_meta_analysis/05_ppt/04_final_tables/combined_primary_sample_metadata.tsv": "5210aa0c16cca1e4826e35b2dac53c5f"
+  }
+}

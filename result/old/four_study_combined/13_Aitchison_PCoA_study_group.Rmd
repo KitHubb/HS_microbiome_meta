@@ -1,0 +1,175 @@
+---
+title: "HS microbiome: CLR 기반 Aitchison PCoA"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    self_contained: true
+---
+
+## 목적
+
+동일한 보정 전 CLR 기반 Aitchison PCoA를 두 가지 미학 매핑으로 확인한다.
+
+1. 색과 95% ellipse는 연구, 점 모양은 임상 그룹으로 표시한다.
+2. 색과 95% ellipse는 임상 그룹, 점 모양은 연구로 표시한다.
+
+```{r setup, include=FALSE}
+if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", "Korean_Korea.utf8")
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.align = "center")
+
+suppressPackageStartupMessages({
+  library(data.table)
+  library(dplyr)
+  library(ggplot2)
+  library(patchwork)
+})
+
+rmd_path <- normalizePath(knitr::current_input(dir = TRUE), winslash = "/")
+out_dir <- dirname(rmd_path)
+```
+
+## 데이터 로드와 Aitchison PCoA
+
+genus count에 pseudocount 0.5를 적용해 CLR 변환한 기존 core-4 행렬을 사용한다. CLR 공간의 Euclidean distance는 Aitchison distance이며, 이 거리행렬에 PCoA를 적용한다.
+
+```{r prepare-data}
+md <- fread(file.path(out_dir, "combined_primary_sample_metadata.tsv"), data.table = FALSE)
+
+md$model_group <- factor(md$model_group, levels = c("HC", "HS_case"))
+md$study_id <- factor(
+  md$study_id,
+  levels = c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022"),
+  labels = c("Schneider", "Naik", "Lam", "McCarthy")
+)
+
+clr_file <- file.path(out_dir, "combined_primary_genus_clr_core4.tsv")
+clr_table <- fread(clr_file, data.table = FALSE, check.names = FALSE)
+stopifnot(identical(clr_table$sample_uid, md$sample_uid))
+
+clr_matrix <- t(as.matrix(clr_table[, setdiff(names(clr_table), "sample_uid"), drop = FALSE]))
+colnames(clr_matrix) <- clr_table$sample_uid
+
+aitchison_distance <- dist(t(clr_matrix), method = "euclidean")
+pcoa_fit <- cmdscale(aitchison_distance, k = 2, eig = TRUE, add = TRUE)
+
+positive_eigenvalues <- pcoa_fit$eig[pcoa_fit$eig > 0]
+axis_percent <- 100 * pcoa_fit$eig[1:2] / sum(positive_eigenvalues)
+
+scores <- as.data.frame(pcoa_fit$points[, 1:2, drop = FALSE])
+names(scores) <- c("PCoA1", "PCoA2")
+scores$sample_uid <- rownames(scores)
+scores <- scores |>
+  left_join(md |> select(sample_uid, model_group, study_id), by = "sample_uid")
+
+stopifnot(!anyNA(scores$model_group), !anyNA(scores$study_id))
+
+scores |>
+  count(study_id, model_group) |>
+  knitr::kable(caption = "연구 및 임상 그룹별 표본 수")
+```
+
+## 시각화
+
+```{r plot-functions}
+study_colors <- c(
+  Schneider = "#1B9E77",
+  Naik = "#D95F02",
+  Lam = "#7570B3",
+  McCarthy = "#E7298A"
+)
+group_colors <- c(HC = "#2C7FB8", HS_case = "#D95F0E")
+group_labels <- c(HC = "Healthy control", HS_case = "HS case")
+group_shapes <- c(HC = 16, HS_case = 17)
+study_shapes <- c(Schneider = 16, Naik = 17, Lam = 15, McCarthy = 18)
+
+base_theme <- theme_classic(base_size = 13) +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10, color = "black"),
+    legend.title = element_text(size = 9.5, face = "bold"),
+    legend.text = element_text(size = 8.5),
+    legend.key.height = unit(0.72, "lines"),
+    plot.tag = element_text(size = 15, face = "bold"),
+    plot.margin = margin(4, 4, 4, 4)
+  )
+
+p_study <- ggplot(scores, aes(PCoA1, PCoA2)) +
+  stat_ellipse(
+    aes(group = study_id, fill = study_id),
+    geom = "polygon", type = "norm", level = 0.95,
+    alpha = 0.10, color = NA, show.legend = FALSE
+  ) +
+  stat_ellipse(
+    aes(group = study_id, color = study_id),
+    type = "norm", level = 0.95,
+    linewidth = 0.8, alpha = 0.9, show.legend = FALSE
+  ) +
+  geom_point(
+    aes(color = study_id, shape = model_group),
+    size = 2.1, alpha = 0.78, stroke = 0.55
+  ) +
+  scale_color_manual(values = study_colors, drop = FALSE) +
+  scale_fill_manual(values = study_colors, drop = FALSE) +
+  scale_shape_manual(values = group_shapes, labels = group_labels, drop = FALSE) +
+  labs(
+    x = sprintf("Aitchison PCoA1 (%.1f%%)", axis_percent[1]),
+    y = sprintf("Aitchison PCoA2 (%.1f%%)", axis_percent[2]),
+    color = "Study", shape = "Clinical group", tag = "A"
+  ) +
+  guides(
+    color = guide_legend(order = 1, override.aes = list(shape = 16, size = 2.5, alpha = 1)),
+    shape = guide_legend(order = 2, override.aes = list(color = "#333333", size = 2.5, alpha = 1))
+  ) +
+  base_theme
+
+p_group <- ggplot(scores, aes(PCoA1, PCoA2)) +
+  stat_ellipse(
+    aes(group = model_group, fill = model_group),
+    geom = "polygon", type = "norm", level = 0.95,
+    alpha = 0.10, color = NA, show.legend = FALSE
+  ) +
+  stat_ellipse(
+    aes(group = model_group, color = model_group),
+    type = "norm", level = 0.95,
+    linewidth = 0.8, alpha = 0.9, show.legend = FALSE
+  ) +
+  geom_point(
+    aes(color = model_group, shape = study_id),
+    size = 2.1, alpha = 0.78, stroke = 0.55
+  ) +
+  scale_color_manual(values = group_colors, labels = group_labels, drop = FALSE) +
+  scale_fill_manual(values = group_colors, labels = group_labels, drop = FALSE) +
+  scale_shape_manual(values = study_shapes, drop = FALSE) +
+  labs(
+    x = sprintf("Aitchison PCoA1 (%.1f%%)", axis_percent[1]),
+    y = sprintf("Aitchison PCoA2 (%.1f%%)", axis_percent[2]),
+    color = "Clinical group", shape = "Study", tag = "B"
+  ) +
+  guides(
+    color = guide_legend(order = 1, override.aes = list(shape = 16, size = 2.5, alpha = 1)),
+    shape = guide_legend(order = 2, override.aes = list(color = "#333333", size = 2.5, alpha = 1))
+  ) +
+  base_theme
+```
+
+```{r combined-figure, fig.width=12.6, fig.height=5.2, dpi=160}
+combined_plot <- p_study | p_group
+combined_plot
+
+ggsave(
+  file.path(out_dir, "figure_combined_aitchison_pcoa_mapping_comparison.png"),
+  combined_plot, width = 12.6, height = 5.2, units = "in", dpi = 300, bg = "white"
+)
+ggsave(
+  file.path(out_dir, "figure_combined_aitchison_pcoa_mapping_comparison.pdf"),
+  combined_plot, width = 12.6, height = 5.2, units = "in", bg = "white"
+)
+```
+
+## 해석
+
+- 연구를 색과 ellipse로 표시하면 Lam 연구가 다른 세 연구와 뚜렷하게 분리되어, 보정 전 Aitchison 공간에서 연구 효과가 큼을 확인할 수 있다.
+- 임상 그룹을 색과 ellipse로 표시하면 HS와 건강 대조군의 중심 차이도 보이지만, 연구별 점 모양이 각 영역에 불균등하게 분포한다.
+- 따라서 보정 전 통합 PCoA는 질환 효과와 연구 효과가 함께 반영된 진단용 그림으로 해석하며, 추론은 study와 body site를 보정한 혼합모형을 기준으로 한다.
+

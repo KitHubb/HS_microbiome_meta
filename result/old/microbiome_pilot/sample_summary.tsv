@@ -1,0 +1,9 @@
+study_id	model_group	n_samples	n_subjects	min_reads	median_reads
+Schneider_2020	HC	20	10	48672	83508
+Schneider_2020	HS_case	22	11	36190	143112.5
+Naik_2020	HC	20	5	6836	15310.5
+Naik_2020	HS_case	48	12	2180	18848.5
+Lam_2021	HC	7	7	5133	8991
+Lam_2021	HS_case	6	6	4202	8112
+McCarthy_2022	HC	55	19	16482	33345
+McCarthy_2022	HS_case	48	24	6476	24434
