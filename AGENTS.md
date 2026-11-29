@@ -285,3 +285,11 @@
 - 결과 저장 chunk는 사용자 확인 후 켠다. 01·02는 사용자 요청으로 저장까지 실행했다.
 - HS vs HC PERMANOVA는 대상자 평균 조성으로 하고, strata는 HSL vs HSN에만 쓴다.
 - 이번 01·02 렌더링은 Claude 작업 환경(Linux, R 4.3.3)에서 했다. 연구실 PC(R 4.5.2)에서 다시 돌려 같은 표가 나오는지 한 번 확인한다.
+
+### 2026-11-29 — 03_decontamination 1차 결과 (threshold 미선택)
+
+- `result/03_decontamination/03_decontamination.html`. DNA 농도가 없어 prevalence만 계산. 계산 대상은 NC가 있는 Schneider(NC 4), Naik(Collection-control 15, read 있는 것 12), McCarthy(NC 1), Ring(blank 9). Lam·Hsu·Guenin-Macé는 NC 없음, Pardo는 NC read 0 → 오염 평가 불가.
+- true 시료 read 유지율(0.1 / 0.3 / 0.5): Schneider 97.1 / 86.8 / 69.5%, Naik 100 / 99.8 / 91.1%, McCarthy 100 / 99.3 / 76.1%, Ring 98.0 / 91.2 / 86.2%. 0.6 이상에서 오염 후보가 급증한다(NC 미검출 ASV까지 판정).
+- Schneider NC 4개 중 3개에서 Peptoniphilus·Porphyromonas·Prevotella·Finegoldia·Anaerococcus가 검출되고, NC read 중앙값(약 13.7만)이 true 시료보다 높다. Ring의 오염 후보 상위는 Moraxella·Acinetobacter·Pseudomonas.
+- 사용자에게 물어둔 것: ① Schneider NC의 정체 ② McCarthy NC 1개를 쓸지 ③ Naik Collection-control을 NC로 쓸지 ④ threshold를 연구별로 할지 공통으로 할지 ⑤ NC 없는 연구는 02 결과를 그대로 쓰고 "평가 불가"로 표시할지.
+- 03 실행에는 decontamSensitivity 0.1.6(GitHub), decontam, speedyseq가 필요하다.

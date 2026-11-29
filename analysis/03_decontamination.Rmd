@@ -9,21 +9,22 @@ output:
 
 ## 1. 범위와 원칙
 
-- 입력: `result/02_preprocessing/phyloseq/phy_<study>_filtered.rds`
-- decontam은 **연구별로** 수행한다. 연구 간 pooled decontam은 하지 않는다.
-- threshold는 0.1–0.9를 모두 계산해 비교한 뒤 연구별로 사용자가 고른다. 고르기 전에는 원본 객체를 덮어쓰지 않는다.
-- NC가 없는 연구는 "오염 평가 불가"로 남긴다. Mock을 NC로 쓰지 않는다.
-- 오염 후보 ASV만 제거하고, NA score ASV와 대조군 시료는 유지한다.
-- 참고: `261123_Gutmyco_total/analysis/old/03_decontam_v2.Rmd`, [DECONTAM.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/amplicon/DECONTAM.md)
+- 입력: `result/02_preprocessing/phyloseq/phy_<study>_filtered.rds`(8개 연구)
+- decontam은 **연구별로** 한다. 연구 간 pooled decontam은 하지 않는다.
+- 공개 데이터에는 DNA 농도가 없어 frequency·combined는 쓸 수 없다. **prevalence만** 계산한다.
+- threshold 0.1–0.9를 모두 계산해 보여주고, 최종 threshold는 이 결과를 보고 연구별로 사용자가 정한다. 이 문서는 threshold를 고르지 않으며 decontam 결과 phyloseq을 저장하지 않는다.
+- Mock은 계산에서 뺀다(NC로 쓰지 않음). read가 0인 시료도 계산에서 뺀다.
+- 참고: `261123_Gutmyco_total/analysis/old/03_decontam_v2.Rmd`, [decontamSensitivity](https://github.com/KitHubb/decontamSensitivity) `run_decontam_qc()`
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 150, fig.retina = 1)
 
 library(phyloseq)
 library(dplyr)
 library(tidyr)
 library(tibble)
 library(purrr)
+library(stringr)
 library(ggplot2)
 library(decontam)
 library(decontamSensitivity)
@@ -32,90 +33,200 @@ project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
 out <- file.path(project_root, "result", "03_decontamination")
 thresholds <- seq(0.1, 0.9, by = 0.1)
 set.seed(42)
+
+# 기존 HS 연구에서 보고된 핵심 genus (GG2 이름 접미사 포함 여부와 무관하게 앞부분으로 찾는다)
+key_genera <- c("Peptoniphilus", "Porphyromonas", "Prevotella", "Finegoldia", "Anaerococcus",
+                "Ezakiella", "Cutibacterium", "Staphylococcus", "Corynebacterium")
 ```
 
 ## 2. 입력
 
 ```{r import}
-# 02의 taxonomy-filtered phyloseq을 연구별 list로 읽는다.
+phy_files <- list.files(file.path(project_root, "result", "02_preprocessing", "phyloseq"),
+                        pattern = "_filtered[.]rds$", full.names = TRUE)
+phy_list <- phy_files %>%
+  rlang::set_names(stringr::str_extract(basename(phy_files), "(?<=^phy_)[A-Za-z]+_[0-9]{4}")) %>%
+  purrr::map(function(path) {
+    phy <- readRDS(path)
+    meta <- data.frame(phyloseq::sample_data(phy), check.names = FALSE)
+    # mock과 0-read 시료 제외, decontam용 대조군 표시
+    keep <- meta$control_type %in% c("true", "NC") & phyloseq::sample_sums(phy) > 0
+    phy <- phyloseq::prune_samples(keep, phy)
+    phyloseq::sample_data(phy)$is_NC <- ifelse(phyloseq::sample_data(phy)$control_type == "NC", "control", "biological")
+    phyloseq::prune_taxa(phyloseq::taxa_sums(phy) > 0, phy)
+  })
 ```
 
-## 3. 연구별 control 현황
-
-- 연구별 NC 유형(extraction blank, PCR NTC, collection control), mock, DNA 정량값(있으면 원본 DNA 농도인지 library 농도인지), sequencing run을 표로 만든다.
-- 이 표로 연구별 가능한 방법을 정한다(prevalence / frequency / combined / 평가 불가).
+## 3. 연구별 대조군 현황
 
 ```{r control-inventory}
-# 연구 × control_type × NC 유형별 시료 수, DNA 농도 보유 여부
+control_inventory <- purrr::imap_dfr(phy_files %>% rlang::set_names(names(phy_list)), function(path, study) {
+  phy <- readRDS(path)
+  meta <- data.frame(phyloseq::sample_data(phy), check.names = FALSE) %>%
+    dplyr::mutate(reads = phyloseq::sample_sums(phy))
+  nc <- meta %>% dplyr::filter(control_type == "NC")
+  tibble::tibble(
+    study_id = study,
+    NC_total = nrow(nc),
+    NC_with_reads = sum(nc$reads > 0),
+    NC_median_reads = if (nrow(nc)) median(nc$reads) else NA_real_,
+    NC_label = paste(unique(c(nc$lesion_status, nc$sample_role, nc$sampling_method)) %>% na.omit() %>% setdiff("NA"), collapse = ", "),
+    mock = sum(meta$control_type == "mock"),
+    true_samples = sum(meta$control_type == "true"),
+    true_median_reads = median(meta$reads[meta$control_type == "true"]),
+    DNA_concentration = "없음")
+}) %>%
+  dplyr::mutate(prevalence_possible = NC_with_reads >= 1)
+
+knitr::kable(control_inventory)
+
+decontam_studies <- control_inventory$study_id[control_inventory$prevalence_possible]
 ```
 
-## 4. 연구 안의 batch 교락
+- prevalence decontam 계산 대상: `r paste(decontam_studies, collapse = ", ")`
+- NC가 없거나 NC read가 모두 0인 연구는 오염 평가 불가로 남긴다.
 
-- 연구 안의 run·batch 변수가 있으면 batch × 군(HSL/HSN/HC) × 부위 × 성별 교차표를 만든다.
-- 한 batch에 한 군만 있거나 NC가 특정 batch에만 있으면 따로 경고한다.
-- batch별 decontam이 필요한지 사용자 확인을 받는다.
+## 4. Decontam 전 조성: true vs NC
 
-```{r batch-confounding}
-# 연구별 batch 교락표
+연구별 상위 15 genus는 제거 전 전체 시료(true + NC) 평균 상대 조성으로 고정한다.
+
+```{r composition-before, fig.width=14, fig.height=4, results='asis'}
+for (study in decontam_studies) {
+  phy <- phy_list[[study]]
+  df <- phy %>%
+    phyloseq::tax_glom("Genus", NArm = FALSE) %>%
+    phyloseq::transform_sample_counts(function(x) x / sum(x)) %>%
+    phyloseq::psmelt()
+  top <- df %>% dplyr::group_by(Genus) %>% dplyr::summarise(m = mean(Abundance)) %>%
+    dplyr::slice_max(m, n = 15) %>% dplyr::pull(Genus)
+  df <- df %>%
+    dplyr::mutate(Genus = factor(dplyr::if_else(Genus %in% top, Genus, "Other"), levels = c(top, "Other")),
+                  panel = dplyr::if_else(control_type == "NC", "NC", as.character(group))) %>%
+    dplyr::group_by(Sample, panel, Genus) %>% dplyr::summarise(Abundance = sum(Abundance), .groups = "drop")
+  colors <- c(setNames(colorRampPalette(RColorBrewer::brewer.pal(12, "Paired"))(length(top)), top), Other = "grey85")
+  cat("\n\n### ", study, "\n\n")
+  print(ggplot(df, aes(Sample, Abundance, fill = Genus)) +
+          geom_col(width = 1) +
+          facet_grid(~ panel, scales = "free_x", space = "free_x") +
+          scale_fill_manual(values = colors) +
+          scale_y_continuous(labels = scales::percent) +
+          labs(x = NULL, y = "Relative abundance (genus)") +
+          theme_bw() +
+          theme(axis.text.x = element_blank(), axis.ticks.x = element_blank()) +
+          guides(fill = guide_legend(ncol = 1)))
+}
 ```
 
-## 5. Decontam 전 조성
-
-- 연구별로 true·NC·mock 시료의 Genus 조성을 나란히 본다(상위 Genus 고정, raw read count와 상대 조성).
-- 시료를 depth(와 DNA 농도) 순으로 정렬한 CLR·TSS heatmap으로 NC와 비슷한 저depth 시료를 확인한다.
-
-```{r composition-before}
-# Genus 조성 barplot, depth 순 heatmap
-```
-
-## 6. ASV score와 threshold sweep
-
-- 연구별로 가능한 방법(prevalence / frequency / combined)의 ASV score를 계산한다.
-- NC가 있으면 `decontamSensitivity::run_threshold_sweep()`으로 0.1–0.9 sweep을 계산한다.
-- threshold별 제거 ASV 수, read 유지율, 0-read 시료 수를 본다.
-
-```{r sweep}
-# 연구 × 방법별 score 계산과 threshold sweep
-```
-
-## 7. Threshold별 영향
-
-- threshold별 제거 전후 alpha diversity(Observed, Shannon), Genus 조성(평균 상대 조성 ≥ 1%), HS vs HC beta 결과(04 주 분석과 같은 식)를 비교한다.
-- 결론의 방향이나 유의성이 바뀌는 threshold 구간을 표시한다.
-
-```{r threshold-impact}
-# threshold × 지표 요약표와 Genus 변화 그림
-```
-
-## 8. 핵심 taxa 확인
-
-- Peptoniphilus, Porphyromonas, Prevotella, Finegoldia, Anaerococcus, Cutibacterium이 NC에서 검출되는지(prevalence, read 수) 본다.
-- 이 genus들의 ASV가 어떤 threshold에서 오염 후보로 판정되는지 본다.
+## 5. 핵심 genus의 NC 검출
 
 ```{r key-taxa}
-# 핵심 genus의 NC 검출표와 threshold별 판정
+key_taxa_nc <- purrr::map_dfr(decontam_studies, function(study) {
+  phy <- phy_list[[study]]
+  counts <- as(phyloseq::otu_table(phy), "matrix")
+  if (!phyloseq::taxa_are_rows(phy)) counts <- t(counts)
+  genus <- as.character(phyloseq::tax_table(phy)[rownames(counts), "Genus"])
+  is_nc <- phyloseq::sample_data(phy)$is_NC == "control"
+  purrr::map_dfr(key_genera, function(g) {
+    rows <- stringr::str_detect(genus, paste0("^", g, "(_|$)"))
+    m <- counts[rows, , drop = FALSE]
+    tibble::tibble(study_id = study, genus = g, n_ASV = sum(rows),
+                   NC_prevalence_pct = round(100 * mean(colSums(m[, is_nc, drop = FALSE]) > 0), 1),
+                   true_prevalence_pct = round(100 * mean(colSums(m[, !is_nc, drop = FALSE]) > 0), 1),
+                   NC_reads = sum(m[, is_nc]),
+                   NC_rel_abundance_pct = round(100 * sum(m[, is_nc]) / sum(counts[, is_nc]), 2))
+  })
+})
+
+key_taxa_nc %>%
+  dplyr::select(study_id, genus, NC_prevalence_pct, true_prevalence_pct, NC_rel_abundance_pct) %>%
+  tidyr::pivot_wider(names_from = study_id, values_from = c(NC_prevalence_pct, true_prevalence_pct, NC_rel_abundance_pct),
+                     names_glue = "{study_id}_{.value}") %>%
+  knitr::kable()
 ```
 
-## 9. 연구별 최종 기준 기록
+## 6. Prevalence threshold sweep (decontamSensitivity)
 
-사용자가 고른 연구별 방법과 threshold를 근거와 함께 적는다.
+```{r sweep}
+qc_list <- purrr::map(rlang::set_names(decontam_studies), function(study) {
+  decontamSensitivity::run_decontam_qc(
+    ps = phy_list[[study]],
+    control_column = "is_NC",
+    control_label = "control",
+    thresholds = thresholds,
+    method = "prevalence",
+    taxonomy = "Genus",
+    progress = FALSE)
+})
+```
+
+### Threshold별 요약
+
+```{r sweep-summary}
+threshold_summary <- purrr::imap_dfr(qc_list, ~ .x$tables$threshold_summary %>% dplyr::mutate(study_id = .y)) %>%
+  dplyr::relocate(study_id)
+knitr::kable(threshold_summary, digits = 2)
+```
+
+### 연구별 그림
+
+```{r sweep-plots, fig.width=10, fig.height=5, results='asis'}
+for (study in decontam_studies) {
+  qc <- qc_list[[study]]
+  cat("\n\n#### ", study, "\n\n")
+  print(qc$plots$threshold_sensitivity + ggtitle(paste(study, "— threshold sensitivity")))
+  print(qc$plots$sample_retention + ggtitle(paste(study, "— sample read retention")))
+  print(qc$plots$prevalence_enrichment + ggtitle(paste(study, "— prevalence enrichment")))
+  print(decontamSensitivity::plot_decontam_scores(qc$result) + ggtitle(paste(study, "— prevalence score")))
+}
+```
+
+## 7. Threshold별 오염 후보 genus
+
+```{r flagged-taxa}
+flagged <- purrr::imap_dfr(qc_list, function(qc, study) {
+  purrr::map_dfr(thresholds, ~ decontamSensitivity::summarize_flagged_taxa(qc$result, threshold = .x, taxonomy = "Genus") %>%
+                   dplyr::mutate(threshold = .x)) %>%
+    dplyr::mutate(study_id = study)
+})
+
+# 연구별로 threshold 0.1 / 0.3 / 0.5에서 read가 많은 오염 후보 상위 10개
+flagged %>%
+  dplyr::filter(threshold %in% c(0.1, 0.3, 0.5)) %>%
+  dplyr::group_by(study_id, threshold) %>%
+  dplyr::slice_max(reads_biological, n = 10, with_ties = FALSE) %>%
+  dplyr::ungroup() %>%
+  knitr::kable(digits = 2)
+```
+
+```{r flagged-plots, fig.width=10, fig.height=5, results='asis'}
+for (study in decontam_studies) {
+  cat("\n\n#### ", study, " — threshold 0.5\n\n")
+  print(qc_list[[study]]$plots$flagged_taxa_reads_by_threshold[["0.5"]])
+  print(qc_list[[study]]$plots$taxa_reads_before_after_by_threshold[["0.5"]])
+}
+```
+
+## 8. 핵심 genus가 오염 후보로 판정되는 threshold
+
+```{r key-flagged}
+flagged %>%
+  dplyr::filter(stringr::str_detect(taxon, paste0("^(", paste(key_genera, collapse = "|"), ")(_|$)"))) %>%
+  dplyr::group_by(study_id, Genus = taxon) %>%
+  dplyr::summarise(first_flagged_threshold = min(threshold), .groups = "drop") %>%
+  tidyr::pivot_wider(names_from = study_id, values_from = first_flagged_threshold) %>%
+  knitr::kable()
+```
+
+## 9. 연구별 최종 기준 (사용자 결정 후 기록)
 
 | 연구 | 방법 | threshold | 근거 |
 |:--|:--|:--|:--|
-| Schneider_2020 | | | |
-| Naik_2020 | | | |
-| Lam_2021 | | | |
-| McCarthy_2022 | | | |
-
-## 10. 제거 후 확인과 저장
-
-- 연구별 제거 전후 taxa·read 수, 제거 ASV의 taxonomy 목록, 시료별 read 유지율.
-- 제거 후 read가 적어진 시료는 삭제하지 않고 `reads_before_decontam`, `reads_after_decontam`을 sample_data에 기록한다.
-- 파일 이름에 기준을 넣는다(예: `phy_Naik_2020_decontam_prevalence0.5.rds`). 저장은 사용자 확인 후 실행한다.
-
-```{r save, eval=FALSE}
-# 연구별 decontam phyloseq 저장
-```
+| Schneider_2020 | prevalence | | |
+| Naik_2020 | prevalence | | |
+| McCarthy_2022 | prevalence | | |
+| Ring_2017 | prevalence | | |
+| Lam_2021, Hsu_2022, GueninMace_2020 | 평가 불가(NC 없음) | – | |
+| Pardo_2024 | 평가 불가(NC read 0) | – | |
 
 ## 실행 환경
 
