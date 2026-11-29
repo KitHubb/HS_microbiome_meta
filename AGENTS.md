@@ -125,9 +125,11 @@
 - facet은 한 줄(`nrow = 1`), strip에는 짧은 그룹명만 둔다. 같은 군·연구는 모든 그림에서 같은 색과 순서를 쓴다.
 - 그림 스타일(2026-11-29 사용자 결정, 04의 `style` chunk가 기준):
   - 그룹 색(Paul Tol 계열): HC `#4477AA`, HS·HSL `#CC3311`, HSN `#EE7733`, HSU `#AA3377`.
-  - Genus 색은 생태 그룹별 고정: 피부 상재균 Staphylococcus `#4477AA`, Corynebacterium `#77AADD`, Cutibacterium `#228833` / HS 관련 혐기균 Finegoldia `#CC3311`, Peptoniphilus `#EE7733`, Anaerococcus `#EE3377`, Porphyromonas `#AA3377`, Prevotella `#882255` / 나머지 top genera는 중간 톤 pool / Other `#D9D9D9`. genus 이름의 첫 토큰으로 맞춘다(Peptoniphilus_A → Peptoniphilus).
+  - Genus 색은 문(phylum) 계열: Actinobacteria 초록, Firmicutes(Bacillota*) 파랑, Proteobacteria(Pseudomonadota) 보라, Bacteroidetes(Bacteroidota) 갈색, 그 밖의 문 진회색, Other `#BDBDBD`. 같은 문 안에서는 많은 genus일수록 진하다(Kong 2012 Genome Res Fig. 2 참고, 2026-11-29 사용자 결정).
+  - 연구 색(통합 그림): Schneider `#332288`, Naik `#88CCEE`, Lam `#44AA99`, McCarthy `#CC6677`, Hsu `#DDCC77`.
   - 논문형 미니멀: 그림 안에 제목·부제·캡션을 넣지 않고 설명은 Rmd 본문에 쓴다. `theme_classic` 기반, Arial 11pt, strip 굵게·배경 없음, 범례 하단. 통계는 패널 모서리에 약 8.5pt로 쓴다.
-  - 크기는 pilot(`result/old/microbiome_pilot`)과 같다: alpha 13×9, beta 11×10, 군 평균 조성 13×7, 시료별 조성 16×7 in.
+  - 크기: alpha 13×9, 연구별 beta 11×10(pilot과 같음). 조성은 pilot의 세로 절반(군 평균 13×3.5, 시료별 16×3.5 in, 범례 오른쪽). 통합 PCoA 12×8, Aitchison 타원판 8×4.2 in.
+  - 통합 PCoA는 MetaIBS(npj Biofilms Microbiomes 2024) Fig. 1 배치: 위 줄 연구 색, 아래 줄 HS/HC 색, 오른쪽 아래에 PERMANOVA R²·p 표.
 
 ## 8. 통계·출력 규칙
 
@@ -307,3 +309,5 @@
 - 수정: Hsu 2022의 `sampling_method`가 "skin swab"이라 `== "Swab"`이면 모두 빠졌다. 대소문자 무시 `"swab"` 패턴으로 바꿨다. Lam 2021은 HSL·HSN 부위가 한 수준이라 paired PERMANOVA에서 부위 항을 뺀다.
 - GitHub `078e3ee`(03 반영) 위에서 rarefy depth를 모든 연구 1,000(임시값)으로, `save_outputs = TRUE`로 두고 렌더링해 `result/04_basic_analysis/`(HTML, xlsx, figures PNG·PDF)에 저장했다. depth를 정하면 같은 Rmd를 다시 렌더링해 덮어쓴다.
 - 아직 정할 것: 연구별 rarefy depth, `HS = HSL + HSU` 유지 여부, genus 라벨의 DB 접미사(`_A`, `_486704`)와 `Bacteria_k` 같은 채운 이름을 그림에서 정리할지.
+- 2026-11-29 추가: 연구 통합 PCoA(genus collapse → union, 대상자 평균) 3종(Bray–Curtis, Aitchison, study 보정 CLR)을 04에 넣었다(`F_beta_pooled_study_adjustment`, 12×8). PERMANOVA `~ study + group`(margin): Study 항은 자유 permutation, HS 항은 `blocks = study`. 보정 CLR은 `~ group + study` 적합 후 study 항만 뺀 값(limma::removeBatchEffect와 같은 계산, limma 의존 없음)이며 표시용으로만 쓴다. Aitchison만 95% 타원을 더한 판(`F_beta_pooled_aitchison_ellipse`, 8×4.2)도 따로 둔다. 미리보기 값: Aitchison Study R² 0.249, HS R² 0.037(모두 p < 0.0001).
+- 조성 그림 색을 문 계열로 바꾸고 세로를 절반으로 줄였다.

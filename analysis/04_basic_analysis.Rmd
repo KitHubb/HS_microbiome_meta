@@ -56,32 +56,44 @@ fmt_p <- function(x) dplyr::case_when(is.na(x) ~ "NA", x <= 0.0001 ~ "<0.0001",
 ### 그림 스타일
 
 - 그룹 색(Paul Tol 계열): HC 청회색, HS·HSL 벽돌빨강, HSN 주황, HSU 자주.
-- Genus 색은 생태 그룹별로 고정한다. 피부 상재균은 파랑·초록, HS 관련 혐기균은 빨강·주황·자주, 그 밖의 top genera는 중간 톤, Other는 연회색이다. 연구가 달라도 같은 genus는 같은 색이다.
+- Genus 색은 문(phylum) 계열로 정한다: Actinobacteria 초록, Firmicutes 파랑, Proteobacteria 보라, Bacteroidetes 갈색, 그 밖의 문 진회색, Other 연회색. 같은 문 안에서는 많은 genus일수록 진하다. 범례와 막대도 문 순서로 쌓는다.
 - 그림 안에는 제목·부제·캡션을 넣지 않는다. 설명은 이 문서의 본문에 쓴다. 통계는 패널 모서리에 작게 쓴다.
-- 크기는 pilot과 같다(alpha 13×9, beta 11×10, 군 평균 조성 13×7, 시료별 조성 16×7 in). pilot에 없던 그림(rarefaction, HSL vs HSN)은 따로 적었다.
+- 크기는 pilot과 같다(alpha 13×9, beta 11×10). 조성 그림은 pilot의 세로 절반(군 평균 13×3.5, 시료별 16×3.5 in)이다. pilot에 없던 그림(rarefaction, HSL vs HSN, 통합 PCoA)은 따로 적었다.
 
 ```{r style}
 font_family <- if ("Arial" %in% systemfonts::system_fonts()$family) "Arial" else "sans"
 
 group_colors <- c(HC = "#4477AA", HS = "#CC3311", HSL = "#CC3311", HSN = "#EE7733", HSU = "#AA3377")
 
-# genus 이름의 첫 토큰(Peptoniphilus_A -> Peptoniphilus)으로 맞춘다
-genus_fixed <- c(
-  Staphylococcus = "#4477AA", Corynebacterium = "#77AADD", Cutibacterium = "#228833",   # 피부 상재균
-  Finegoldia = "#CC3311", Peptoniphilus = "#EE7733", Anaerococcus = "#EE3377",           # HS 관련 혐기균
-  Porphyromonas = "#AA3377", Prevotella = "#882255")
-genus_pool <- c("#DDCC77", "#44AA99", "#999933", "#332288", "#BBCC33", "#997700",
-                "#99DDFF", "#AAAA00", "#6699CC", "#EEDD88", "#117733", "#BBBBBB")
-other_color <- "#D9D9D9"
+# Genus 색은 문(phylum) 계열로 정한다(Kong 2012 Genome Res Fig. 2 참고).
+# 같은 문 안에서는 평균 비율이 높은 genus일수록 진한 색을 준다.
+phylum_shades <- list(
+  Actinobacteria = c("#1B7837", "#5AAE61", "#A6DBA0", "#D9F0D3"),
+  Firmicutes     = c("#08519C", "#3182BD", "#6BAED6", "#9ECAE1", "#C6DBEF"),
+  Proteobacteria = c("#762A83", "#9970AB", "#C2A5CF", "#E7D4E8"),
+  Bacteroidetes  = c("#8C510A", "#BF812D", "#DFC27D", "#F6E8C3"),
+  `Other phyla`  = c("#525252", "#737373", "#969696"))
+other_color <- "#BDBDBD"
 
-genus_palette <- function(top) {
-  base <- sub("_.*$", "", top)
-  cols <- setNames(rep(NA_character_, length(top)), top)
-  for (i in seq_along(top)) {
-    hit <- genus_fixed[base[i]]
-    if (!is.na(hit) && !hit %in% cols) cols[i] <- hit
-  }
-  cols[is.na(cols)] <- genus_pool[seq_len(sum(is.na(cols)))]
+# GG2 문 이름(Actinomycetota, Bacillota_A_368345 등)을 네 계열로 묶는다
+phylum_group <- function(phylum) {
+  dplyr::case_when(
+    stringr::str_detect(phylum, "^(Actinomycetota|Actinobacteri)") ~ "Actinobacteria",
+    stringr::str_detect(phylum, "^(Bacillota|Firmicutes)") ~ "Firmicutes",
+    stringr::str_detect(phylum, "^(Pseudomonadota|Proteobacteria)") ~ "Proteobacteria",
+    stringr::str_detect(phylum, "^(Bacteroidota|Bacteroidetes)") ~ "Bacteroidetes",
+    TRUE ~ "Other phyla")
+}
+
+# top: 평균 비율 순 genus, phylum_of: genus 이름이 붙은 문 이름 벡터
+# 반환: 문 계열 순서로 정렬된 색 벡터(+ Other). 이 순서를 범례와 쌓는 순서로 쓴다
+genus_palette <- function(top, phylum_of) {
+  grp <- factor(phylum_group(phylum_of[top]), levels = names(phylum_shades))
+  cols <- unlist(lapply(split(top, grp), function(g) {
+    shades <- phylum_shades[[as.character(phylum_group(phylum_of[g[1]]))]]
+    setNames(shades[seq_along(g)], g)
+  }), use.names = FALSE)
+  names(cols) <- unlist(split(top, grp), use.names = FALSE)
   c(cols, Other = other_color)
 }
 
@@ -435,6 +447,144 @@ print(beta_bray_plot)
 save_fig(beta_bray_plot, "S_beta_bray_HS_vs_HC", 11, 10)
 ```
 
+### 연구 통합 PCoA (genus)
+
+`result/old/microbiome_pilot`의 통합 PCoA(변환 전, CLR, study 보정 CLR)를 같은 자료로 다시 그린다. 배치는 [MetaIBS Fig. 1](https://www.nature.com/articles/s41522-024-00567-9)처럼 위 줄은 연구 색, 아래 줄은 HS/HC 색이고 좌표는 같다.
+
+- ASV는 연구 간에 합치지 않는다. 연구별로 genus count로 collapse한 뒤 union하고 빈칸은 0으로 둔다.
+- 단위는 4·5절과 같은 대상자 평균이다(HS vs HC 비교 시료).
+- 변환 전: 대상자 평균 상대 조성의 Bray–Curtis. CLR: 시료별 CLR(pseudocount 0.5)의 대상자 평균, Euclidean(Aitchison). Study 보정: CLR에서 연구 효과만 뺀 값(`limma::removeBatchEffect`와 같은 계산: `~ group + study` 적합 후 study 항만 제거)의 PCA.
+- 표는 PERMANOVA(`~ study + group`, `by = "margin"`, 9,999회)의 R²와 p이다. Study 항은 자유 permutation, HS 항은 연구 안에서만 섞는다(`blocks = study`).
+- Study 보정 그림은 표시용이다. 연구 효과를 뺀 자료로 검정하면 순환 논리가 되므로 통계를 적지 않는다.
+- 그림 크기 12×8 in(pilot 통합 PCoA는 2패널 12×6).
+
+```{r pooled-pcoa, fig.width=12, fig.height=8}
+study_colors <- c(Schneider_2020 = "#332288", Naik_2020 = "#88CCEE", Lam_2021 = "#44AA99",
+                  McCarthy_2022 = "#CC6677", Hsu_2022 = "#DDCC77")
+
+# 연구별 genus count → union (빈칸 0)
+genus_counts <- purrr::imap_dfr(phy_list, function(phy, study) {
+  meta <- primary_df %>% dplyr::filter(study_id == study)
+  g <- phyloseq::tax_glom(phyloseq::prune_samples(meta$sample_id, phy), "Genus", NArm = FALSE)
+  m <- otu_matrix(g)
+  colnames(m) <- as.character(phyloseq::tax_table(g)[colnames(m), "Genus"])
+  tibble::as_tibble(m, rownames = "sample_id") %>%
+    tidyr::pivot_longer(-sample_id, names_to = "Genus", values_to = "count") %>%
+    dplyr::group_by(sample_id, Genus) %>% dplyr::summarise(count = sum(count), .groups = "drop")
+}) %>%
+  tidyr::pivot_wider(names_from = Genus, values_from = count, values_fill = 0)
+
+pooled_meta <- primary_df %>% dplyr::slice(match(genus_counts$sample_id, sample_id))
+pooled_counts <- as.matrix(genus_counts[, -1]); rownames(pooled_counts) <- genus_counts$sample_id
+pooled_counts <- pooled_counts[, colSums(pooled_counts) > 0, drop = FALSE]
+
+subject_average <- function(x, subject) {
+  s <- rowsum(x, subject)
+  s / as.vector(table(subject)[rownames(s)])
+}
+rel <- subject_average(pooled_counts / rowSums(pooled_counts), pooled_meta$subject_uid)
+clr_sample <- log(pooled_counts + 0.5); clr_sample <- clr_sample - rowMeans(clr_sample)
+clr <- subject_average(clr_sample, pooled_meta$subject_uid)
+
+subject_meta <- pooled_meta %>%
+  dplyr::distinct(subject_uid, study_id, comparison_group) %>%
+  dplyr::slice(match(rownames(clr), subject_uid)) %>%
+  dplyr::mutate(study_id = factor(study_id, levels = studies_keep))
+stopifnot(identical(rownames(rel), subject_meta$subject_uid), anyDuplicated(subject_meta$subject_uid) == 0)
+
+# 연구 효과 제거 (limma::removeBatchEffect와 같은 계산)
+design <- model.matrix(~ comparison_group, subject_meta)
+batch <- model.matrix(~ study_id, subject_meta, contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+coef <- qr.coef(qr(cbind(design, batch)), clr)
+clr_adjusted <- clr - batch %*% coef[colnames(batch), , drop = FALSE]
+
+pooled_permanova <- function(d) {
+  set.seed(42)
+  free <- vegan::adonis2(d ~ study_id + comparison_group, data = subject_meta, permutations = 9999, by = "margin")
+  set.seed(42)
+  blocked <- vegan::adonis2(d ~ study_id + comparison_group, data = subject_meta, by = "margin",
+                            permutations = permute::how(nperm = 9999, blocks = subject_meta$study_id))
+  tibble::tibble(term = c("Study", "HS"),
+                 R2 = c(free["study_id", "R2"], blocked["comparison_group", "R2"]),
+                 p = c(free["study_id", "Pr(>F)"], blocked["comparison_group", "Pr(>F)"]))
+}
+
+ordinate <- function(d) {
+  pc <- cmdscale(d, k = 2, eig = TRUE)
+  list(coords = subject_meta %>% dplyr::mutate(Axis1 = pc$points[, 1], Axis2 = pc$points[, 2]),
+       pct = 100 * pc$eig[1:2] / sum(pc$eig[pc$eig > 0]))
+}
+
+d_bray <- vegan::vegdist(rel, method = "bray")
+d_aitchison <- dist(clr)
+pooled <- list(
+  list(label = "Bray–Curtis", ord = ordinate(d_bray), stats = pooled_permanova(d_bray), axis = "PCoA"),
+  list(label = "Aitchison (CLR)", ord = ordinate(d_aitchison), stats = pooled_permanova(d_aitchison), axis = "PCoA"),
+  list(label = "CLR, study-adjusted", ord = ordinate(dist(clr_adjusted)), stats = NULL, axis = "PC"))
+
+pooled_stats <- purrr::map_dfr(pooled[1:2], ~ dplyr::mutate(.x$stats, distance = .x$label), .id = NULL)
+pooled_stats %>% dplyr::mutate(p = fmt_p(p)) %>% knitr::kable(digits = 3)
+
+stat_table <- function(stats) {
+  tab <- data.frame(` ` = stats$term, `R²` = sprintf("%.3f", stats$R2), `p-value` = fmt_p(stats$p),
+                    check.names = FALSE)
+  tg <- gridExtra::tableGrob(tab, rows = NULL, theme = gridExtra::ttheme_minimal(
+    base_size = 8.5, base_family = font_family, padding = grid::unit(c(3, 1.5), "mm"),
+    core = list(fg_params = list(hjust = 1, x = 0.95)), colhead = list(fg_params = list(hjust = 1, x = 0.95))))
+  tg
+}
+
+pooled_panel <- function(p, colour, values, tag, ellipse = FALSE) {
+  d <- p$ord$coords
+  out <- ggplot(d, aes(Axis1, Axis2, colour = .data[[colour]]))
+  if (ellipse) {
+    # 95% 정규 타원, 4명 이상인 군만
+    ell <- d %>% dplyr::group_by(.data[[colour]]) %>% dplyr::filter(dplyr::n() >= 4) %>% dplyr::ungroup()
+    out <- out + stat_ellipse(data = ell, type = "norm", level = 0.95, linewidth = 0.5, show.legend = FALSE)
+  }
+  out <- out +
+    geom_point(size = 1.7, alpha = 0.7, stroke = 0) +
+    annotate("text", x = -Inf, y = Inf, label = p$label, hjust = -0.05, vjust = 1.4,
+             size = 3.4, fontface = "bold", family = font_family) +
+    scale_colour_manual(values = values) +
+    labs(x = sprintf("%s1 (%.1f%%)", p$axis, p$ord$pct[1]), y = sprintf("%s2 (%.1f%%)", p$axis, p$ord$pct[2]),
+         tag = tag) +
+    guides(colour = guide_legend(override.aes = list(size = 2.5, alpha = 1))) +
+    theme_pub() +
+    theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4), axis.line = element_blank())
+  # 표는 패널 오른쪽 아래에 둔다(MetaIBS Fig. 1 배치)
+  if (colour == "study_id" && !is.null(p$stats))
+    out <- out + patchwork::inset_element(stat_table(p$stats), left = 0.6, bottom = 0.01, right = 0.99,
+                                          top = 0.2, align_to = "panel", clip = FALSE, on_top = TRUE)
+  if (colour == "study_id" && is.null(p$stats))
+    out <- out + annotate("text", x = Inf, y = -Inf, label = "visualization only", hjust = 1.05, vjust = -0.8,
+                          size = stat_text_size, family = font_family, colour = "grey40")
+  out
+}
+
+# 패널 글자는 직접 붙인다(표 inset이 patchwork 자동 tag를 어지럽힘)
+pooled_plot <- patchwork::wrap_plots(
+  c(purrr::map2(pooled, letters[1:3], ~ pooled_panel(.x, "study_id", study_colors, .y)),
+    purrr::map2(pooled, letters[4:6], ~ pooled_panel(.x, "comparison_group", group_colors, .y))),
+  ncol = 3, byrow = TRUE, guides = "collect") &
+  theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 13))
+print(pooled_plot)
+save_fig(pooled_plot, "F_beta_pooled_study_adjustment", 12, 8)
+```
+
+Aitchison만 따로, 95% 정규 타원을 더한 그림이다. 좌표와 표는 위 b·e와 같다. 타원은 분포 표시이며 유의성 근거가 아니다. 그림 크기 8×4.2 in.
+
+```{r pooled-aitchison-ellipse, fig.width=8, fig.height=4.2}
+pooled_ellipse_panel <- function(colour, values, tag) pooled_panel(pooled[[2]], colour, values, tag, ellipse = TRUE)
+pooled_ellipse_plot <- patchwork::wrap_plots(
+  pooled_ellipse_panel("study_id", study_colors, "a"),
+  pooled_ellipse_panel("comparison_group", group_colors, "b"),
+  ncol = 2, guides = "collect") &
+  theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 13))
+print(pooled_ellipse_plot)
+save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 8, 4.2)
+```
+
 ## 6. Genus 조성
 
 - 분모는 시료의 전체 read이다. 이름이 비어 상위 rank로 채워진 genus(예: `Bacteria_k`)도 그대로 하나의 항목으로 둔다.
@@ -466,25 +616,29 @@ group_mean <- subject_mean %>%
 top_genera <- group_mean %>%
   dplyr::group_by(Genus) %>% dplyr::summarise(mean = mean(abundance), .groups = "drop") %>%
   dplyr::slice_max(mean, n = 12, with_ties = FALSE) %>% dplyr::pull(Genus)
-genus_colors <- genus_palette(top_genera)
+phylum_of <- purrr::map_dfr(phy_list, ~ data.frame(phyloseq::tax_table(.x))[, c("Phylum", "Genus")]) %>%
+  dplyr::distinct(Genus, .keep_all = TRUE) %>%
+  { setNames(.$Phylum, .$Genus) }
+genus_colors <- genus_palette(top_genera, phylum_of)
+genus_levels <- names(genus_colors)   # 문 계열 순서 + Other
 
 lump_other <- function(df, ...) {
   df %>%
     dplyr::mutate(Genus = dplyr::if_else(Genus %in% top_genera, Genus, "Other")) %>%
     dplyr::group_by(..., Genus) %>%
     dplyr::summarise(abundance = sum(abundance), .groups = "drop") %>%
-    dplyr::mutate(Genus = factor(Genus, levels = c(top_genera, "Other")))
+    dplyr::mutate(Genus = factor(Genus, levels = rev(genus_levels)))   # Other가 맨 위, 첫 문 계열이 맨 아래
 }
 
 composition_scale <- list(
   scale_fill_manual(values = genus_colors, drop = FALSE),
   scale_y_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0, 0.01))),
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE, label.theme = element_text(face = "italic", size = 9.9))))
+  guides(fill = guide_legend(ncol = 1, reverse = TRUE, label.theme = element_text(face = "italic", size = 8.5))))
 ```
 
-군 평균 조성. 그림 크기 13×7 in.
+군 평균 조성. 그림 크기 13×3.5 in.
 
-```{r composition-mean, fig.width=13, fig.height=7}
+```{r composition-mean, fig.width=13, fig.height=3.5}
 mean_plot_df <- lump_other(group_mean, study_id, group)
 
 mean_view <- ggplot(mean_plot_df, aes(group, abundance, fill = Genus)) +
@@ -493,15 +647,15 @@ mean_view <- ggplot(mean_plot_df, aes(group, abundance, fill = Genus)) +
   composition_scale +
   labs(x = NULL, y = "Mean relative abundance") +
   theme_pub() +
-  theme(axis.line.x = element_blank(),
-        axis.ticks.x = element_blank())
+  theme(axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        legend.position = "right", legend.key.size = unit(0.32, "cm"))
 print(mean_view)
-save_fig(mean_view, "F_composition_group_mean", 13, 7)
+save_fig(mean_view, "F_composition_group_mean", 13, 3.5)
 ```
 
-시료별 조성. 연구 안에서 군별로 모으고, 군 안에서는 가장 많은 genus의 비율 순으로 정렬한다. 군은 막대 아래 색 띠로 표시한다. 그림 크기 16×7 in.
+시료별 조성. 연구 안에서 군별로 모으고, 군 안에서는 가장 많은 genus의 비율 순으로 정렬한다. 군은 막대 아래 색 띠로 표시한다. 그림 크기 16×3.5 in.
 
-```{r composition-sample, fig.width=16, fig.height=7}
+```{r composition-sample, fig.width=16, fig.height=3.5}
 sample_plot_df <- lump_other(genus_df, study_id, group, sample_id)
 sample_order <- sample_plot_df %>%
   dplyr::filter(Genus == top_genera[1]) %>%
@@ -523,7 +677,9 @@ sample_view <- ggplot(sample_plot_df, aes(sample_id, abundance, fill = Genus)) +
   geom_col(width = 1) +
   geom_rect(data = sample_group_bar, aes(xmin = xmin, xmax = xmax, ymin = -0.035, ymax = -0.025, colour = group),
             fill = NA, linewidth = 1.6, inherit.aes = FALSE) +
-  facet_grid(~ study_id, scales = "free_x", space = "free_x") +
+  # 시료가 적은 Lam도 이름이 잘리지 않게 두 줄로 쓴다
+  facet_grid(~ study_id, scales = "free_x", space = "free_x",
+             labeller = labeller(study_id = function(x) sub("_", "\n", x))) +
   composition_scale +
   scale_colour_manual(values = group_colors, name = NULL) +
   scale_y_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.25),
@@ -534,9 +690,9 @@ sample_view <- ggplot(sample_plot_df, aes(sample_id, abundance, fill = Genus)) +
   theme_pub() +
   theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), axis.line.x = element_blank(),
         panel.spacing.x = unit(0.3, "lines"),
-        legend.box = "vertical")
+        legend.position = "right", legend.key.size = unit(0.32, "cm"), legend.box = "vertical")
 print(sample_view)
-save_fig(sample_view, "S_composition_by_sample", 16, 7)
+save_fig(sample_view, "S_composition_by_sample", 16, 3.5)
 ```
 
 ## 7. 원 논문 결과와 대조
@@ -555,7 +711,7 @@ save_fig(sample_view, "S_composition_by_sample", 16, 7)
 
 ```{r save, eval=save_outputs}
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
-tables <- list(beta_primary = beta_primary, beta_paired = beta_paired)
+tables <- list(beta_primary = beta_primary, beta_paired = beta_paired, beta_pooled = pooled_stats)
 if (exists("alpha_tests")) tables <- c(list(alpha = alpha_tests), tables)
 writexl::write_xlsx(tables, file.path(out, paste0("04_basic_analysis_", format(Sys.Date(), "%y%m%d"), ".xlsx")))
 ```
