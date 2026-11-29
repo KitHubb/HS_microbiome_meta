@@ -1,0 +1,165 @@
+---
+title: "02_preprocessing"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 1. 목적
+
+오염 평가 전에 taxonomy 이름을 정리하고, 명확한 비표적 feature만 제거한다. 흐름은 `261123_Gutmyco_total/analysis/old/02_preprocessing.Rmd`를 따른다.
+
+- 제거: chloroplast, mitochondria, Eukaryota
+- 사용자 확인 후 결정: Archaea, Unassigned(Kingdom 미분류) 제거 여부
+- 하지 않음: abundance·prevalence filtering, rarefaction
+- mock, NC를 포함한 모든 시료를 유지한다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+
+library(phyloseq)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(stringr)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "02_preprocessing")
+
+# 사용자 확인 전 기본값: 제거하지 않음
+remove_archaea    <- FALSE
+remove_unassigned <- FALSE
+```
+
+## 2. 입력
+
+```{r import}
+phy_files <- list.files(file.path(project_root, "result", "01_import", "phyloseq"),
+                        pattern = "_original[.]rds$", full.names = TRUE)
+phy_original <- phy_files %>%
+  rlang::set_names(stringr::str_remove_all(basename(phy_files), "^phy_|_original[.]rds$")) %>%
+  purrr::map(readRDS)
+
+purrr::map_dfr(phy_original, ~ tibble::tibble(taxa = phyloseq::ntaxa(.x), samples = phyloseq::nsamples(.x),
+                                              reads = sum(phyloseq::sample_sums(.x))), .id = "study_id") %>%
+  knitr::kable()
+```
+
+## 3. Taxonomy 이름 정리
+
+- GG2 접두어(`d__`, `p__`, ..., `s__`)를 지운다.
+- 빈 rank는 마지막으로 분류된 rank 이름에 접미사(`_k`, `_p`, `_c`, `_o`, `_f`, `_g`)를 붙여 채운다. 예: Genus가 비어 있고 Family가 `Lachnospiraceae`이면 `Lachnospiraceae_f`.
+- Species는 `Genus_species` 형식으로 맞춘다.
+- `Peptoniphilus_A` 같은 GG2 genus 접미사는 그대로 둔다.
+
+```{r taxonomy-name}
+ranks <- c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")
+rank_suffix <- c(Kingdom = "_k", Phylum = "_p", Class = "_c", Order = "_o", Family = "_f", Genus = "_g", Species = "_s")
+
+phy_named <- purrr::map(phy_original, function(phy) {
+  tax <- data.frame(phyloseq::tax_table(phy), check.names = FALSE) %>%
+    tibble::rownames_to_column("feature_id") %>%
+    tidyr::pivot_longer(dplyr::any_of(ranks), names_to = "rank", values_to = "value") %>%
+    dplyr::mutate(
+      rank = factor(rank, levels = ranks),
+      value = value %>% stringr::str_remove("^[a-z]__") %>% stringr::str_squish() %>%
+        stringr::str_replace_all(" ", "_") %>% dplyr::na_if("")) %>%
+    dplyr::arrange(feature_id, rank) %>%
+    dplyr::group_by(feature_id) %>%
+    # 분류된 마지막 rank 이름 + 그 rank의 접미사로 아래 빈 rank를 채운다
+    dplyr::mutate(last_known = dplyr::if_else(!is.na(value), paste0(value, rank_suffix[as.character(rank)]), NA_character_)) %>%
+    tidyr::fill(last_known, .direction = "down") %>%
+    dplyr::mutate(value = dplyr::coalesce(value, last_known, "Unassigned")) %>%
+    dplyr::ungroup() %>%
+    dplyr::select(-last_known) %>%
+    tidyr::pivot_wider(names_from = rank, values_from = value) %>%
+    tibble::column_to_rownames("feature_id") %>%
+    as.matrix()
+  phyloseq::tax_table(phy) <- phyloseq::tax_table(tax[phyloseq::taxa_names(phy), ranks])
+  phy
+})
+
+# 정리 예시
+head(data.frame(phyloseq::tax_table(phy_named[[1]])), 10)
+```
+
+## 4. 비표적 feature 제거
+
+Ring 2017은 18S feature가 섞여 있으므로(확인 필요) Eukaryota 제거 결과를 따로 확인한다.
+
+```{r taxonomy-filter}
+nontarget_pattern <- c("chloroplast", "mitochondri", "eukaryot",
+                       if (remove_archaea) "archaea",
+                       if (remove_unassigned) "^unassigned") %>%
+  paste(collapse = "|")
+
+phy_filtered <- purrr::map(phy_named, function(phy) {
+  taxonomy_text <- phyloseq::tax_table(phy) %>% as.matrix() %>%
+    apply(1, paste, collapse = ";") %>% stringr::str_to_lower()
+  keep <- !stringr::str_detect(taxonomy_text, nontarget_pattern)
+  phyloseq::prune_taxa(keep, phy)
+})
+```
+
+## 5. 제거 전후 확인
+
+```{r filtering-summary}
+filtering_summary <- purrr::imap_dfr(phy_named, ~ tibble::tibble(
+  study_id = .y,
+  taxa_before = phyloseq::ntaxa(.x),
+  taxa_after = phyloseq::ntaxa(phy_filtered[[.y]]),
+  reads_before = sum(phyloseq::sample_sums(.x)),
+  reads_after = sum(phyloseq::sample_sums(phy_filtered[[.y]])),
+  zero_read_samples = sum(phyloseq::sample_sums(phy_filtered[[.y]]) == 0))) %>%
+  dplyr::mutate(reads_retained_pct = round(100 * reads_after / reads_before, 2))
+
+knitr::kable(filtering_summary)
+```
+
+```{r removed-taxonomy}
+# 제거된 feature를 taxonomy별로 묶어 read 수와 함께 본다
+removed_taxonomy <- purrr::imap_dfr(phy_named, function(phy, study) {
+  removed <- setdiff(phyloseq::taxa_names(phy), phyloseq::taxa_names(phy_filtered[[study]]))
+  data.frame(phyloseq::tax_table(phy), check.names = FALSE) %>%
+    tibble::rownames_to_column("feature_id") %>%
+    dplyr::filter(feature_id %in% removed) %>%
+    dplyr::mutate(reads = phyloseq::taxa_sums(phy)[feature_id], study_id = study)
+}) %>%
+  dplyr::group_by(study_id, Kingdom, Phylum, Class, Order, Family) %>%
+  dplyr::summarise(n_features = dplyr::n(), reads = sum(reads), .groups = "drop") %>%
+  dplyr::arrange(study_id, dplyr::desc(reads))
+
+knitr::kable(removed_taxonomy)
+```
+
+```{r sample-retention}
+# 시료별 read 유지율: 특정 연구·군에서 많이 빠지는지 본다
+purrr::imap_dfr(phy_named, ~ data.frame(phyloseq::sample_data(.x), check.names = FALSE) %>%
+  tibble::rownames_to_column("sample_id") %>%
+  dplyr::transmute(study_id = .y, sample_id, group, control_type,
+                   reads_before = phyloseq::sample_sums(.x)[sample_id],
+                   reads_after = phyloseq::sample_sums(phy_filtered[[.y]])[sample_id])) %>%
+  dplyr::mutate(retained_pct = 100 * reads_after / reads_before) %>%
+  dplyr::group_by(study_id, control_type, group) %>%
+  dplyr::summarise(n = dplyr::n(), min_retained_pct = round(min(retained_pct), 1),
+                   median_retained_pct = round(median(retained_pct), 1), .groups = "drop") %>%
+  knitr::kable()
+```
+
+## 6. 저장
+
+사용자 확인 후 실행한다.
+
+```{r save}
+dir.create(file.path(out, "phyloseq"), recursive = TRUE, showWarnings = FALSE)
+purrr::iwalk(phy_filtered, ~ saveRDS(.x, file.path(out, "phyloseq", paste0("phy_", .y, "_filtered.rds"))))
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

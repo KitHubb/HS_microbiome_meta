@@ -1,0 +1,286 @@
+---
+title: "05_meta_analysis"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 1. 범위
+
+- 연구별 phyloseq을 genus로 묶은 뒤 합쳐, HS case vs HC의 genus 차이가 연구 간에 재현되는지 본다.
+- ASV는 합치지 않는다(Naik 2020은 V1–V3, 나머지는 V3–V4).
+- 주 분석: one-stage mixed model. 민감도 분석: two-stage random-effects meta-analysis.
+- study는 항상 모형에 남긴다. batch correction은 민감도 분석에서만 쓴다.
+- 이전 결과: `result/old/four_study_combined/`(17 core genera 중 13개 FDR < 0.05)
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 400, fig.retina = 1)
+
+library(phyloseq)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(stringr)
+library(ggplot2)
+library(lmerTest)
+library(metafor)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "05_meta_analysis")
+set.seed(42)
+
+input_stage <- "02_preprocessing"     # 또는 "03_decontamination"
+studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022", "Hsu_2022")
+hs_case_groups  <- c("HSL", "HSU")     # 04와 같게 둔다
+sampling_method_keep <- "Swab"
+min_reads <- 1000
+min_prevalence_each_study <- 0.10      # 이전 core 기준
+min_total_each_study <- 10
+
+fmt_p <- function(x) dplyr::case_when(is.na(x) ~ "NA", x <= 0.0001 ~ "<0.0001",
+                                      TRUE ~ sub("[.]?0+$", "", formatC(x, format = "f", digits = 4)))
+```
+
+## 2. Genus 통합 table
+
+```{r genus-merge}
+phy_files <- list.files(file.path(project_root, "result", input_stage, "phyloseq"),
+                        pattern = "[.]rds$", full.names = TRUE)
+phy_files <- phy_files[stringr::str_extract(basename(phy_files), "(?<=^phy_)[A-Za-z]+_[0-9]{4}") %in% studies_keep]
+
+# 연구별 genus count (study × sample), 메타데이터
+genus_long <- phy_files %>%
+  rlang::set_names(stringr::str_extract(basename(phy_files), "(?<=^phy_)[A-Za-z]+_[0-9]{4}")) %>%
+  purrr::imap_dfr(function(path, study) {
+    readRDS(path) %>%
+      phyloseq::tax_glom("Genus", NArm = FALSE) %>%
+      phyloseq::psmelt() %>%
+      dplyr::transmute(study_id = study, sample_id = Sample, Genus, count = Abundance)
+  })
+
+sample_meta <- phy_files %>%
+  purrr::map_dfr(~ data.frame(phyloseq::sample_data(readRDS(.x)), check.names = FALSE) %>%
+    tibble::rownames_to_column("sample_id")) %>%
+  dplyr::mutate(model_group = dplyr::case_when(group == "HC" ~ "HC", group %in% hs_case_groups ~ "HS_case"))
+
+genus_reads <- genus_long %>% dplyr::group_by(study_id, sample_id) %>% dplyr::summarise(reads = sum(count), .groups = "drop")
+
+# 1차 분석 시료: true, swab, read 기준, HS case/HC, 연구 안에서 두 군이 모두 있는 부위
+primary_meta <- sample_meta %>%
+  dplyr::inner_join(genus_reads, by = c("study_id", "sample_id")) %>%
+  dplyr::filter(control_type == "true", sampling_method %in% sampling_method_keep,
+                reads >= min_reads, !is.na(model_group)) %>%
+  dplyr::group_by(study_id, body_site_harmonized) %>%
+  dplyr::filter(dplyr::n_distinct(model_group) == 2) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(model_group = factor(model_group, levels = c("HC", "HS_case")),
+                study_id = factor(study_id))
+
+# genus × sample matrix (union, 빈칸 0)
+genus_counts <- genus_long %>%
+  dplyr::semi_join(primary_meta, by = c("study_id", "sample_id")) %>%
+  dplyr::mutate(sample_uid = paste(study_id, sample_id, sep = "::")) %>%
+  dplyr::group_by(Genus, sample_uid) %>% dplyr::summarise(count = sum(count), .groups = "drop") %>%
+  tidyr::pivot_wider(names_from = sample_uid, values_from = count, values_fill = 0) %>%
+  tibble::column_to_rownames("Genus") %>% as.matrix()
+genus_counts <- genus_counts[, primary_meta$sample_uid]
+
+primary_meta %>% dplyr::count(study_id, model_group) %>%
+  tidyr::pivot_wider(names_from = model_group, values_from = n) %>%
+  dplyr::left_join(primary_meta %>% dplyr::group_by(study_id) %>%
+                     dplyr::summarise(subjects = dplyr::n_distinct(subject_uid)), by = "study_id") %>%
+  knitr::kable()
+```
+
+## 3. Core genus filter와 CLR
+
+```{r core-filter}
+eligibility <- primary_meta %>%
+  dplyr::group_split(study_id) %>%
+  purrr::map_dfr(function(meta) {
+    m <- genus_counts[, meta$sample_uid, drop = FALSE]
+    tibble::tibble(Genus = rownames(m), study_id = as.character(meta$study_id[1]),
+                   prevalence = rowMeans(m > 0), total = rowSums(m))
+  }) %>%
+  dplyr::mutate(pass = prevalence >= min_prevalence_each_study & total >= min_total_each_study)
+
+core_genera <- eligibility %>%
+  dplyr::group_by(Genus) %>%
+  dplyr::summarise(n_pass = sum(pass)) %>%
+  dplyr::filter(n_pass == dplyr::n_distinct(primary_meta$study_id)) %>%
+  dplyr::pull(Genus)
+length(core_genera)
+
+# CLR: 전체 genus로 계산한 뒤 core genus만 검정에 쓴다 (사용자 확인: 이전 분석은 core만으로 CLR)
+clr <- log(genus_counts + 0.5)
+clr <- sweep(clr, 2, colMeans(clr), "-")
+```
+
+## 4. 주 분석: one-stage mixed model
+
+`genus CLR ~ model_group + study_id + body_site_harmonized + (1 | subject_uid)`, BH.
+
+```{r mixed-model}
+mixed <- purrr::map_dfr(core_genera, function(genus) {
+  d <- primary_meta %>% dplyr::mutate(value = clr[genus, sample_uid])
+  fit <- lmerTest::lmer(value ~ model_group + study_id + body_site_harmonized + (1 | subject_uid), data = d)
+  co <- summary(fit)$coefficients["model_groupHS_case", ]
+  tibble::tibble(Genus = genus, effect_clr = co[["Estimate"]], se = co[["Std. Error"]], p = co[["Pr(>|t|)"]],
+                 n_samples = nrow(d), n_subjects = dplyr::n_distinct(d$subject_uid))
+}) %>%
+  dplyr::mutate(q = p.adjust(p, method = "BH"),
+                ci_low = effect_clr - 1.96 * se, ci_high = effect_clr + 1.96 * se) %>%
+  dplyr::arrange(p)
+
+mixed %>% dplyr::mutate(dplyr::across(c(p, q), fmt_p)) %>% knitr::kable(digits = 3)
+```
+
+## 5. 민감도 분석: two-stage random-effects
+
+- 연구별로 같은 mixed model(study 항 제외)을 맞춰 효과와 SE를 얻고, `metafor::rma(method = "REML")`로 합친다.
+- I²와 τ²를 보고, one-stage 결과와 방향 일치율·Spearman 상관을 비교한다.
+
+```{r two-stage}
+study_effects <- tidyr::crossing(Genus = core_genera, study_id = levels(primary_meta$study_id)) %>%
+  purrr::pmap_dfr(function(Genus, study_id) {
+    d <- primary_meta %>% dplyr::filter(.data$study_id == .env$study_id) %>%
+      dplyr::mutate(value = clr[Genus, sample_uid])
+    rhs <- if (dplyr::n_distinct(d$body_site_harmonized) > 1) "model_group + body_site_harmonized" else "model_group"
+    fit <- if (dplyr::n_distinct(d$subject_uid) < nrow(d)) {
+      lmerTest::lmer(as.formula(paste("value ~", rhs, "+ (1 | subject_uid)")), data = d)
+    } else {
+      lm(as.formula(paste("value ~", rhs)), data = d)
+    }
+    co <- summary(fit)$coefficients["model_groupHS_case", ]
+    tibble::tibble(Genus = Genus, study_id = study_id, effect_clr = co[["Estimate"]], se = co[["Std. Error"]])
+  })
+
+meta_re <- study_effects %>%
+  dplyr::group_by(Genus) %>%
+  dplyr::group_modify(function(d, ...) {
+    fit <- metafor::rma(yi = effect_clr, sei = se, data = d, method = "REML")
+    tibble::tibble(pooled_effect = as.numeric(fit$b), se = fit$se, p = fit$pval, I2 = fit$I2, tau2 = fit$tau2)
+  }) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(q = p.adjust(p, method = "BH"))
+
+concordance <- mixed %>% dplyr::select(Genus, one_stage = effect_clr) %>%
+  dplyr::inner_join(meta_re %>% dplyr::select(Genus, two_stage = pooled_effect), by = "Genus")
+tibble::tibble(spearman_rho = cor(concordance$one_stage, concordance$two_stage, method = "spearman"),
+               same_direction = sum(sign(concordance$one_stage) == sign(concordance$two_stage)),
+               n_genera = nrow(concordance)) %>%
+  knitr::kable(digits = 3)
+```
+
+## 6. Forest plot (Fig. 2 후보)
+
+```{r forest, fig.width=10, fig.height=7}
+forest_df <- dplyr::bind_rows(
+  study_effects %>% dplyr::mutate(source = study_id),
+  mixed %>% dplyr::transmute(Genus, effect_clr, se, source = "Pooled (one-stage)")) %>%
+  dplyr::mutate(Genus = factor(Genus, levels = rev(mixed$Genus)),
+                source = factor(source, levels = c(levels(primary_meta$study_id), "Pooled (one-stage)")))
+
+forest_plot <- ggplot(forest_df, aes(effect_clr, Genus, colour = source)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_pointrange(aes(xmin = effect_clr - 1.96 * se, xmax = effect_clr + 1.96 * se),
+                  position = position_dodge(width = 0.7), size = 0.3) +
+  labs(x = "HS case vs HC (CLR difference, 95% CI)", y = NULL, colour = NULL) +
+  theme_bw()
+print(forest_plot)
+```
+
+## 7. 견고성
+
+### Leave-one-study-out
+
+```{r loso-model}
+loso <- purrr::map_dfr(levels(primary_meta$study_id), function(left_out) {
+  d0 <- primary_meta %>% dplyr::filter(study_id != left_out) %>% droplevels()
+  purrr::map_dfr(core_genera, function(genus) {
+    d <- d0 %>% dplyr::mutate(value = clr[genus, sample_uid])
+    fit <- lmerTest::lmer(value ~ model_group + study_id + body_site_harmonized + (1 | subject_uid), data = d)
+    co <- summary(fit)$coefficients["model_groupHS_case", ]
+    tibble::tibble(left_out = left_out, Genus = genus, effect_clr = co[["Estimate"]], p = co[["Pr(>|t|)"]])
+  }) %>% dplyr::mutate(q = p.adjust(p, method = "BH"))
+})
+
+# 전체 결과와 방향이 같은지, q < 0.05가 유지되는지
+loso %>%
+  dplyr::left_join(mixed %>% dplyr::select(Genus, full_effect = effect_clr, full_q = q), by = "Genus") %>%
+  dplyr::group_by(Genus) %>%
+  dplyr::summarise(same_direction = sum(sign(effect_clr) == sign(full_effect)),
+                   significant = sum(q < 0.05), n_leave_out = dplyr::n(), full_q = fmt_p(dplyr::first(full_q))) %>%
+  dplyr::arrange(dplyr::desc(significant)) %>%
+  knitr::kable()
+```
+
+### DA 도구 비교
+
+- MaAsLin3, ANCOM-BC2, ALDEx2를 같은 시료·genus에 돌려 방향과 유의성이 겹치는 genus를 본다.
+- 도구별 모형식(study, body site, subject 반영 방식)은 각 패키지 사용법을 확인한 뒤 정한다.
+
+```{r da-tools, eval=FALSE}
+# MaAsLin3 / ANCOM-BC2 / ALDEx2 실행과 결과 비교표
+```
+
+## 8. 통합 ordination
+
+- 전체 genus CLR의 Aitchison PCoA를 study와 군으로 색칠해 study 효과를 본다.
+- PERMANOVA `~ study_id + model_group`(시료 단위, 반복 미반영 → 참고용).
+- MMUPHin 보정 전후 비교는 민감도 분석으로 따로 둔다.
+
+```{r pooled-pcoa, fig.width=11, fig.height=5}
+d <- dist(t(clr))
+pc <- cmdscale(d, k = 2, eig = TRUE)
+var_pct <- round(100 * pc$eig[1:2] / sum(pc$eig[pc$eig > 0]), 1)
+pcoa_df <- primary_meta %>% dplyr::mutate(PC1 = pc$points[sample_uid, 1], PC2 = pc$points[sample_uid, 2])
+
+set.seed(42)
+perm <- vegan::adonis2(d ~ study_id + model_group, data = primary_meta, permutations = 9999, by = "margin")
+knitr::kable(as.data.frame(perm), digits = 4)
+
+pooled_pcoa <- pcoa_df %>%
+  tidyr::pivot_longer(c(study_id, model_group), names_to = "colour_by", values_to = "level",
+                      values_transform = as.character) %>%
+  ggplot(aes(PC1, PC2, colour = level)) +
+  geom_point(size = 1.2, alpha = 0.8) +
+  facet_wrap(~ colour_by, nrow = 1) +
+  labs(x = paste0("PC1 (", var_pct[1], "%)"), y = paste0("PC2 (", var_pct[2], "%)"), colour = NULL) +
+  theme_bw()
+print(pooled_pcoa)
+```
+
+```{r mmuphin, eval=FALSE}
+# MMUPHin::adjust_batch(batch = "study_id", covariates = "model_group") 전후 PCoA 비교
+```
+
+## 9. Alpha diversity 통합
+
+- 04의 연구별 alpha 효과 크기(대상자 평균 기준)를 `metafor`로 합친다.
+
+```{r alpha-meta, eval=FALSE}
+# 04 alpha 결과를 읽어 연구별 표준화 평균 차이(SMD) 계산 후 random-effects 통합
+```
+
+## 10. 저장
+
+사용자 확인 후 실행한다.
+
+```{r save, eval=FALSE}
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
+writexl::write_xlsx(list(mixed_model = mixed, study_effects = study_effects, random_effects = meta_re,
+                         loso = loso, core_eligibility = eligibility),
+                    file.path(out, paste0("05_meta_analysis_", format(Sys.Date(), "%y%m%d"), ".xlsx")))
+saveRDS(list(counts = genus_counts, metadata = primary_meta, core_genera = core_genera),
+        file.path(out, "genus_merged_primary.rds"))   # 06 입력
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

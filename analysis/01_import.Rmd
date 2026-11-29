@@ -1,0 +1,296 @@
+---
+title: "01_import"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 1. 목적
+
+- 수집한 공개 HS 피부 16S 데이터셋을 연구별 phyloseq 객체로 만든다. 제외 예정 연구도 import하고, 제외는 이후 단계에서 적용한다.
+- 연구별 메타데이터는 원본 열을 유지하고, 공통 분석 열(`group`, `subject_uid`, `body_site_harmonized`, `control_type` 등)을 추가한다.
+- 이 단계에서는 taxonomy filtering, abundance filtering, rarefaction을 하지 않는다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+
+library(phyloseq)
+library(rhdf5)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(stringr)
+library(readr)
+library(ggplot2)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+data_root <- file.path(project_root, "..", "03_Results")
+out <- file.path(project_root, "result", "01_import")
+```
+
+## 2. 입력 파일
+
+- 입력: `03_Results/preprocess/<연구>/`(서버에서 옮김, `FILE_MANIFEST.tsv`·`SHA256SUMS.txt` 포함)
+- DADA2: 영역별 고정 길이, maxEE 4/4 결과(2026-11-29 사용자 결정). V3–V4는 260/220(Ring 2017만 230/220), V1–V3는 260/250이다. `qza_qzv/denoising-stats.qza`의 연구별 평균 non-chimeric read가 `dada2_fixed_length_maxEE44_stage_summary.tsv`와 같음을 확인했다(Naik 29,221, Schneider 159,416, Lam 10,617, McCarthy 36,060).
+- Lev-Tov 2026은 처리 결과가 없고 데이터 구성 문제가 있어 import하지 않는다(사용자 결정).
+
+```{r inputs}
+inputs <- tibble::tribble(
+  ~study_id,          ~folder,            ~metadata_file,                                   ~target_region,
+  "Schneider_2020",   "Schneider2020",    "PRJNA549733_qiime_metadata.tsv",                 "V3-V4",
+  "Naik_2020",        "Naik2020",         "PRJNA543491_skin_controls_qiime_metadata.tsv",   "V1-V3",
+  "Lam_2021",         "Lam2021",          "PRJNA687260_skin_qiime_metadata.tsv",            "V3-V4",
+  "McCarthy_2022",    "McCarthy2022",     "PRJEB43835_skin_qiime_metadata.tsv",             "V3-V4",
+  "Ring_2017",        "Ring2017",         "PRJEB15266_skin_blank_qiime_metadata.tsv",       "V3-V4",
+  "GueninMace_2020",  "GueninMace2020",   "PRJNA661179_qiime_metadata.tsv",                 "V3-V4",
+  "Hsu_2022",         "Hsu2022",          "PRJNA724864_qiime_metadata.tsv",                 "V3-V4",
+  "Pardo_2024",       "Pardo2024",        "Pardo_complete_pairs_qiime_metadata.tsv",        "V1-V3"
+) %>%
+  dplyr::mutate(
+    table_qza    = file.path(data_root, "preprocess", folder, "qza_qzv", "feature-table.qza"),
+    taxonomy_qza = file.path(data_root, "preprocess", folder, "qza_qzv", "taxonomy-GG2.qza"),
+    metadata_path = file.path(data_root, "preprocess", folder, "metadata", metadata_file)
+  )
+
+# 입력 파일 존재 여부와 MD5
+inputs %>%
+  dplyr::select(study_id, table_qza, taxonomy_qza, metadata_path) %>%
+  tidyr::pivot_longer(-study_id, names_to = "input", values_to = "path") %>%
+  dplyr::mutate(exists = file.exists(path),
+                md5 = dplyr::if_else(exists, unname(tools::md5sum(path)), NA_character_)) %>%
+  dplyr::select(-path) %>%
+  knitr::kable()
+```
+
+## 3. 메타데이터 통일
+
+- `group`: 병변 상태로 HSL / HSN / HC / HSU(HS이나 병변 상태 미상)를 정한다. 기준은 이전 분석과 같다.
+- `control_type`: negative·blank·collection control은 `NC`, mock은 `mock`, 나머지는 `true`.
+- `subject_uid`, `sample_uid`: 연구 간 ID 충돌을 막기 위해 `study_id::` 접두어를 붙인다.
+- `body_site_harmonized`: 부위 이름만 통일하고 원래 값(`body_site`)은 그대로 둔다.
+
+```{r metadata}
+metadata <- inputs %>%
+  dplyr::mutate(meta = purrr::map(metadata_path, ~ readr::read_tsv(.x, col_types = readr::cols(.default = "c")) %>%
+    dplyr::rename(sample_id = 1) %>%
+    dplyr::filter(sample_id != "#q2:types") %>%
+    dplyr::rename_with(~ stringr::str_replace_all(.x, "-", "_")) %>%
+    # 원본의 target_region 열(Naik)은 입력 표의 값과 겹치지 않게 이름을 바꾼다
+    dplyr::rename(dplyr::any_of(c(target_region_source = "target_region"))) %>%
+    # sample_role 열이 없는 연구도 같은 열 구성을 갖도록 빈 열을 붙인다
+    dplyr::bind_rows(tibble::tibble(sample_role = character())))) %>%
+  dplyr::select(study_id, target_region, meta) %>%
+  tidyr::unnest(meta) %>%
+  dplyr::mutate(
+    lesion  = stringr::str_to_lower(stringr::str_remove_all(lesion_status, "[_ -]")),
+    disease = stringr::str_to_lower(stringr::str_remove_all(disease_group, "[_ -]")),
+    # 연구마다 표기가 다르다: Lesion/lesional, Non-lesion/nonlesional, healthy/healthy_control, NR 등
+    group = dplyr::case_when(
+      lesion %in% c("lesion", "lesional") ~ "HSL",
+      lesion %in% c("nonlesion", "nonlesional", "unaffected") ~ "HSN",
+      lesion %in% c("healthy", "normal") | disease %in% c("healthycontrol", "healthy", "hc") ~ "HC",
+      disease == "hs" & lesion %in% c("unknownhsstatus", "unknown", "nr", "na", "") ~ "HSU",
+      TRUE ~ NA_character_),
+    control_text = paste(lesion_status, disease_group, dplyr::coalesce(sample_role, "")),
+    control_type = dplyr::case_when(
+      stringr::str_detect(control_text, stringr::regex("mock", ignore_case = TRUE)) ~ "mock",
+      stringr::str_detect(control_text, stringr::regex("negative|blank|collection[- ]?control", ignore_case = TRUE)) ~ "NC",
+      TRUE ~ "true"),
+    body_site_harmonized = dplyr::case_when(
+      stringr::str_to_lower(body_site) == "axilla" ~ "Axilla",
+      stringr::str_to_lower(body_site) %in% c("groin", "inguinal-crease", "inguinal crease") ~ "Groin",
+      stringr::str_to_lower(body_site) %in% c("gluteal-crease", "gluteal crease") ~ "Gluteal",
+      stringr::str_to_lower(body_site) == "inframammary" ~ "Inframammary",
+      stringr::str_to_lower(body_site) == "back" ~ "Back",
+      TRUE ~ body_site),
+    subject_uid = paste(study_id, subject_id, sep = "::"),
+    sample_uid  = paste(study_id, sample_id, sep = "::"),
+    group = factor(group, levels = c("HC", "HSL", "HSN", "HSU"))
+  ) %>%
+  dplyr::select(-lesion, -disease, -control_text)
+
+# 군 정의가 안 된 true 시료는 원본 값을 확인한다
+metadata %>%
+  dplyr::filter(control_type == "true", is.na(group)) %>%
+  dplyr::count(study_id, disease_group, lesion_status) %>%
+  knitr::kable()
+```
+
+## 4. Phyloseq import
+
+qza는 zip 파일이다. 안의 `feature-table.biom`과 `taxonomy.tsv`를 꺼내 phyloseq을 만든다(`qiime2R`는 Bioconductor 의존성이 많아 쓰지 않음).
+
+```{r import}
+# qza 안의 data 파일 하나를 임시 폴더에 풀어 경로를 돌려준다 (16개 qza에 반복 사용)
+qza_data_file <- function(qza, pattern) {
+  td <- tempfile("qza_")
+  hit <- grep(pattern, unzip(qza, list = TRUE)$Name, value = TRUE)
+  unzip(qza, files = hit, exdir = td)
+  file.path(td, hit)
+}
+
+# BIOM v2 (HDF5) feature table → feature × sample count matrix.
+# biomformat::read_biom()은 rhdf5를 attach하지 않으면 HDF5를 못 읽는 경우가 있어 직접 읽는다.
+read_biom_counts <- function(path) {
+  feature_ids <- as.vector(rhdf5::h5read(path, "observation/ids"))
+  sample_ids  <- as.vector(rhdf5::h5read(path, "sample/ids"))
+  indptr      <- as.vector(rhdf5::h5read(path, "observation/matrix/indptr"))
+  counts <- Matrix::sparseMatrix(
+    i = rep(seq_along(feature_ids), diff(indptr)),
+    j = as.vector(rhdf5::h5read(path, "observation/matrix/indices")) + 1,
+    x = as.vector(rhdf5::h5read(path, "observation/matrix/data")),
+    dims = c(length(feature_ids), length(sample_ids)),
+    dimnames = list(feature_ids, sample_ids))
+  as.matrix(counts)
+}
+
+phy_list <- inputs %>%
+  dplyr::mutate(phy = purrr::map2(table_qza, taxonomy_qza, function(table_qza, taxonomy_qza) {
+    counts <- read_biom_counts(qza_data_file(table_qza, "data/feature-table[.]biom$"))
+    tax <- readr::read_tsv(qza_data_file(taxonomy_qza, "data/taxonomy[.]tsv$"), col_types = "ccd") %>%
+      dplyr::rename(feature_id = 1, taxon = 2) %>%
+      tidyr::separate_wider_delim(taxon, delim = ";", names = c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"),
+                                  too_few = "align_start", too_many = "drop") %>%
+      dplyr::mutate(dplyr::across(Kingdom:Species, stringr::str_squish)) %>%
+      dplyr::select(feature_id, Kingdom:Species) %>%
+      dplyr::filter(feature_id %in% rownames(counts)) %>%
+      tibble::column_to_rownames("feature_id") %>% as.matrix()
+    phyloseq::phyloseq(phyloseq::otu_table(counts, taxa_are_rows = TRUE),
+                       phyloseq::tax_table(tax[rownames(counts), , drop = FALSE]))
+  })) %>%
+  dplyr::select(study_id, phy) %>%
+  tibble::deframe()
+
+# 메타데이터 연결: table과 메타데이터에 모두 있는 시료만 남기고, 불일치는 5절에서 따로 본다
+phy_list <- purrr::imap(phy_list, function(phy, study) {
+  meta <- metadata %>%
+    dplyr::filter(study_id == study, sample_id %in% phyloseq::sample_names(phy)) %>%
+    tibble::column_to_rownames("sample_id") %>%
+    data.frame(check.names = FALSE)
+  phy <- phyloseq::prune_samples(rownames(meta), phy)
+  phyloseq::sample_data(phy) <- phyloseq::sample_data(meta)
+  phy
+})
+
+phy_list
+```
+
+## 5. 검증
+
+### Table–메타데이터 SampleID 대조
+
+```{r id-check}
+id_check <- inputs %>%
+  dplyr::mutate(
+    table_ids = purrr::map(table_qza, ~ colnames(read_biom_counts(qza_data_file(.x, "data/feature-table[.]biom$")))),
+    meta_ids  = purrr::map(study_id, ~ metadata$sample_id[metadata$study_id == .x]),
+    n_table = lengths(table_ids),
+    n_metadata = lengths(meta_ids),
+    n_shared = purrr::map2_int(table_ids, meta_ids, ~ length(intersect(.x, .y))),
+    duplicated_metadata = purrr::map_int(meta_ids, ~ sum(duplicated(.x))),
+    table_only = purrr::map2_chr(table_ids, meta_ids, ~ paste(setdiff(.x, .y), collapse = ", ")),
+    metadata_only = purrr::map2_chr(table_ids, meta_ids, ~ paste(setdiff(.y, .x), collapse = ", "))
+  ) %>%
+  dplyr::select(study_id, n_table, n_metadata, n_shared, duplicated_metadata, table_only, metadata_only)
+
+knitr::kable(id_check)
+```
+
+### 연구별 시료·대상자·군 구성
+
+```{r inventory}
+sample_df <- purrr::imap_dfr(phy_list, ~ data.frame(phyloseq::sample_data(.x), check.names = FALSE) %>%
+  tibble::rownames_to_column("sample_id") %>%
+  dplyr::mutate(reads = phyloseq::sample_sums(.x)[sample_id],
+                n_taxa_study = phyloseq::ntaxa(.x)))
+
+inventory <- sample_df %>%
+  dplyr::group_by(study_id, target_region) %>%
+  dplyr::summarise(
+    n_taxa = dplyr::first(n_taxa_study),
+    n_samples = dplyr::n(),
+    n_true = sum(control_type == "true"),
+    n_NC = sum(control_type == "NC"),
+    n_mock = sum(control_type == "mock"),
+    n_subjects = dplyr::n_distinct(subject_uid[control_type == "true"]),
+    HSL = sum(group == "HSL", na.rm = TRUE),
+    HSN = sum(group == "HSN", na.rm = TRUE),
+    HC  = sum(group == "HC",  na.rm = TRUE),
+    HSU = sum(group == "HSU", na.rm = TRUE),
+    sampling_method = paste(sort(unique(sampling_method)), collapse = ", "),
+    .groups = "drop")
+
+knitr::kable(inventory)
+```
+
+### Read depth
+
+```{r depth, fig.width=10, fig.height=4}
+sample_df %>%
+  dplyr::group_by(study_id, control_type) %>%
+  dplyr::summarise(n = dplyr::n(), min = min(reads), q10 = quantile(reads, 0.1),
+                   median = median(reads), max = max(reads), .groups = "drop") %>%
+  dplyr::mutate(dplyr::across(min:max, round)) %>%
+  knitr::kable()
+
+depth_plot <- ggplot(sample_df, aes(reads, fill = control_type)) +
+  geom_histogram(bins = 40) +
+  scale_x_log10(labels = scales::label_comma()) +
+  facet_wrap(~ study_id, nrow = 1, scales = "free_y") +
+  labs(x = "Reads per sample (log10)", y = "Samples", fill = NULL) +
+  theme_bw()
+print(depth_plot)
+```
+
+### 메타데이터 완성도 (Supplementary Fig. 1 후보)
+
+```{r completeness, fig.width=8, fig.height=4}
+# 필수·권장 열. 연구에 열이 없으면 0%로 표시한다.
+completeness_vars <- c("subject_id", "group", "body_site", "sampling_method", "control_type",
+                       "age", "sex", "BMI", "smoking", "Hurley_stage")
+
+completeness <- sample_df %>%
+  dplyr::filter(control_type == "true") %>%
+  dplyr::select(study_id, dplyr::any_of(completeness_vars)) %>%
+  dplyr::mutate(dplyr::across(-study_id, as.character)) %>%
+  tidyr::pivot_longer(-study_id, names_to = "variable", values_to = "value") %>%
+  dplyr::group_by(study_id, variable) %>%
+  dplyr::summarise(available_pct = 100 * mean(!is.na(value) & !value %in% c("", "NA", "not applicable")),
+                   .groups = "drop") %>%
+  tidyr::complete(study_id, variable = completeness_vars, fill = list(available_pct = 0)) %>%
+  dplyr::mutate(variable = factor(variable, levels = rev(completeness_vars)))
+
+completeness_plot <- ggplot(completeness, aes(study_id, variable, fill = available_pct)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = round(available_pct)), size = 3) +
+  scale_fill_gradient(low = "grey95", high = "#2c7fb8", limits = c(0, 100)) +
+  labs(x = NULL, y = NULL, fill = "Available (%)") +
+  theme_bw()
+print(completeness_plot)
+```
+
+## 6. 확인할 결정
+
+- Ring 2017: 18S read 포함 여부와 처리 방법(서버 처리 기록상 16S prefilter 후 분석됨)
+- Guenin-Macé 2020: non-chimeric read 유지율 약 4%로 낮음
+- Hsu 2022: `lesion_status`, `body_site`가 모두 NR → HS 시료는 HSU로 분류됨. 메타데이터 보완 가능성
+- Pardo 2024: HC 없음, swab·superficial biopsy·deep biopsy가 섞여 있음
+- `HSU`(HS이나 병변 상태 미상)를 1차 분석에서 HSL과 합칠지 여부(이전 분석은 합침)
+
+## 7. 저장
+
+사용자 확인 후 실행한다.
+
+```{r save}
+dir.create(file.path(out, "phyloseq"), recursive = TRUE, showWarnings = FALSE)
+purrr::iwalk(phy_list, ~ saveRDS(.x, file.path(out, "phyloseq", paste0("phy_", .y, "_original.rds"))))
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

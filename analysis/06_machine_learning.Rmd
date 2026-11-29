@@ -1,0 +1,147 @@
+---
+title: "06_machine_learning"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 1. 범위
+
+- HS case vs HC를 genus 조성으로 구분하는 신호가 연구 간에 일반화되는지 본다. 진단 모델로 주장하지 않는다.
+- 입력: 05의 genus 통합 table(`result/05_meta_analysis/genus_merged_primary.rds`).
+- 검증 3가지: 연구 내 CV, 연구 간 CSV(pairwise), LOSO(leave-one-study-out).
+- 같은 대상자의 시료가 train과 test에 함께 들어가지 않게 대상자 단위로 나눈다.
+- 참고: Thomas et al. 2019 (Nat Med), Romano et al. 2025 (Nat Commun), `SIAMCAT`
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 400, fig.retina = 1)
+
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(ggplot2)
+library(SIAMCAT)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "06_machine_learning")
+set.seed(42)
+
+# 사용자 확인 필요
+feature_set <- "core"          # "core"(05 core genus) 또는 "all"(prevalence filter 후 전체 genus)
+norm_method <- "log.clr"       # SIAMCAT normalize.features 방법
+min_study_n_train <- 20        # 이보다 작은 연구(Lam 2021, n = 13)는 학습에 쓰지 않고 test에만 쓴다
+```
+
+## 2. 입력
+
+```{r import}
+merged <- readRDS(file.path(project_root, "result", "05_meta_analysis", "genus_merged_primary.rds"))
+meta <- merged$metadata %>% tibble::column_to_rownames("sample_uid") %>% data.frame(check.names = FALSE)
+features <- merged$counts
+if (feature_set == "core") features <- features[merged$core_genera, , drop = FALSE]
+rel <- sweep(features, 2, colSums(merged$counts), "/")   # 전체 genus read 대비 상대 조성
+
+meta %>% dplyr::count(study_id, model_group) %>%
+  tidyr::pivot_wider(names_from = model_group, values_from = n) %>% knitr::kable()
+```
+
+## 3. 연구 내 CV
+
+- 연구마다 10-fold × 10회 반복, 대상자 단위 분할(`inseparable = "subject_uid"`).
+- 모델: random forest (`method = "randomForest"`).
+
+```{r within-study-cv}
+fit_siamcat <- function(sample_ids) {
+  sc <- SIAMCAT::siamcat(feat = rel[, sample_ids, drop = FALSE],
+                         meta = meta[sample_ids, , drop = FALSE],
+                         label = "model_group", case = "HS_case")
+  sc <- SIAMCAT::filter.features(sc, filter.method = "prevalence", cutoff = 0.05, verbose = 0)
+  sc <- SIAMCAT::normalize.features(sc, norm.method = norm_method, verbose = 0)
+  sc
+}
+
+within_cv <- purrr::map_dfr(unique(as.character(meta$study_id)), function(study) {
+  ids <- rownames(meta)[meta$study_id == study]
+  sc <- fit_siamcat(ids)
+  sc <- SIAMCAT::create.data.split(sc, num.folds = 10, num.resample = 10,
+                                   inseparable = "subject_uid", verbose = 0)
+  sc <- SIAMCAT::train.model(sc, method = "randomForest", verbose = 0)
+  sc <- SIAMCAT::make.predictions(sc, verbose = 0)
+  sc <- SIAMCAT::evaluate.predictions(sc, verbose = 0)
+  tibble::tibble(train = study, test = study, AUROC = as.numeric(SIAMCAT::eval_data(sc)$auroc))
+})
+knitr::kable(within_cv, digits = 3)
+```
+
+## 4. 연구 간 CSV와 LOSO
+
+- CSV: 연구 A 전체로 학습 → 연구 B로 검증(모든 순서쌍).
+- LOSO: 한 연구를 빼고 나머지로 학습 → 뺀 연구로 검증.
+- 학습용 연구는 `min_study_n_train` 이상인 연구만 쓴다.
+
+```{r cross-study, eval=FALSE}
+# train_ids로 학습한 모델을 test_ids에 적용해 AUROC를 구한다
+train_and_test <- function(train_ids, test_ids) {
+  sc_train <- fit_siamcat(train_ids)
+  sc_train <- SIAMCAT::create.data.split(sc_train, num.folds = 10, num.resample = 1,
+                                         inseparable = "subject_uid", verbose = 0)
+  sc_train <- SIAMCAT::train.model(sc_train, method = "randomForest", verbose = 0)
+  sc_test <- SIAMCAT::siamcat(feat = rel[, test_ids, drop = FALSE], meta = meta[test_ids, , drop = FALSE],
+                              label = "model_group", case = "HS_case")
+  sc_test <- SIAMCAT::make.predictions(sc_train, siamcat.holdout = sc_test, verbose = 0)
+  sc_test <- SIAMCAT::evaluate.predictions(sc_test, verbose = 0)
+  as.numeric(SIAMCAT::eval_data(sc_test)$auroc)
+}
+
+study_n <- table(meta$study_id)
+train_studies <- names(study_n)[study_n >= min_study_n_train]
+
+csv <- tidyr::crossing(train = train_studies, test = names(study_n)) %>%
+  dplyr::filter(train != test) %>%
+  dplyr::mutate(AUROC = purrr::map2_dbl(train, test, ~ train_and_test(
+    rownames(meta)[meta$study_id == .x], rownames(meta)[meta$study_id == .y])))
+
+loso <- tibble::tibble(test = names(study_n)) %>%
+  dplyr::mutate(train = paste("all but", test),
+                AUROC = purrr::map_dbl(test, ~ train_and_test(
+                  rownames(meta)[meta$study_id != .x & meta$study_id %in% train_studies],
+                  rownames(meta)[meta$study_id == .x])))
+```
+
+## 5. AUROC matrix (Fig. 3 후보)
+
+```{r auroc-matrix, eval=FALSE, fig.width=6, fig.height=5}
+auroc_df <- dplyr::bind_rows(within_cv, csv, loso)
+auroc_plot <- ggplot(auroc_df, aes(test, train, fill = AUROC)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = sprintf("%.2f", AUROC)), size = 3) +
+  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 0.5, limits = c(0, 1)) +
+  labs(x = "Test study", y = "Training study") +
+  theme_bw()
+print(auroc_plot)
+```
+
+## 6. 추가 비교 (계획)
+
+- Feature 조합: microbiome만 / 임상 변수만 / 둘 다. 임상 변수(age, sex, BMI 등)가 충분한 연구에서만 한다.
+- 필요한 genus 수: 중요도 순으로 상위 k개 genus만 써서 LOSO AUROC가 어떻게 변하는지 본다.
+- Feature importance: LOSO 모델별 상위 genus가 05의 유의 genus와 겹치는지 본다.
+
+## 7. 저장
+
+사용자 확인 후 실행한다.
+
+```{r save, eval=FALSE}
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
+writexl::write_xlsx(list(within_cv = within_cv, cross_study = csv, loso = loso),
+                    file.path(out, paste0("06_machine_learning_", format(Sys.Date(), "%y%m%d"), ".xlsx")))
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

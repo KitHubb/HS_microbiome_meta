@@ -1,0 +1,230 @@
+# HS skin microbiome meta-analysis — 분석 지침
+
+화농성 한선염(Hidradenitis suppurativa, HS) 피부 16S rRNA amplicon 공개 데이터를 같은 기준으로 다시 처리하여 연구 간 재현되는 신호를 확인하는 메타분석이다. 모든 작업 전에 이 문서를 먼저 읽는다.
+
+## 0. 지침 우선순위
+
+1. 이 문서의 **프로젝트 규칙**(아래 1–9절과 기록)
+2. 공통 지침 [clinical-microbiome-agents-md](https://github.com/KitHubb/clinical-microbiome-agents-md)
+   - [AGENTS.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/AGENTS.md): 사용자 확인 기준, 연구설계, batch·confounding, 코딩, 검증
+   - [amplicon/AGENTS.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/amplicon/AGENTS.md): phyloseq 규칙, QC, diversity
+   - [amplicon/DECONTAM.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/amplicon/DECONTAM.md): 오염 제거 방법 선택과 승인 절차
+   - [HTML_REPORT_AGENTS.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/HTML_REPORT_AGENTS.md): HTML 보고서 문체·형식
+3. 공통 지침은 단일 코호트 임상 연구 기준이다. **연구(study)는 이 프로젝트에서 제거할 nuisance batch가 아니라 설계의 기본 단위**이므로, 공통 지침의 batch 규칙은 4절에 맞춰 적용한다.
+
+## 1. 연구 질문과 범위
+
+- 1차: HS 병변(HSL) vs 건강 대조군(HC)의 genus 조성 차이가 연구 간에 재현되는가?
+- 2차(탐색): HSL vs HS 비병변(HSN) paired 비교.
+- 확인 질문: 기존 HS 연구에서 보고된 구강·장 유래 혐기균(Peptoniphilus, Porphyromonas, Prevotella, Finegoldia, Anaerococcus) 증가와 Cutibacterium 감소가 low-biomass 오염에서 비롯된 것은 아닌가?
+- 대상: 사람 HS 피부 세균 16S amplicon, 공개 FASTQ와 sample mapping이 있는 동료심사 연구(2015년 이후).
+- 범위 밖: biopsy 단독 연구의 swab 연구와의 통합, ASV 수준 교차 연구 병합, 진단 모델의 임상 적용 주장.
+
+## 2. 폴더 구조와 파일 규칙
+
+프로젝트 루트는 `04_Analysis/`(`04_Analysis.Rproj` 위치)이다.
+
+```
+04_Analysis/
+├── AGENTS.md
+├── analysis/
+│   ├── NN_목적.Rmd            # 새 분석 Rmd (예: 01_dataset_inventory.Rmd)
+│   ├── Rscript/               # Rmd에서 source()하는 R 스크립트·함수
+│   └── old/YYMMDD_목적/       # 이전 분석 스크립트 보관 (읽기 전용)
+├── result/
+│   ├── NN_목적/               # 해당 Rmd의 최종 결과만
+│   └── old/                   # 이전 결과 보관 (읽기 전용)
+└── docs/                      # 문헌 선별표, 메타데이터 사전, 회의 메모
+```
+
+- 루트에 새 폴더를 만들지 않는다. 필요해 보이면 먼저 질문한다.
+- `analysis/old/`, `result/old/`는 참고용이다. 수정·삭제하지 않으며, 그 안의 스크립트는 옛 상대경로를 쓰므로 그대로 실행하지 않는다.
+- 새 Rmd 번호와 결과 폴더 이름을 맞춘다(`analysis/03_alpha_beta.Rmd` → `result/03_alpha_beta/`).
+- 경로는 `here::here()` 또는 Rmd setup의 `project_root` 기준으로 쓰고 `setwd()`를 쓰지 않는다.
+- 기존 `.R`/`.Rmd`를 고칠 때는 공통 지침의 backup → 부분 patch → 검증 후 backup 삭제 절차를 따른다.
+
+## 3. 데이터셋과 선정 상태
+
+| Study | 시료 | 16S 영역 | 주 분석 n | 상태 | 사유 |
+|:--|:--|:--|--:|:--|:--|
+| Schneider 2020 | swab + glue | V3–V4 | 42 | 포함 | |
+| Naik 2020 | swab | V1–V3 | 68 | 포함 | 비병변 없음, 중증도 정보 있음 |
+| Lam 2021 | swab | V3–V4 | 13 | 포함 | PCoA에서 다른 연구와 분리됨 |
+| McCarthy 2022 | swab | V3–V4 | 103 | 포함 | |
+| Ring 2017 | biopsy | (18S 포함) | – | 제외 | biopsy 단독; blank 9개 있음, 18S read 분리 필요 |
+| Guenin-Macé 2020 | biopsy | – | – | 제외 | biopsy 단독, control·메타데이터 부족 |
+| Hsu 2022 | swab | V3–V4 | 43 (HS 33, HC 10) | 포함 | 2026-11-29 추가. 병변 상태·부위 NR → HS는 HSU |
+| Pardo 2024 | – | – | – | 제외 | HC 없음 |
+| Lev-Tov 2026 | – | – | – | 제외 | HC 없음, 공개 데이터 구성 불일치(raw 97개) |
+
+- 최종 분석(04–06): Schneider 2020, Naik 2020, Lam 2021, McCarthy 2022, Hsu 2022의 5개 연구(2026-11-29 사용자 결정). 01–03은 처리된 8개 연구를 모두 다루고, 연구 선택은 04부터 `studies_keep`으로 적용한다.
+- 이전 통합(참고): 4개 연구, 226 시료 / 94명(HS 124, HC 102).
+- 문헌 tier: A = FASTQ와 메타데이터 보유, B = FASTQ는 있으나 메타데이터 불충분, C = FASTQ 비공개.
+- 선정 기준은 결과를 보고 바꾸지 않는다. 연구를 추가·제외할 때는 사유와 함께 아래 기록에 남기고 사용자 확인을 받는다.
+- 입력 위치: `../03_Results/preprocess/<연구>/qza_qzv/`(feature-table.qza, taxonomy-GG2.qza)와 `metadata/*_qiime_metadata.tsv`. 서버 원본은 `/data/home2/ksy/261001_HS_meta_analysis/03_Results/`. 파일 목록과 해시는 `FILE_MANIFEST.tsv`, `SHA256SUMS.txt`.
+
+### 메타데이터 열
+
+- 필수: `study_id`, `SampleID`, `subject_id`(study 접두어를 붙인 고유 ID), `group`(HSL/HSN/HC), `body_site`(원래 값과 통일 값 분리), `sample_type`(swab/glue/pluck/biopsy), `control_type`(true/NC/PCR NTC/mock), `region`, `platform`
+- 권장: `age`, `sex`, `BMI`, `smoking`, `Hurley_stage`
+- 기록만: 치료(항생제·biologics). 보정 변수로 쓰기 전에 연구 간 결측 패턴을 먼저 보고한다.
+- 연구별 메타데이터 완성도 표(Supplementary Fig. 1 후보)를 먼저 만든다.
+
+## 4. 메타분석 설계 원칙
+
+- **ASV를 연구 간에 합치지 않는다.** DADA2는 연구별로 따로 돌리고, 같은 taxonomy DB로 genus까지 collapse한 뒤 union하고 빈칸은 0으로 둔다. V1–V3(Naik)와 V3–V4는 genus 수준에서만 비교한다.
+- **study는 항상 모형에 남긴다.** study를 batch correction으로 지우고 pooled 검정을 주 결과로 쓰지 않는다. batch 보정(MMUPHin, ConQuR)은 민감도 분석으로만 하고 보정 전후 ordination을 함께 보인다.
+- 연구별 결과와 통합 결과를 같이 보고한다. 연구가 적을 때는 연구별 효과와 forest plot을 우선한다.
+- 주 분석(one-stage mixed model) 1개와 민감도 분석(two-stage random-effects meta-analysis, `metafor`) 1개로 시작한다. 두 결과의 방향 일치율과 상관을 보고한다.
+- 반복측정: 한 대상자의 여러 부위·병변/비병변 시료는 독립이 아니다. 시료 수와 대상자 수를 항상 따로 보고하고, subject random effect를 쓴다. PERMANOVA는 대상자 안 비교(HSL vs HSN)에만 `strata = subject_uid`를 쓰고, 대상자 간 비교(HS vs HC)는 대상자 평균 조성으로 검정한다(strata를 쓰면 대상자 간 permutation이 일어나지 않는다). 반복을 반영하지 못한 검정은 "참고용"으로 표시한다.
+- `HS_case`는 연구마다 HSL 또는 미분류 HS가 섞여 있다. HSL과 같은 뜻으로 쓰지 않으며, 정의를 결과마다 명시한다.
+- body site는 각 연구 안에서 두 군에 모두 있는 부위만 주 분석에 쓴다. 통일 규칙은 docs에 표로 남긴다.
+- 연구 간 heterogeneity(I², τ²)와 연구 하나를 뺀 leave-one-study-out 결과로 견고성을 판단한다. 가장 작은 p값을 기준으로 방법을 고르지 않는다.
+- 해석은 CLR 차이(상대 조성)로 한다. 절대량이나 fold change로 쓰지 않는다.
+
+## 5. 처리 기준 (기존 설정, 변경 시 사용자 확인)
+
+이전 분석(`result/old/four_study_combined`)의 설정이다. 재분석의 출발점으로 쓰되, 바꿀 때는 이유를 적고 사용자 확인을 받는다.
+
+| 단계 | 기존 설정 | 확인 필요 사항 |
+|:--|:--|:--|
+| Trimming | cutadapt, Q > 30 | |
+| Denoising | DADA2, 연구별. **영역별 고정 길이·maxEE 4/4**(V3–V4 260/220, Ring 230/220, V1–V3 260/250; `Output_fixed_*`) — 2026-11-29 결정 | |
+| Taxonomy | Greengenes2 2024 | GTDB 대안 여부 |
+| Depth | genus-assigned reads ≥ 1,000 | 연구별 탈락 시료가 특정 군에 몰렸는지 |
+| Genus filter | 모든 연구에서 prevalence ≥ 10% 그리고 total ≥ 10 (`core4`, 17 genera) | 연구 수가 바뀌면 다시 계산 |
+| Transform | CLR (pseudocount 확인) | |
+| 주 모형 | `genus CLR ~ group + study + body_site + (1 \| study:subject)`, BH | |
+| Alpha | rarefy 후 Observed, Shannon | rarefy depth |
+| Beta | Aitchison (rarefy 없음) | Bray–Curtis 병행 여부 |
+
+- Rarefaction depth, filter threshold, covariate, body-site 통일 규칙, decontam 방법은 사용자 확인 전에 확정하지 않는다. depth는 코드 한 줄의 상수로 노출한다.
+- Taxon 이름의 DB 접미사(`Peptoniphilus_A`, `Neisseria_563205`)는 결과 표에 그대로 두고, 그림 라벨에서만 정리할지 사용자에게 묻는다.
+
+## 6. 오염 제거
+
+- low-biomass 피부 시료이므로 오염 평가는 핵심 확인 질문이다. 공통 [DECONTAM.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/amplicon/DECONTAM.md)를 따른다.
+- 연구별로 negative control(extraction blank, PCR NTC), mock, DNA 정량값 유무를 먼저 표로 정리한다. 현재 NC 보유 후보는 Schneider, Naik, McCarthy(확인 필요)와 Ring(blank 9개)이다.
+- decontam은 **연구별로** 수행한다. 연구 간 pooled decontam은 하지 않는다.
+- 모든 연구에 같은 오염 제거를 적용할 수 없으면 "통일된 decontam 적용"이라고 쓰지 않는다. 오염 제거 전 결과와 NC 보유 연구만의 제거 후 결과를 나란히 보고한다.
+- 핵심 혐기균이 NC에서 검출되는지, 제거 후에도 HS 방향이 유지되는지를 별도로 확인한다.
+
+## 7. 분석과 그림 계획
+
+| 그림 | 내용 | 참고 |
+|:--|:--|:--|
+| Fig. 1 | A 연구 선정 흐름(PRISMA식), B–C 연구별 계통 조성, D–F 연구별 효과 크기·다양성·AUC | MetaIBS (npj Biofilms Microbiomes 2024), Duvallet 2017 |
+| Supp. Fig. 1 | 연구별 메타데이터 완성도 | |
+| Fig. 2 | DA forest plot(연구별 + pooled)과 genus heatmap | Genome Biol 2021 Fig. 5, Manghi 2026 Fig. 2 |
+| Fig. 3 | ML 비교: 연구 내 CV(80/20), 연구 간 CSV(pairwise), LOSO | Thomas 2019, Romano 2025, `SIAMCAT` |
+
+- DA는 MaAsLin3, ANCOM-BC2, ALDEx2의 공통 결과를 비교하되, 주 결과는 위 mixed model 하나로 둔다.
+- ML은 Random forest LOSO의 AUROC를 주 지표로 하고, 임상 변수만 / microbiome만 / 둘 다 쓴 모델을 비교한다. 대상자 단위로 train/test를 나눈다.
+- PCoA는 비교별로 따로 그리고 PERMANOVA 통계는 `annotate(x = -Inf, y = -Inf)`로 왼쪽 아래에 둔다. 타원은 분포 표시일 뿐 유의성 근거가 아니다.
+- 조성 그림은 개별 시료(sample view) 다음에 그룹 평균(mean view)을 보인다. 그룹 평균은 대상자 안에서 먼저 평균한 뒤 연구·군 안에서 대상자 가중치를 같게 한다.
+- facet은 한 줄(`nrow = 1`), strip에는 짧은 그룹명만 둔다. 같은 군·연구는 모든 그림에서 같은 색과 순서를 쓴다.
+
+## 8. 통계·출력 규칙
+
+- seed 42, PERMANOVA 9,999회, `betadisper()`/`permutest` 999회, Wilcoxon `exact = FALSE`.
+- p와 BH q를 항상 함께 보고한다. 열 이름은 `p`, `q`이며 검정군(BH 보정 묶음)을 결과마다 적는다.
+- 판정: `q < 0.05` 유의 / `p < 0.05`이면서 `q ≥ 0.05` 명목상 유의 / 그 외 차이 없음.
+- 표시 형식: 소수 4자리에서 끝의 0을 지우고 0.0001 이하는 `<0.0001`. 지수 표기를 쓰지 않는다. CSV에는 반올림하지 않은 값을 저장한다.
+- 그림은 ggplot 객체를 `print()`해 보고서에 직접 출력하고, 필요할 때만 그 뒤에 `ggsave(dpi = 400, units = "in")`한다. 그림 생성 코드는 출력 위치 바로 위에 둔다.
+- 중간 객체는 `.rds`로 따로 저장하지 않는다. 최종 통계 workbook, 최종 그림, 최종 HTML만 `result/NN_목적/`에 날짜를 붙여 저장한다.
+- 사용자 확인 전에는 결과 저장 코드(`write_*`, `saveRDS`, `ggsave`, 결과 폴더 생성)를 실행하지 않는다.
+- 렌더링은 `C:/Program Files/R/R-4.5.2/bin/Rscript.exe` 전체 경로와 `RSTUDIO_PANDOC` 설정으로 하고, 렌더 성공만이 아니라 HTML에 실제로 표시된 그림·표를 확인한다. `sessionInfo()`를 남긴다.
+
+## 9. 코드 작성
+
+- 공통 지침의 R coding style을 따른다: tidyverse 우선, `dplyr::` 등 namespace 명시, 기존 패키지 함수 우선(`phyloseq`, `vegan`, `MMUPHin`, `metafor`, `SIAMCAT`, `Maaslin3`).
+- 한 번만 쓰는 함수·wrapper·config 목록을 만들지 않는다. 여러 Rmd에서 반복되는 처리만 `analysis/Rscript/`에 둔다.
+- phyloseq: `subset_samples()` 대신 `prune_samples()`, `taxa_are_rows()` 확인, S4 객체에 `as.data.frame()` 대신 `data.frame()`, 숫자로 시작하는 이름의 `X` 접두어 복원.
+- 연구 × 지수 × 비교 반복은 `tidyr::crossing()` + `purrr::pmap_dfr()`로 작성한다.
+- 데이터 의미나 처리 기준이 불명확하면 정하지 말고 질문한다.
+
+## 10. 분석 순서와 단계별 계획
+
+`analysis/`의 Rmd 6개를 순서대로 진행한다. 앞 단계의 검증이 끝난 객체만 다음 단계에 넘긴다. 단계 사이에 넘기는 phyloseq `.rds`는 공통 지침의 "중간 객체 저장 금지"의 예외로, 사용자 확인 후 `result/NN_목적/phyloseq/`에 저장한다. 각 단계에서 시료 수·대상자 수·feature 수·read 수의 전후를 표로 남긴다.
+
+| 단계 | Rmd | 입력 | 넘기는 객체 |
+|:--|:--|:--|:--|
+| 1 | `01_import.Rmd` | 연구별 QIIME2 `table.qza`, `taxonomy.qza`, 메타데이터 | 연구별 original phyloseq |
+| 2 | `02_preprocessing.Rmd` | 01 original | 연구별 taxonomy-filtered phyloseq |
+| 3 | `03_decontamination.Rmd` | 02 filtered | 연구별 decontam phyloseq (NC 있는 연구) |
+| 4 | `04_basic_analysis.Rmd` | 02·03 | 결과 표·그림만 |
+| 5 | `05_meta_analysis.Rmd` | 02·03 | genus 통합 table, 결과 표·그림 |
+| 6 | `06_machine_learning.Rmd` | 05 genus 통합 table | 결과 표·그림 |
+
+### 01_import — 모든 데이터를 phyloseq으로
+
+- 목적: 수집한 9개 데이터셋을 제외 연구까지 포함해 같은 형식의 phyloseq으로 만든다. 제외 여부는 이후 단계에서 적용한다.
+- 방법: `qiime2R::qza_to_phyloseq()`로 연구별 table·taxonomy를 읽는다. 객체 이름은 `phy_<Study><Year>`(예: `phy_Schneider2020`)로 고정한다.
+- 메타데이터: 연구별 원본 열은 보존하고, 3절의 필수 열을 통일된 이름으로 추가한다. `subject_id`에 study 접두어를 붙인다. control 시료(NC, NTC, mock)를 `control_type`으로 표시한다.
+- 검증: table과 메타데이터의 SampleID 일치(누락·중복), 연구별 시료·대상자·군·부위·control 수, read depth 요약.
+- 산출: 데이터셋 inventory 표(연구 × 시료 수, 대상자 수, 군 구성, control, 영역, platform)와 메타데이터 완성도 표(Supp. Fig. 1 후보).
+- 확인할 결정: Ring 2017의 18S read 처리, Lev-Tov 2026 공개 데이터 불일치(raw 97개), Hsu 2022 메타데이터 보완 가능성, `HS_case` 정의(HSL vs 미분류 HS).
+
+### 02_preprocessing — taxonomy 정리와 비표적 제거
+
+`261123_Gutmyco_total/analysis/old/02_preprocessing.Rmd`의 흐름을 따른다.
+
+- Taxonomy 이름 정리: GG2 접두어(`d__`, `g__` 등)를 지우고, 빈 rank는 상위 rank 이름에 `_k`, `_p`, `_c`, `_o`, `_f` 접미사를 붙여 채운다. Species는 `Genus_species` 형식으로 맞춘다.
+- 비표적 제거: chloroplast, mitochondria, Eukaryota를 제거한다. Ring 2017은 18S feature를 여기서 분리한다. Archaea와 미분류(Unassigned)를 제거할지는 사용자 확인 후 정한다.
+- 이 단계에서는 abundance·prevalence filtering과 rarefaction을 하지 않는다. mock·NC·NTC를 포함한 모든 시료를 유지한다.
+- 검증: 연구별 제거 전후 taxa·read 수, 0-read 시료 수, 제거된 feature의 taxonomy 목록.
+
+### 03_decontamination — 연구별 오염 평가
+
+- 연구별 control 현황표: NC 유형(extraction blank, PCR NTC), mock, DNA 정량값, sequencing run.
+- 연구 안의 run·batch × 군 교차표를 만들고 교락을 경고한다(공통 지침의 batch confounding table).
+- 방법 선택은 [DECONTAM.md](https://github.com/KitHubb/clinical-microbiome-agents-md/blob/main/amplicon/DECONTAM.md) 표를 따른다. 방법·threshold·batch별 실행 여부는 사용자 승인 후 실행한다. threshold sweep(`decontamSensitivity`)은 범위를 확인한 뒤에만 돌린다.
+- 핵심 확인: 1절의 혐기균과 Cutibacterium이 NC에서 검출되는지, 제거 전후에 HS vs HC 방향이 유지되는지.
+- 산출: 연구별 제거 전후 taxa·read 수, 제거 taxa 목록, 제거 전후 alpha·조성 비교. NC가 없는 연구는 "오염 평가 불가"로 표시한다.
+
+### 04_basic_analysis — 연구별 기초 분석
+
+- 연구마다 따로 분석한다. 연구 간 통합 검정은 05에서 한다.
+- Depth 분포와 rarefaction curve를 보이고, rarefy depth는 사용자가 정한다.
+- Alpha: Observed, Shannon(rarefy 후). HSL vs HC를 대상자 반복을 반영해 검정하거나, 반영할 수 없으면 "참고용"으로 표시한다.
+- Beta: Aitchison(rarefy 없음)과 Bray–Curtis(rarefy). HS vs HC는 대상자 평균 조성으로 PERMANOVA, HSL vs HSN은 `strata = subject_uid`. 둘 다 `betadisper()`.
+- 조성: sample view 다음 mean view(대상자 가중).
+- HSL vs HSN: paired 시료가 있는 연구에서만 탐색 분석.
+- 원 논문의 주요 결론이 재분석에서 재현되는지 표로 대조한다.
+- raw(02)와 decontam(03) 결과를 나란히 보인다.
+
+### 05_meta_analysis — 연구 간 통합
+
+- 연구별로 genus collapse → union → 빈칸 0. ASV는 합치지 않는다.
+- Core genus filter(모든 연구에서 prevalence ≥ 10%, total ≥ 10) 후 CLR.
+- 주 분석: `genus CLR ~ group + study + body_site + (1 | study:subject)`, BH.
+- 민감도 분석: 연구별 효과 → `metafor` random-effects, I²·τ² 보고. one-stage와 two-stage의 방향 일치율과 상관.
+- 견고성: leave-one-study-out. DA 도구(MaAsLin3, ANCOM-BC2, ALDEx2)의 공통 결과 비교.
+- 통합 Aitchison PCoA와 PERMANOVA(`study + group`), 보정 전후 비교(MMUPHin, 민감도 분석).
+- Alpha 다양성은 연구별 효과 크기를 통합한다.
+- raw와 decontam 버전 결과를 나란히 보고한다.
+- 산출: Fig. 1D–F, Fig. 2(forest plot, heatmap).
+
+### 06_machine_learning — 진단 신호의 연구 간 일반화
+
+- `SIAMCAT` Random forest, 입력은 05의 genus 통합 table(CLR 또는 relative abundance, 사용자 확인).
+- 검증 3가지: 연구 내 CV(80/20 반복), 연구 간 CSV(pairwise train → test), LOSO(하나 빼고 학습 → 빠진 연구 검증).
+- 대상자 단위로 train/test를 나눠 같은 대상자의 시료가 양쪽에 들어가지 않게 한다.
+- Feature 조합: microbiome만 / 임상 변수만 / 둘 다(임상 변수가 충분한 연구만). 최소 몇 개 genus가 필요한지 확인한다.
+- 시료 수가 적은 연구(Lam 2021, n = 13)는 단독 학습에 쓰지 않고 test에만 쓸지 사용자와 정한다.
+- 산출: AUROC 표와 Fig. 3. 결과는 "연구 간 일반화 가능성"으로 해석하고 진단 모델로 주장하지 않는다.
+
+## 기록
+
+### 2026-11-29 — 재구조화 시작
+
+- 기존 `four_study_combined/`(11/10 통합 mixed model, 11/25 Aitchison PCoA)와 `microbiome_pilot/`(11/24 시각화 pilot)을 `result/old/`로 옮기고, 스크립트는 `analysis/old/YYMMDD_목적/`에 날짜별로 보관했다.
+- 기존 주요 결과(재분석 전 참고): 17 core genera 중 13개 FDR < 0.05. HS↑ Peptoniphilus_A, Porphyromonas_A, Finegoldia, Prevotella, Ezakiella, Anaerococcus / HC↑ Cutibacterium, Acinetobacter, Neisseria_563205, Paracoccus, Streptococcus. one-stage와 two-stage 결과 Spearman ρ = 0.978, 방향 일치 16/17(불일치 Corynebacterium, 둘 다 비유의).
+- HSL vs HSN: 2개 연구 23쌍, 유의한 genus 없음 → 탐색 분석으로 유지.
+- Aitchison PCoA에서 study 효과가 크고(Lam 분리) 그룹 차이는 반복된다. alpha 다양성 방향은 연구마다 다르다.
+- 남은 일(우선순위 순): ① NC 보유 연구의 연구별 decontam ② 연구별 메타데이터 완성도 표 ③ LOSO ML ④ 임상 메타데이터 연관성 ⑤ shotgun 공개 데이터 확인(현재 없음).
+- GitHub: https://github.com/KitHubb/HS_microbiome_meta (2026-11-29 HS_metaanalysis에서 이름 변경)
+- 분석 순서를 01_import → 02_preprocessing → 03_decontamination → 04_basic_analysis → 05_meta_analysis → 06_machine_learning으로 정하고, `analysis/`에 YAML header만 있는 Rmd 6개를 만들었다. 단계별 계획은 10절.
+- Gutmyco 01·02·03·04 구성을 참고해 Rmd 6개에 초안을 채웠다(실행 전, 문법만 작성). 03은 threshold를 경험적으로 고르므로 단계별 절 구성만 두었다. PERMANOVA strata 규칙을 정정했다: HS vs HC는 대상자 간 비교라 strata를 쓰지 않고 대상자 평균 조성으로 검정한다.
+- 01 입력 확정: DADA2는 고정 길이 maxEE 4/4 결과를 쓴다(이전 통합 분석은 연구별 최적·maxEE 2/4). maxEE 4/4가 연구마다 non-chimeric read 유지율이 2–9%p 높다(`03_Results/preprocess/dada2_maxEE24_vs_maxEE44_comparison.tsv`). Lev-Tov 2026은 import하지 않는다. 연구별 메타데이터 표기(lesional, healthy_control, NR 등)를 01에서 HSL/HSN/HC/HSU로 통일한다.
+- 최종 분석 연구를 Schneider, Naik, Lam, McCarthy, Hsu의 5개로 정했다. Hsu 2022는 병변 상태·부위가 NR이라 HS 시료가 모두 HSU(병변 미상)이고 부위 보정은 'NR' 한 수준으로 들어간다. 03_Results/preprocess의 qza가 고정 길이 maxEE 4/4 결과임을 denoising-stats 평균으로 확인했다.
