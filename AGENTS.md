@@ -318,3 +318,11 @@
 - 04 통합 PCoA: study 보정 후에도 PERMANOVA를 계산해 표에 넣는다. 보정 후 Study R²는 0에 가까운 것이 당연하고(보정 확인용), HS 항은 보정 때 group을 남겨 커질 수 있으므로 주 결과는 보정 전 값이다. Aitchison 타원판은 5.3×5.3 in(8×8의 2/3), 위 줄 패널 이름 없음, 아래 줄 "Study-adjusted".
 - 04 통합 PCoA의 연구 간 union 단위를 genus에서 **species**로 바꿨다(2026-11-30 사용자 결정, `pooled_rank`). species 미분류 ASV는 02에서 채운 이름(`Genus_g` 등)으로 묶인다.
 - 포스터용 그림을 따로 만든다(`result/04_basic_analysis/for_poster/`, 04 Rmd 7절). 조성은 군 평균 가로 막대 3.9×2.8 in, alpha는 대상자 평균 가로 violin 3.9×2.5 in. HS vs HC BH q < 0.05이면 `*`/`**`/`***`(q < 0.05/0.01/0.001), 아니면 표시 없음. 원본 그림은 그대로 둔다.
+
+### 2026-11-30 — 05_meta_analysis 1차 실행
+
+- 결정: 입력은 decontam 버전만(Schneider·Naik·McCarthy = 03 prevalence 0.5, Lam·Hsu = 02). 연구별 species로 묶어 species 이름으로 union, CLR은 각 수준 전체 taxon으로 계산, 검정은 species와 genus(species를 genus로 더함) 두 수준. Core는 Lam을 뺀 4개 연구 모두에서 prevalence ≥ 10%, total ≥ 10. one-stage는 5개 연구, two-stage·forest는 Lam 제외 4개 연구.
+- 공통 그림 스타일·`fmt_p`·`q_stars`·`save_figure`를 `analysis/Rscript/plot_style.R`로 뺐다(05부터 source; 04는 아직 자체 style chunk).
+- 결과: genus core 46개 중 33개 q < 0.05(HS↑ 24, HC↑ 9), species core 60개 중 40개. one-stage vs two-stage Spearman ρ 0.992(genus), 방향 일치 46/46. 상위 HS↑ Peptoniphilus_A, Peptoniphilus_B, Porphyromonas_A, Finegoldia, Prevotella, Ezakiella / HC↑ Cutibacterium, Acinetobacter, Paracoccus, Neisseria, Streptococcus. 이전 4개 연구 결과와 방향이 같다.
+- 06 입력 `result/05_meta_analysis/genus_merged_decontam.rds`(counts = 전체 genus × 시료, species_counts, metadata, core, input_source)를 저장했다.
+- 메타데이터: 공개 sample 메타데이터의 `age`, `sex`는 5개 연구 모두 값이 없다(열만 있음). BMI·smoking·Hurley도 없다. 임상 변수 ML은 논문 보충자료에서 대상자 단위 값을 구하지 않으면 할 수 없다.
