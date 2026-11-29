@@ -19,6 +19,20 @@ output:
 - 견고성: 연구 하나씩 뺀 one-stage(leave-one-study-out).
 - 이전 결과: `result/old/four_study_combined/`(genus core4 17개 중 13개 FDR < 0.05).
 
+### 원문 채취 부위와 시료 메타데이터 대조
+
+아래 시료 수는 `result/02_preprocessing/phyloseq/`의 true 시료에서 확인했다(2026-11-30). Schneider는 Glue를 제외한 Swab만 세었고, 다른 연구도 Swab만 포함했다. **Read ≥1,000과 군·부위 공통성 필터를 적용하기 전** 값이다. `NR`·`Not-recovered`를 원문에 적힌 부위로 추정해 채우지 않는다. 원래 값의 통일 규칙과 미해결 항목은 `docs/05_body_site_audit_20261130.md`에 남겼다.
+
+| 연구 | 논문에 적힌 채취 부위 | 시료 메타데이터의 부위와 수 | 대조 결과 |
+|:--|:--|:--|:--|
+| [Schneider 2020](https://doi.org/10.1016/j.jid.2019.06.151) ([연구자 후속 설명](https://doi.org/10.1111/exd.14398)) | Axilla, Groin; 표면 Swab과 Glue | Axilla 32, Groin 32 (Swab 64) | 부위 일치. Glue 64 제외 |
+| [Naik 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7075718/) | Axilla, gluteal crease, inguinal crease, inframammary fold | Axilla 17, Gluteal 17, Groin 17, Inframammary 17 (68) | 부위 일치; crease 이름만 통일 |
+| [Lam 2021](https://pure.eur.nl/ws/files/60351845/HS_microbiome_to_the_Editor_Manuscript.pdf) | Axillary skin | Axilla 16 | 부위 일치 |
+| [McCarthy 2022](https://doi.org/10.1016/j.jid.2021.05.036) ([저자 원문 방법](https://cora.ucc.ie/server/api/core/bitstreams/56437f2a-d3a2-4372-887e-3f10641b0411/content)) | Axilla, inframammary, inguinal, perineal/nates; 별도 nasal swab | Axilla 30, Back 24, Groin 34, Inframammary 15, Not-recovered 27 (130) | `Back`은 원문 부위 목록에 없음. Perineal/nates는 시료별로 확인되지 않음 |
+| [관련 Hsu 학회 초록](https://research.wright.edu/ws/portalfiles/portal/39894523/2021-AbstractsIndicesFINAL.pdf) | HS 병변; 대조군 정상 피부 Axilla 또는 Buttocks | NR 43 (HSU 33, HC 10) | 초록·BioProject의 시료별 연결 미확인. 초록의 HS 13명·HC 10명과 현재 객체의 HS 19명·HC 10명도 다름 |
+
+McCarthy의 `Back`은 HC 19·HSL 5개다. `Not-recovered` 27개는 HSL 25·HSN 2개이며 HC가 없어 현재의 연구 안 공통 부위 규칙에서는 제외된다. Hsu의 `NR`은 측정된 해부학적 부위가 아니므로 부위 보정 가능성은 별도로 판단해야 한다. 원문에 적힌 부위 목록과 저장된 시료별 부위의 차이를 이 표에서 확인하며, 시료를 재분류하지 않는다.
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 150, fig.retina = 1)
 
