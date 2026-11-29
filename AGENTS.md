@@ -123,6 +123,11 @@
 - PCoA는 비교별로 따로 그리고 PERMANOVA 통계는 `annotate(x = -Inf, y = -Inf)`로 왼쪽 아래에 둔다. 타원은 분포 표시일 뿐 유의성 근거가 아니다.
 - 조성 그림은 개별 시료(sample view) 다음에 그룹 평균(mean view)을 보인다. 그룹 평균은 대상자 안에서 먼저 평균한 뒤 연구·군 안에서 대상자 가중치를 같게 한다.
 - facet은 한 줄(`nrow = 1`), strip에는 짧은 그룹명만 둔다. 같은 군·연구는 모든 그림에서 같은 색과 순서를 쓴다.
+- 그림 스타일(2026-11-29 사용자 결정, 04의 `style` chunk가 기준):
+  - 그룹 색(Paul Tol 계열): HC `#4477AA`, HS·HSL `#CC3311`, HSN `#EE7733`, HSU `#AA3377`.
+  - Genus 색은 생태 그룹별 고정: 피부 상재균 Staphylococcus `#4477AA`, Corynebacterium `#77AADD`, Cutibacterium `#228833` / HS 관련 혐기균 Finegoldia `#CC3311`, Peptoniphilus `#EE7733`, Anaerococcus `#EE3377`, Porphyromonas `#AA3377`, Prevotella `#882255` / 나머지 top genera는 중간 톤 pool / Other `#D9D9D9`. genus 이름의 첫 토큰으로 맞춘다(Peptoniphilus_A → Peptoniphilus).
+  - 논문형 미니멀: 그림 안에 제목·부제·캡션을 넣지 않고 설명은 Rmd 본문에 쓴다. `theme_classic` 기반, Arial 11pt, strip 굵게·배경 없음, 범례 하단. 통계는 패널 모서리에 약 8.5pt로 쓴다.
+  - 크기는 pilot(`result/old/microbiome_pilot`)과 같다: alpha 13×9, beta 11×10, 군 평균 조성 13×7, 시료별 조성 16×7 in.
 
 ## 8. 통계·출력 규칙
 
@@ -130,7 +135,7 @@
 - p와 BH q를 항상 함께 보고한다. 열 이름은 `p`, `q`이며 검정군(BH 보정 묶음)을 결과마다 적는다.
 - 판정: `q < 0.05` 유의 / `p < 0.05`이면서 `q ≥ 0.05` 명목상 유의 / 그 외 차이 없음.
 - 표시 형식: 소수 4자리에서 끝의 0을 지우고 0.0001 이하는 `<0.0001`. 지수 표기를 쓰지 않는다. CSV에는 반올림하지 않은 값을 저장한다.
-- 그림은 ggplot 객체를 `print()`해 보고서에 직접 출력하고, 필요할 때만 그 뒤에 `ggsave(dpi = 400, units = "in")`한다. 그림 생성 코드는 출력 위치 바로 위에 둔다.
+- 그림은 ggplot 객체를 `print()`해 보고서에 직접 출력하고, 필요할 때만 그 뒤에 PNG(300 dpi, `ragg`)와 PDF(`cairo_pdf`)로 저장한다(2026-11-29 사용자 결정). 그림 생성 코드는 출력 위치 바로 위에 둔다.
 - 중간 객체는 `.rds`로 따로 저장하지 않는다. 최종 통계 workbook, 최종 그림, 최종 HTML만 `result/NN_목적/`에 날짜를 붙여 저장한다.
 - 사용자 확인 전에는 결과 저장 코드(`write_*`, `saveRDS`, `ggsave`, 결과 폴더 생성)를 실행하지 않는다.
 - 렌더링은 `C:/Program Files/R/R-4.5.2/bin/Rscript.exe` 전체 경로와 `RSTUDIO_PANDOC` 설정으로 하고, 렌더 성공만이 아니라 HTML에 실제로 표시된 그림·표를 확인한다. `sessionInfo()`를 남긴다.
@@ -293,3 +298,11 @@
 - Schneider NC 4개 중 3개에서 Peptoniphilus·Porphyromonas·Prevotella·Finegoldia·Anaerococcus가 검출되고, NC read 중앙값(약 13.7만)이 true 시료보다 높다. Ring의 오염 후보 상위는 Moraxella·Acinetobacter·Pseudomonas.
 - 사용자에게 물어둔 것: ① Schneider NC의 정체 ② McCarthy NC 1개를 쓸지 ③ Naik Collection-control을 NC로 쓸지 ④ threshold를 연구별로 할지 공통으로 할지 ⑤ NC 없는 연구는 02 결과를 그대로 쓰고 "평가 불가"로 표시할지.
 - 03 실행에는 decontamSensitivity 0.1.6(GitHub), decontam, speedyseq가 필요하다.
+
+### 2026-11-29 — 04_basic_analysis 그림 초안
+
+- `result/old/microbiome_pilot`의 그림 구성·크기와 HS 메타분석 슬라이드(Figure 1–3 계획)를 참고해 04 Rmd를 다시 썼다. 그림 스타일은 7절.
+- 그림: rarefaction curve(14×4), alpha HS vs HC(13×9, 점은 대상자 평균, 점 색은 원래 군), alpha HSL vs HSN paired(8×6), Aitchison PCoA(11×10, 대상자 평균 좌표 = 검정 단위와 같음), Bray–Curtis PCoA(보조, 11×10), 군 평균 조성(13×7, HC/HSN/HSL/HSU 모두), 시료별 조성(16×7, 군은 막대 아래 색 띠).
+- 수정: Hsu 2022의 `sampling_method`가 "skin swab"이라 `== "Swab"`이면 모두 빠졌다. 대소문자 무시 `"swab"` 패턴으로 바꿨다. Lam 2021은 HSL·HSN 부위가 한 수준이라 paired PERMANOVA에서 부위 항을 뺀다.
+- GitHub `078e3ee`(03 반영) 위에서 rarefy depth를 모든 연구 1,000(임시값)으로, `save_outputs = TRUE`로 두고 렌더링해 `result/04_basic_analysis/`(HTML, xlsx, figures PNG·PDF)에 저장했다. depth를 정하면 같은 Rmd를 다시 렌더링해 덮어쓴다.
+- 아직 정할 것: 연구별 rarefy depth, `HS = HSL + HSU` 유지 여부, genus 라벨의 DB 접미사(`_A`, `_486704`)와 `Bacteria_k` 같은 채운 이름을 그림에서 정리할지.
