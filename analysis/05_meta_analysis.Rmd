@@ -34,6 +34,8 @@ set.seed(42)
 
 input_stage <- "02_preprocessing"     # 또는 "03_decontamination"
 studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022", "Hsu_2022")
+# 연구별 효과·two-stage·forest plot에서는 Lam_2021을 뺀다(대상자 13명, 2026-11-30 사용자 결정)
+studies_forest <- setdiff(studies_keep, "Lam_2021")
 hs_case_groups  <- c("HSL", "HSU")     # 04와 같게 둔다
 sampling_method_keep <- "Swab"
 min_reads <- 1000
@@ -141,10 +143,11 @@ mixed %>% dplyr::mutate(dplyr::across(c(p, q), fmt_p)) %>% knitr::kable(digits =
 ## 5. 민감도 분석: two-stage random-effects
 
 - 연구별로 같은 mixed model(study 항 제외)을 맞춰 효과와 SE를 얻고, `metafor::rma(method = "REML")`로 합친다.
+- Lam_2021은 여기서부터 뺀다(`studies_forest`). one-stage 주 분석에는 남긴다.
 - I²와 τ²를 보고, one-stage 결과와 방향 일치율·Spearman 상관을 비교한다.
 
 ```{r two-stage}
-study_effects <- tidyr::crossing(Genus = core_genera, study_id = levels(primary_meta$study_id)) %>%
+study_effects <- tidyr::crossing(Genus = core_genera, study_id = intersect(levels(primary_meta$study_id), studies_forest)) %>%
   purrr::pmap_dfr(function(Genus, study_id) {
     d <- primary_meta %>% dplyr::filter(.data$study_id == .env$study_id) %>%
       dplyr::mutate(value = clr[Genus, sample_uid])
@@ -177,12 +180,15 @@ tibble::tibble(spearman_rho = cor(concordance$one_stage, concordance$two_stage, 
 
 ## 6. Forest plot (Fig. 2 후보)
 
+Lam_2021을 뺀 4개 연구의 연구별 효과와 그 random-effects 통합값을 보인다.
+
 ```{r forest, fig.width=10, fig.height=7}
 forest_df <- dplyr::bind_rows(
   study_effects %>% dplyr::mutate(source = study_id),
-  mixed %>% dplyr::transmute(Genus, effect_clr, se, source = "Pooled (one-stage)")) %>%
+  meta_re %>% dplyr::transmute(Genus, effect_clr = pooled_effect, se, source = "Pooled (random effects)")) %>%
   dplyr::mutate(Genus = factor(Genus, levels = rev(mixed$Genus)),
-                source = factor(source, levels = c(levels(primary_meta$study_id), "Pooled (one-stage)")))
+                source = factor(source, levels = c(intersect(levels(primary_meta$study_id), studies_forest),
+                                                   "Pooled (random effects)")))
 
 forest_plot <- ggplot(forest_df, aes(effect_clr, Genus, colour = source)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey50") +

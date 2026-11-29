@@ -34,7 +34,7 @@ set.seed(42)
 # 입력 단계: "02_preprocessing"(raw) 또는 "03_decontamination"
 input_stage <- "02_preprocessing"
 
-# 최종 분석 연구 (2026-11-29 사용자 결정)
+# 최종 분석 연구 (2026-11-29 사용자 결정). 04는 Lam_2021 포함, 05 forest plot·06 ML에서는 뺀다(2026-11-30)
 studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022", "Hsu_2022")
 
 # 분석 정의 (사용자 확인)
@@ -455,7 +455,7 @@ save_fig(beta_bray_plot, "S_beta_bray_HS_vs_HC", 11, 10)
 - 단위는 4·5절과 같은 대상자 평균이다(HS vs HC 비교 시료).
 - 변환 전: 대상자 평균 상대 조성의 Bray–Curtis. CLR: 시료별 CLR(pseudocount 0.5)의 대상자 평균, Euclidean(Aitchison). Study 보정: CLR에서 연구 효과만 뺀 값(`limma::removeBatchEffect`와 같은 계산: `~ group + study` 적합 후 study 항만 제거)의 PCA.
 - 표는 PERMANOVA(`~ study + group`, `by = "margin"`, 9,999회)의 R²와 p이다. Study 항은 자유 permutation, HS 항은 연구 안에서만 섞는다(`blocks = study`).
-- Study 보정 그림은 표시용이다. 연구 효과를 뺀 자료로 검정하면 순환 논리가 되므로 통계를 적지 않는다.
+- Study 보정 후에도 같은 PERMANOVA를 계산한다. 다만 보정에서 연구 평균 차이를 뺐으므로 Study R²는 0에 가깝게 나오는 것이 당연하다(보정이 됐다는 확인용). HS 항은 보정 때 group을 모형에 남겼기 때문에 실제보다 크게 나올 수 있어, 주 결과는 보정 전 값(`blocks = study`)으로 둔다.
 - 그림 크기 12×8 in(pilot 통합 PCoA는 2패널 12×6).
 
 ```{r pooled-pcoa, fig.width=12, fig.height=8}
@@ -520,32 +520,35 @@ d_aitchison <- dist(clr)
 pooled <- list(
   list(label = "Bray–Curtis", ord = ordinate(d_bray), stats = pooled_permanova(d_bray), axis = "PCoA"),
   list(label = "Aitchison (CLR)", ord = ordinate(d_aitchison), stats = pooled_permanova(d_aitchison), axis = "PCoA"),
-  list(label = "CLR, study-adjusted", ord = ordinate(dist(clr_adjusted)), stats = NULL, axis = "PC"))
+  list(label = "CLR, study-adjusted", ord = ordinate(dist(clr_adjusted)),
+       stats = pooled_permanova(dist(clr_adjusted)), axis = "PC"))
 
-pooled_stats <- purrr::map_dfr(pooled[1:2], ~ dplyr::mutate(.x$stats, distance = .x$label), .id = NULL)
+pooled_stats <- purrr::map_dfr(pooled, ~ dplyr::mutate(.x$stats, distance = .x$label), .id = NULL)
 pooled_stats %>% dplyr::mutate(p = fmt_p(p)) %>% knitr::kable(digits = 3)
 
-stat_table <- function(stats) {
-  tab <- data.frame(` ` = stats$term, `R²` = sprintf("%.3f", stats$R2), `p-value` = fmt_p(stats$p),
+stat_table <- function(stats, size = 8.5) {
+  # 보정 후 Study R²는 0 근처의 아주 작은 음수가 나올 수 있어 0으로 표시한다
+  tab <- data.frame(` ` = stats$term, `R²` = sprintf("%.3f", pmax(stats$R2, 0)), `p-value` = fmt_p(stats$p),
                     check.names = FALSE)
   tg <- gridExtra::tableGrob(tab, rows = NULL, theme = gridExtra::ttheme_minimal(
-    base_size = 8.5, base_family = font_family, padding = grid::unit(c(3, 1.5), "mm"),
+    base_size = size, base_family = font_family, padding = grid::unit(c(size / 3, size / 6), "mm"),
     core = list(fg_params = list(hjust = 1, x = 0.95)), colhead = list(fg_params = list(hjust = 1, x = 0.95))))
   tg
 }
 
-pooled_panel <- function(p, colour, values, tag, ellipse = FALSE, table_side = "right") {
+# scale: 글자·점 크기 배율(작은 그림은 0.75)
+pooled_panel <- function(p, colour, values, tag, ellipse = FALSE, table_side = "right", scale = 1) {
   d <- p$ord$coords
   out <- ggplot(d, aes(Axis1, Axis2, colour = .data[[colour]]))
   if (ellipse) {
     # 95% 정규 타원, 4명 이상인 군만
     ell <- d %>% dplyr::group_by(.data[[colour]]) %>% dplyr::filter(dplyr::n() >= 4) %>% dplyr::ungroup()
-    out <- out + stat_ellipse(data = ell, type = "norm", level = 0.95, linewidth = 0.5, show.legend = FALSE)
+    out <- out + stat_ellipse(data = ell, type = "norm", level = 0.95, linewidth = 0.5 * scale, show.legend = FALSE)
   }
   out <- out +
-    geom_point(size = 1.7, alpha = 0.7, stroke = 0) +
+    geom_point(size = 1.7 * scale, alpha = 0.7, stroke = 0) +
     annotate("text", x = -Inf, y = Inf, label = p$label, hjust = -0.05, vjust = 1.4,
-             size = 3.4, fontface = "bold", family = font_family) +
+             size = 3.4 * scale, fontface = "bold", family = font_family) +
     scale_colour_manual(values = values) +
     labs(x = sprintf("%s1 (%.1f%%)", p$axis, p$ord$pct[1]), y = sprintf("%s2 (%.1f%%)", p$axis, p$ord$pct[2]),
          tag = tag) +
@@ -554,9 +557,9 @@ pooled_panel <- function(p, colour, values, tag, ellipse = FALSE, table_side = "
     theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4), axis.line = element_blank())
   # 표는 패널 오른쪽 아래에 둔다(MetaIBS Fig. 1 배치)
   if (colour == "study_id" && !is.null(p$stats))
-    out <- out + patchwork::inset_element(stat_table(p$stats),
-                                          left = if (table_side == "left") 0.01 else 0.6, bottom = 0.01,
-                                          right = if (table_side == "left") 0.42 else 0.99, top = 0.2,
+    out <- out + patchwork::inset_element(stat_table(p$stats, size = 8.5 * scale),
+                                          left = if (table_side == "left") 0.01 else 0.6, bottom = 0.02,
+                                          right = if (table_side == "left") 0.42 else 0.99, top = 0.22,
                                           align_to = "panel", clip = FALSE, on_top = TRUE)
   if (colour == "study_id" && is.null(p$stats))
     out <- out + annotate("text", x = if (table_side == "left") -Inf else Inf, y = -Inf, label = "visualization only",
@@ -575,21 +578,28 @@ print(pooled_plot)
 save_fig(pooled_plot, "F_beta_pooled_study_adjustment", 12, 8)
 ```
 
-Aitchison만 따로, 95% 정규 타원을 더한 그림이다. 위 줄은 study 보정 전(CLR), 아래 줄은 보정 후이고, 왼쪽은 연구 색, 오른쪽은 HS/HC 색이다. 표는 보정 전 패널의 왼쪽 아래에 둔다(위 b와 같은 값). 보정 후는 표시용이다. 타원은 분포 표시이며 유의성 근거가 아니다. 그림 크기 8×8 in.
+Aitchison만 따로, 95% 정규 타원을 더한 그림이다. 위 줄은 study 보정 전(CLR), 아래 줄은 보정 후이고, 왼쪽은 연구 색, 오른쪽은 HS/HC 색이다. 표는 연구 색 패널의 왼쪽 아래에 둔다(보정 전은 위 b, 보정 후는 위 c와 같은 값). 타원은 분포 표시이며 유의성 근거가 아니다. 그림 크기 5.3×5.3 in(8×8의 2/3).
 
-```{r pooled-aitchison-ellipse, fig.width=8, fig.height=8}
+```{r pooled-aitchison-ellipse, fig.width=5.3, fig.height=5.3}
+# 위 줄은 패널 안 이름을 빼고, 아래 줄만 "Study-adjusted"로 표시한다
+pooled_before <- modifyList(pooled[[2]], list(label = ""))
+pooled_after <- modifyList(pooled[[3]], list(label = "Study-adjusted"))
 pooled_ellipse_panel <- function(p, colour, values, tag) {
-  pooled_panel(p, colour, values, tag, ellipse = TRUE, table_side = "left")
+  pooled_panel(p, colour, values, tag, ellipse = TRUE, table_side = "left", scale = 0.7)
 }
 pooled_ellipse_plot <- patchwork::wrap_plots(
-  pooled_ellipse_panel(pooled[[2]], "study_id", study_colors, "a"),
-  pooled_ellipse_panel(pooled[[2]], "comparison_group", group_colors, "b"),
-  pooled_ellipse_panel(pooled[[3]], "study_id", study_colors, "c"),
-  pooled_ellipse_panel(pooled[[3]], "comparison_group", group_colors, "d"),
+  pooled_ellipse_panel(pooled_before, "study_id", study_colors, "a"),
+  pooled_ellipse_panel(pooled_before, "comparison_group", group_colors, "b"),
+  pooled_ellipse_panel(pooled_after, "study_id", study_colors, "c"),
+  pooled_ellipse_panel(pooled_after, "comparison_group", group_colors, "d"),
   ncol = 2, byrow = TRUE, guides = "collect") &
-  theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 13))
+  theme_pub(base_size = 8) &
+  theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 10),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4), axis.line = element_blank(),
+        legend.key.size = unit(0.3, "cm"), legend.text = element_text(size = 7),
+        legend.box = "vertical", legend.spacing.y = unit(0, "cm"))
 print(pooled_ellipse_plot)
-save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 8, 8)
+save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 5.3, 5.3)
 ```
 
 ## 6. Genus 조성

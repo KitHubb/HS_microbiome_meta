@@ -218,7 +218,7 @@
 - 검증 3가지: 연구 내 CV(80/20 반복), 연구 간 CSV(pairwise train → test), LOSO(하나 빼고 학습 → 빠진 연구 검증).
 - 대상자 단위로 train/test를 나눠 같은 대상자의 시료가 양쪽에 들어가지 않게 한다.
 - Feature 조합: microbiome만 / 임상 변수만 / 둘 다(임상 변수가 충분한 연구만). 최소 몇 개 genus가 필요한지 확인한다.
-- 시료 수가 적은 연구(Lam 2021, n = 13)는 단독 학습에 쓰지 않고 test에만 쓸지 사용자와 정한다.
+- Lam 2021(n = 13)은 ML에서 뺀다(2026-11-30 사용자 결정).
 - 산출: AUROC 표와 Fig. 3. 결과는 "연구 간 일반화 가능성"으로 해석하고 진단 모델로 주장하지 않는다.
 
 ## 기록
@@ -311,3 +311,8 @@
 - 아직 정할 것: 연구별 rarefy depth, `HS = HSL + HSU` 유지 여부, genus 라벨의 DB 접미사(`_A`, `_486704`)와 `Bacteria_k` 같은 채운 이름을 그림에서 정리할지.
 - 2026-11-29 추가: 연구 통합 PCoA(genus collapse → union, 대상자 평균) 3종(Bray–Curtis, Aitchison, study 보정 CLR)을 04에 넣었다(`F_beta_pooled_study_adjustment`, 12×8). PERMANOVA `~ study + group`(margin): Study 항은 자유 permutation, HS 항은 `blocks = study`. 보정 CLR은 `~ group + study` 적합 후 study 항만 뺀 값(limma::removeBatchEffect와 같은 계산, limma 의존 없음)이며 표시용으로만 쓴다. Aitchison만 95% 타원을 더한 판(`F_beta_pooled_aitchison_ellipse`, 8×8: 위 보정 전, 아래 보정 후, 표는 a 왼쪽 아래)도 따로 둔다. 미리보기 값: Aitchison Study R² 0.249, HS R² 0.037(모두 p < 0.0001).
 - 조성 그림 색을 문 계열로 바꾸고 세로를 절반으로 줄였다.
+
+### 2026-11-30 — Lam 2021 처리
+
+- 04(alpha·beta·조성, 통합 PCoA)에는 Lam을 남긴다. 05의 연구별 효과·two-stage random-effects·forest plot과 06 ML에서는 Lam을 뺀다(`studies_forest`, `studies_exclude`). 05 one-stage 주 분석에는 남긴다. forest plot의 pooled 행은 Lam을 뺀 4개 연구의 random-effects 통합값이다.
+- 04 통합 PCoA: study 보정 후에도 PERMANOVA를 계산해 표에 넣는다. 보정 후 Study R²는 0에 가까운 것이 당연하고(보정 확인용), HS 항은 보정 때 group을 남겨 커질 수 있으므로 주 결과는 보정 전 값이다. Aitchison 타원판은 5.3×5.3 in(8×8의 2/3), 위 줄 패널 이름 없음, 아래 줄 "Study-adjusted".
