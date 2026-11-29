@@ -532,8 +532,11 @@ stat_table <- function(stats, size = 8.5) {
                     check.names = FALSE)
   tg <- gridExtra::tableGrob(tab, rows = NULL, theme = gridExtra::ttheme_minimal(
     base_size = size, base_family = font_family, padding = grid::unit(c(size / 3, size / 6), "mm"),
-    core = list(fg_params = list(hjust = 1, x = 0.95)), colhead = list(fg_params = list(hjust = 1, x = 0.95))))
-  tg
+    core = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA)),
+    colhead = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA))))
+  # 표 배경은 투명하게(점이 가려지지 않게)
+  patchwork::wrap_elements(full = tg) &
+    theme(plot.background = element_rect(fill = NA, colour = NA), panel.background = element_rect(fill = NA, colour = NA))
 }
 
 # scale: 글자·점 크기 배율(작은 그림은 0.75)
@@ -558,8 +561,8 @@ pooled_panel <- function(p, colour, values, tag, ellipse = FALSE, table_side = "
   # 표는 패널 오른쪽 아래에 둔다(MetaIBS Fig. 1 배치)
   if (colour == "study_id" && !is.null(p$stats))
     out <- out + patchwork::inset_element(stat_table(p$stats, size = 8.5 * scale),
-                                          left = if (table_side == "left") 0.01 else 0.6, bottom = 0.02,
-                                          right = if (table_side == "left") 0.42 else 0.99, top = 0.22,
+                                          left = if (table_side == "left") 0.07 else 0.6, bottom = 0.02,
+                                          right = if (table_side == "left") 0.48 else 0.99, top = 0.22,
                                           align_to = "panel", clip = FALSE, on_top = TRUE)
   if (colour == "study_id" && is.null(p$stats))
     out <- out + annotate("text", x = if (table_side == "left") -Inf else Inf, y = -Inf, label = "visualization only",
