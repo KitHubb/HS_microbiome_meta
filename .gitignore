@@ -1,4 +1,7 @@
 # R / RStudio
+analysis/.cache/
+result/03_decontamination/cache/
+tmp/
 .Rproj.user/
 .Rhistory
 .RData

@@ -12,7 +12,7 @@ output:
 - 입력: `result/02_preprocessing/phyloseq/phy_<study>_filtered.rds`(8개 연구)
 - decontam은 **연구별로** 한다. 연구 간 pooled decontam은 하지 않는다.
 - 공개 데이터에는 DNA 농도가 없어 frequency·combined는 쓸 수 없다. **prevalence만** 계산한다.
-- threshold 0.1–0.9를 모두 계산해 보여주고, 최종 threshold는 이 결과를 보고 연구별로 사용자가 정한다. 이 문서는 threshold를 고르지 않으며 decontam 결과 phyloseq을 저장하지 않는다.
+- threshold 0.1–0.9를 모두 계산해 보여주고, 최종 threshold는 이 결과를 보고 사용자가 정한다. NC read가 있는 네 연구는 사용자 결정(2026-11-29)에 따라 0.5 결과를 `result/03_decontamination/phyloseq/`에 저장한다(9절).
 - Mock은 계산에서 뺀다(NC로 쓰지 않음). read가 0인 시료도 계산에서 뺀다.
 - 참고: `261123_Gutmyco_total/analysis/old/03_decontam_v2.Rmd`, [decontamSensitivity](https://github.com/KitHubb/decontamSensitivity) `run_decontam_qc()`
 
@@ -217,16 +217,70 @@ flagged %>%
   knitr::kable()
 ```
 
-## 9. 연구별 최종 기준 (사용자 결정 후 기록)
+## 9. 연구별 최종 기준과 객체 저장
 
 | 연구 | 방법 | threshold | 근거 |
 |:--|:--|:--|:--|
-| Schneider_2020 | prevalence | | |
-| Naik_2020 | prevalence | | |
-| McCarthy_2022 | prevalence | | |
-| Ring_2017 | prevalence | | |
+| Schneider_2020 | prevalence | 0.5 | 사용자 결정 |
+| Naik_2020 | prevalence | 0.5 | 사용자 결정 |
+| McCarthy_2022 | prevalence | 0.5 | 사용자 결정; NC 1개 |
+| Ring_2017 | prevalence | 0.5 | 사용자 결정; 최종 5개 연구 통합에서는 제외 |
 | Lam_2021, Hsu_2022, GueninMace_2020 | 평가 불가(NC 없음) | – | |
 | Pardo_2024 | 평가 불가(NC read 0) | – | |
+
+0.5에서 판정된 ASV만 원래 filtered 객체에서 제거한다. true·NC·mock·0-read 시료는 그대로 유지한다.
+
+```{r save-decontam-05}
+studies_save <- c("Schneider_2020", "Naik_2020", "McCarthy_2022", "Ring_2017")
+stopifnot(all(studies_save %in% names(qc_list)))
+phyloseq_dir <- file.path(project_root, "result", "03_decontamination", "phyloseq")
+dir.create(phyloseq_dir, showWarnings = FALSE, recursive = TRUE)
+
+saved_summary <- purrr::map_dfr(studies_save, function(study) {
+  flags <- qc_list[[study]]$result$feature_flags
+  flagged_ids <- flags$feature_id[abs(flags$threshold - 0.5) < 1e-8 & flags$contaminant]
+  input_path <- phy_files[basename(phy_files) == paste0("phy_", study, "_filtered.rds")]
+  stopifnot(length(input_path) == 1)
+  phy_original <- readRDS(input_path)
+  stopifnot(all(flagged_ids %in% phyloseq::taxa_names(phy_original)))
+  phy_clean <- phyloseq::prune_taxa(
+    !(phyloseq::taxa_names(phy_original) %in% flagged_ids), phy_original)
+
+  meta_before <- data.frame(phyloseq::sample_data(phy_original), check.names = FALSE)
+  meta_after <- data.frame(phyloseq::sample_data(phy_clean), check.names = FALSE)
+  true_ids <- rownames(meta_before)[meta_before$control_type == "true"]
+  reads_before <- sum(phyloseq::sample_sums(phy_original)[true_ids])
+  reads_after <- sum(phyloseq::sample_sums(phy_clean)[true_ids])
+  expected <- qc_list[[study]]$tables$threshold_summary %>%
+    dplyr::filter(abs(threshold - 0.5) < 1e-8)
+  stopifnot(
+    nrow(expected) == 1,
+    length(flagged_ids) == expected$contaminant_features,
+    abs(100 * reads_after / reads_before - expected$biological_reads_retained_pct) < 1e-8)
+
+  output_path <- file.path(phyloseq_dir, paste0("phy_", study, "_decontam.rds"))
+  saveRDS(phy_clean, output_path)
+  phy_reloaded <- readRDS(output_path)
+  stopifnot(
+    identical(phyloseq::sample_names(phy_reloaded), phyloseq::sample_names(phy_original)),
+    identical(phyloseq::taxa_names(phy_reloaded), phyloseq::taxa_names(phy_clean)),
+    identical(phyloseq::sample_sums(phy_reloaded), phyloseq::sample_sums(phy_clean)))
+
+  tibble::tibble(
+    study_id = study, threshold = 0.5,
+    samples_before = phyloseq::nsamples(phy_original),
+    samples_after = phyloseq::nsamples(phy_clean),
+    subjects_before = dplyr::n_distinct(meta_before$subject_uid[meta_before$control_type == "true"]),
+    subjects_after = dplyr::n_distinct(meta_after$subject_uid[meta_after$control_type == "true"]),
+    features_before = phyloseq::ntaxa(phy_original),
+    flagged_features = length(flagged_ids),
+    features_after = phyloseq::ntaxa(phy_clean),
+    true_reads_before = reads_before,
+    true_reads_after = reads_after,
+    file = basename(output_path))
+})
+knitr::kable(saved_summary)
+```
 
 ## 실행 환경
 

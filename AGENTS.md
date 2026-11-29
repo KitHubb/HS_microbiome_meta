@@ -298,6 +298,7 @@
 - Schneider NC 4개 중 3개에서 Peptoniphilus·Porphyromonas·Prevotella·Finegoldia·Anaerococcus가 검출되고, NC read 중앙값(약 13.7만)이 true 시료보다 높다. Ring의 오염 후보 상위는 Moraxella·Acinetobacter·Pseudomonas.
 - 사용자에게 물어둔 것: ① Schneider NC의 정체 ② McCarthy NC 1개를 쓸지 ③ Naik Collection-control을 NC로 쓸지 ④ threshold를 연구별로 할지 공통으로 할지 ⑤ NC 없는 연구는 02 결과를 그대로 쓰고 "평가 불가"로 표시할지.
 - 03 실행에는 decontamSensitivity 0.1.6(GitHub), decontam, speedyseq가 필요하다.
+- 결정(2026-11-29): Schneider·Naik·McCarthy·Ring 모두 prevalence threshold 0.5. 판정된 ASV만 filtered 객체에서 빼고 시료는 그대로 둔다. `result/03_decontamination/phyloseq/phy_<study>_decontam.rds`로 저장(03 Rmd 9절). Lam·Hsu·Guenin-Macé·Pardo는 평가 불가로 02 객체를 그대로 쓴다. 렌더 결과는 `03_decontamination_fixed05_20261129.html`.
 
 ### 2026-11-29 — 04_basic_analysis 그림 초안
 
