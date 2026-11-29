@@ -229,3 +229,59 @@
 - 01 입력 확정: DADA2는 고정 길이 maxEE 4/4 결과를 쓴다(이전 통합 분석은 연구별 최적·maxEE 2/4). maxEE 4/4가 연구마다 non-chimeric read 유지율이 2–9%p 높다(`03_Results/preprocess/dada2_maxEE24_vs_maxEE44_comparison.tsv`). Lev-Tov 2026은 import하지 않는다. 연구별 메타데이터 표기(lesional, healthy_control, NR 등)를 01에서 HSL/HSN/HC/HSU로 통일한다.
 - 최종 분석 연구를 Schneider, Naik, Lam, McCarthy, Hsu의 5개로 정했다. Hsu 2022는 병변 상태·부위가 NR이라 HS 시료가 모두 HSU(병변 미상)이고 부위 보정은 'NR' 한 수준으로 들어간다. 03_Results/preprocess의 qza가 고정 길이 maxEE 4/4 결과임을 denoising-stats 평균으로 확인했다.
 - 01·02 실행 완료(작업 환경 R 4.3.3, phyloseq). 8개 연구 phyloseq을 `result/01_import/phyloseq/*_original.rds`, `result/02_preprocessing/phyloseq/*_filtered.rds`로 저장했다. qza는 `qiime2R` 대신 zip을 풀어 rhdf5로 BIOM을 읽는다(biomformat의 HDF5 읽기 오류 회피). 모든 연구에서 table–메타데이터 SampleID가 100% 일치했다. 02에서 chloroplast·mitochondria만 제거되어 read 유지율 99.8% 이상. Archaea(McCarthy 3, Ring 12, Schneider 14)와 Unassigned(Hsu 9, Naik 5, Pardo 5, Ring 40, Schneider 34) feature는 남겨 두었다(제거 여부 미정).
+
+### 2026-11-29 — 작업 인계 (다음 작업 전에 먼저 읽을 것)
+
+#### 현재 상태
+
+| 단계 | 상태 | 산출물 |
+|:--|:--|:--|
+| 01_import | 완료 | `result/01_import/01_import.html`, `phyloseq/phy_<study>_original.rds` 8개 |
+| 02_preprocessing | 완료 | `result/02_preprocessing/02_preprocessing.html`, `phyloseq/phy_<study>_filtered.rds` 8개 |
+| 03_decontamination | 절 구성만 있음 | – |
+| 04_basic_analysis | 초안(미실행) | – |
+| 05_meta_analysis | 초안(미실행) | – |
+| 06_machine_learning | 초안(미실행) | – |
+
+- GitHub: https://github.com/KitHubb/HS_microbiome_meta (main, 커밋 `46201d5`). 다른 PC에서는 `git clone` 후 `04_Analysis.Rproj`를 연다.
+- 원본 입력 `../03_Results/preprocess/`는 저장소 밖이다. 03부터는 `result/02_preprocessing/phyloseq/`만 있으면 되고, 01을 다시 돌릴 때만 이 폴더가 필요하다.
+- 필요한 R 패키지: `phyloseq`, `tidyverse`, `rhdf5`, `Matrix`, `rprojroot`, `vegan`, `decontam`, `decontamSensitivity`(03), `lmerTest`, `metafor`(05), `SIAMCAT`(06).
+
+#### 01·02 결과 요약 (true 시료 기준)
+
+| 연구 | 시료 | 대상자 | HSL / HSN / HC / HSU | 대조 | 최종 분석 |
+|:--|--:|--:|:--|:--|:--|
+| Schneider 2020 | 133 | 21 | 44 / 44 / 40 / 0 | NC 4, mock 1 | 포함 (Swab·Glue 섞임) |
+| Naik 2020 | 83 | 17 | 0 / 0 / 20 / 48 | NC 15 | 포함 |
+| Lam 2021 | 16 | 13 | 6 / 3 / 7 / 0 | – | 포함 |
+| McCarthy 2022 | 131 | 47 | 73 / 2 / 55 / 0 | NC 1 | 포함 |
+| Hsu 2022 | 43 | 29 | 0 / 0 / 10 / 33 | – | 포함 (baseline·follow-up 반복) |
+| Ring 2017 | 92 | 54 | 30 / 29 / 24 / 0 | NC 9 | 01–03만 |
+| Guenin-Macé 2020 | 24 | 18 | 6 / 8 / 10 / 0 | – | 01–03만 (read 유지율 4%) |
+| Pardo 2024 | 97 | 33 | 92 / 0 / 0 / 0 | NC 3 | 01–03만 (HC 없음) |
+
+- 모든 연구에서 table–메타데이터 SampleID 100% 일치. 02에서 chloroplast·mitochondria만 제거되어 read 유지율 99.8% 이상.
+- Naik·Hsu는 공개 메타데이터에 병변 정보가 없다(Naik `metadata-note`에 추론 금지 명시). 그래서 HS 시료가 모두 HSU이며, 1차 비교는 HS case(HSL + HSU) vs HC로 둔다.
+
+#### 남은 결정 (03 시작 전)
+
+1. Archaea(McCarthy 3, Ring 12, Schneider 14)와 Unassigned(Hsu 9, Naik 5, Pardo 5, Ring 40, Schneider 34) feature 제거 여부. 현재는 남겨 둠(02의 `remove_archaea`, `remove_unassigned` = FALSE).
+2. 연구별 decontam 방법·threshold. NC 보유: Schneider 4, Naik 15(collection control), McCarthy 1, Ring 9, Pardo 3. Lam·Hsu·Guenin-Macé는 NC 없음 → 오염 평가 불가로 남길지 확인.
+3. Schneider Glue 시료를 1차 분석에 넣을지(현재 04·05 기본값은 Swab만).
+4. McCarthy `Not-recovered` 27개, Hsu `NR` 부위를 부위 보정에서 어떻게 다룰지.
+5. 05의 CLR 기준: 전체 genus로 CLR 후 core만 검정(현재 초안) vs core genus만으로 CLR(이전 분석).
+6. 06에서 Lam 2021(n = 13)을 학습에서 뺄지.
+
+#### 다음 할 일 (순서대로)
+
+1. 위 결정 1을 정하고 필요하면 02를 다시 렌더링한다.
+2. 03_decontamination: 연구별 control 현황표 → batch 교락표 → 제거 전 조성 → threshold 0.1–0.9 sweep → 핵심 혐기균의 NC 검출 확인 → 연구별 threshold를 사용자가 고른다.
+3. 04_basic_analysis: rarefaction curve를 보고 연구별 `rarefy_depth`를 정한 뒤 실행한다.
+4. 05, 06 순서로 실행한다.
+
+#### 지킬 것
+
+- 01은 `qiime2R`를 쓰지 않고 qza를 풀어 rhdf5로 BIOM을 읽는다(`biomformat::read_biom()`은 HDF5를 못 읽는 오류가 있었다).
+- 결과 저장 chunk는 사용자 확인 후 켠다. 01·02는 사용자 요청으로 저장까지 실행했다.
+- HS vs HC PERMANOVA는 대상자 평균 조성으로 하고, strata는 HSL vs HSN에만 쓴다.
+- 이번 01·02 렌더링은 Claude 작업 환경(Linux, R 4.3.3)에서 했다. 연구실 PC(R 4.5.2)에서 다시 돌려 같은 표가 나오는지 한 번 확인한다.
