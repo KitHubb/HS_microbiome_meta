@@ -447,11 +447,12 @@ print(beta_bray_plot)
 save_fig(beta_bray_plot, "S_beta_bray_HS_vs_HC", 11, 10)
 ```
 
-### 연구 통합 PCoA (genus)
+### 연구 통합 PCoA (species)
 
 `result/old/microbiome_pilot`의 통합 PCoA(변환 전, CLR, study 보정 CLR)를 같은 자료로 다시 그린다. 배치는 [MetaIBS Fig. 1](https://www.nature.com/articles/s41522-024-00567-9)처럼 위 줄은 연구 색, 아래 줄은 HS/HC 색이고 좌표는 같다.
 
-- ASV는 연구 간에 합치지 않는다. 연구별로 genus count로 collapse한 뒤 union하고 빈칸은 0으로 둔다.
+- ASV는 연구 간에 합치지 않는다. 연구별로 **species** count로 collapse한 뒤 species 이름으로 union하고 빈칸은 0으로 둔다(2026-11-30 사용자 결정, 이전에는 genus).
+- species 이름은 02에서 정리한 `Genus_species` 형식이다. species까지 분류되지 않은 ASV는 02에서 채운 이름(`Corynebacterium_g`, `Lachnospiraceae_f`, `Bacteria_k` 등)으로 묶이며, 이름이 같으면 연구가 달라도 같은 항목으로 합쳐진다.
 - 단위는 4·5절과 같은 대상자 평균이다(HS vs HC 비교 시료).
 - 변환 전: 대상자 평균 상대 조성의 Bray–Curtis. CLR: 시료별 CLR(pseudocount 0.5)의 대상자 평균, Euclidean(Aitchison). Study 보정: CLR에서 연구 효과만 뺀 값(`limma::removeBatchEffect`와 같은 계산: `~ group + study` 적합 후 study 항만 제거)의 PCA.
 - 표는 PERMANOVA(`~ study + group`, `by = "margin"`, 9,999회)의 R²와 p이다. Study 항은 자유 permutation, HS 항은 연구 안에서만 섞는다(`blocks = study`).
@@ -462,17 +463,20 @@ save_fig(beta_bray_plot, "S_beta_bray_HS_vs_HC", 11, 10)
 study_colors <- c(Schneider_2020 = "#332288", Naik_2020 = "#88CCEE", Lam_2021 = "#44AA99",
                   McCarthy_2022 = "#CC6677", Hsu_2022 = "#DDCC77")
 
-# 연구별 genus count → union (빈칸 0)
+pooled_rank <- "Species"   # 연구 간 union 단위
+
+# 연구별 species count → union (빈칸 0)
 genus_counts <- purrr::imap_dfr(phy_list, function(phy, study) {
   meta <- primary_df %>% dplyr::filter(study_id == study)
-  g <- phyloseq::tax_glom(phyloseq::prune_samples(meta$sample_id, phy), "Genus", NArm = FALSE)
+  g <- phyloseq::tax_glom(phyloseq::prune_samples(meta$sample_id, phy), pooled_rank, NArm = FALSE)
   m <- otu_matrix(g)
-  colnames(m) <- as.character(phyloseq::tax_table(g)[colnames(m), "Genus"])
+  colnames(m) <- as.character(phyloseq::tax_table(g)[colnames(m), pooled_rank])
   tibble::as_tibble(m, rownames = "sample_id") %>%
-    tidyr::pivot_longer(-sample_id, names_to = "Genus", values_to = "count") %>%
-    dplyr::group_by(sample_id, Genus) %>% dplyr::summarise(count = sum(count), .groups = "drop")
+    tidyr::pivot_longer(-sample_id, names_to = "taxon", values_to = "count") %>%
+    dplyr::group_by(sample_id, taxon) %>% dplyr::summarise(count = sum(count), .groups = "drop")
 }) %>%
-  tidyr::pivot_wider(names_from = Genus, values_from = count, values_fill = 0)
+  tidyr::pivot_wider(names_from = taxon, values_from = count, values_fill = 0)
+cat("통합 species 수:", ncol(genus_counts) - 1, "\n")
 
 pooled_meta <- primary_df %>% dplyr::slice(match(genus_counts$sample_id, sample_id))
 pooled_counts <- as.matrix(genus_counts[, -1]); rownames(pooled_counts) <- genus_counts$sample_id
