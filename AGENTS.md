@@ -317,3 +317,4 @@
 - 04(alpha·beta·조성, 통합 PCoA)에는 Lam을 남긴다. 05의 연구별 효과·two-stage random-effects·forest plot과 06 ML에서는 Lam을 뺀다(`studies_forest`, `studies_exclude`). 05 one-stage 주 분석에는 남긴다. forest plot의 pooled 행은 Lam을 뺀 4개 연구의 random-effects 통합값이다.
 - 04 통합 PCoA: study 보정 후에도 PERMANOVA를 계산해 표에 넣는다. 보정 후 Study R²는 0에 가까운 것이 당연하고(보정 확인용), HS 항은 보정 때 group을 남겨 커질 수 있으므로 주 결과는 보정 전 값이다. Aitchison 타원판은 5.3×5.3 in(8×8의 2/3), 위 줄 패널 이름 없음, 아래 줄 "Study-adjusted".
 - 04 통합 PCoA의 연구 간 union 단위를 genus에서 **species**로 바꿨다(2026-11-30 사용자 결정, `pooled_rank`). species 미분류 ASV는 02에서 채운 이름(`Genus_g` 등)으로 묶인다.
+- 포스터용 그림을 따로 만든다(`result/04_basic_analysis/for_poster/`, 04 Rmd 7절). 조성은 군 평균 가로 막대 3.9×2.8 in, alpha는 대상자 평균 가로 violin 3.9×2.5 in. HS vs HC BH q < 0.05이면 `*`/`**`/`***`(q < 0.05/0.01/0.001), 아니면 표시 없음. 원본 그림은 그대로 둔다.

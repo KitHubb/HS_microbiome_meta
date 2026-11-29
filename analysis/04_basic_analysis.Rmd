@@ -719,7 +719,70 @@ print(sample_view)
 save_fig(sample_view, "S_composition_by_sample", 16, 3.5)
 ```
 
-## 7. 원 논문 결과와 대조
+## 7. 포스터용 그림 (for_poster)
+
+위 그림은 그대로 두고, 포스터 칸(통합 PCoA 타원판 5.3×5.3 in 옆 왼쪽 두 칸)에 맞춘 그림을 따로 만든다. 저장 위치는 `result/04_basic_analysis/for_poster/`이다.
+
+- 조성: 군 평균 조성(6절 mean view)을 가로 막대로 돌린 것. 3.9×2.8 in.
+- Alpha: 대상자 평균 Observed·Shannon의 violin을 가로로 그린 것. HS vs HC의 BH q가 0.05 미만이면 `*`(q < 0.05), `**`(q < 0.01), `***`(q < 0.001)를 붙이고, 아니면 표시하지 않는다. 3.9×2.5 in.
+
+```{r poster-figures, eval=!anyNA(rarefy_depth)}
+poster_dir <- file.path(out, "for_poster")
+save_poster <- function(plot, name, width, height) {
+  if (!save_outputs) return(invisible(NULL))
+  dir.create(poster_dir, recursive = TRUE, showWarnings = FALSE)
+  ggsave(file.path(poster_dir, paste0(name, ".png")), plot, width = width, height = height, dpi = 300,
+         bg = "white", device = ragg::agg_png)
+  ggsave(file.path(poster_dir, paste0(name, ".pdf")), plot, width = width, height = height, bg = "white",
+         device = grDevices::cairo_pdf)
+}
+theme_poster <- function() {
+  theme_pub(base_size = 8) +
+    theme(legend.key.size = unit(0.25, "cm"), legend.text = element_text(size = 6.5),
+          strip.text = element_text(size = 7.5), plot.margin = margin(3, 3, 3, 3))
+}
+
+# 조성: 연구 × 군 행, 가로 막대
+poster_taxa <- ggplot(mean_plot_df, aes(abundance, forcats::fct_rev(group), fill = Genus)) +
+  geom_col(width = 0.85, colour = "white", linewidth = 0.1) +
+  facet_grid(study_id ~ ., scales = "free_y", space = "free_y", switch = "y",
+             labeller = labeller(study_id = function(x) sub("_", "\n", x))) +
+  scale_fill_manual(values = genus_colors, drop = FALSE) +
+  scale_x_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0, 0.01))) +
+  guides(fill = guide_legend(ncol = 1, reverse = TRUE, label.theme = element_text(face = "italic", size = 6.5))) +
+  labs(x = "Mean relative abundance", y = NULL) +
+  theme_poster() +
+  theme(legend.position = "right", strip.placement = "outside", strip.text.y.left = element_text(angle = 0),
+        axis.line.y = element_blank(), axis.ticks.y = element_blank(), panel.spacing.y = unit(0.15, "lines"))
+print(poster_taxa)
+save_poster(poster_taxa, "poster_taxa_group_mean", 3.9, 2.8)
+
+# Alpha: 가로 violin, 유의한 것만 별표
+stars <- function(q) dplyr::case_when(q < 0.001 ~ "***", q < 0.01 ~ "**", q < 0.05 ~ "*", TRUE ~ "")
+poster_alpha_df <- alpha_primary %>% dplyr::mutate(study_id = forcats::fct_rev(factor(study_id, levels = studies_keep)))
+poster_alpha_star <- alpha_tests %>%
+  dplyr::filter(comparison == "HS vs HC") %>%
+  dplyr::mutate(label = stars(q), study_id = factor(study_id, levels = levels(poster_alpha_df$study_id))) %>%
+  dplyr::filter(label != "")
+
+poster_alpha <- ggplot(poster_alpha_df, aes(value, study_id, fill = comparison_group)) +
+  geom_violin(position = position_dodge(width = 0.8), width = 0.9, colour = NA, alpha = 0.75, scale = "width") +
+  geom_boxplot(aes(group = interaction(study_id, comparison_group)),
+               position = position_dodge(width = 0.8), width = 0.18, outlier.shape = NA,
+               colour = "grey15", linewidth = 0.25, fill = "white") +
+  geom_text(data = poster_alpha_star, aes(x = Inf, y = study_id, label = label), inherit.aes = FALSE,
+            hjust = 1.1, vjust = 0.75, size = 3, family = font_family) +
+  facet_wrap(~ index, scales = "free_x", nrow = 1) +
+  scale_fill_manual(values = group_colors) +
+  scale_y_discrete(labels = function(x) sub("_", " ", x)) +
+  labs(x = NULL, y = NULL) +
+  theme_poster() +
+  theme(legend.position = "bottom", legend.margin = margin(0, 0, 0, 0))
+print(poster_alpha)
+save_poster(poster_alpha, "poster_alpha_violin", 3.9, 2.5)
+```
+
+## 8. 원 논문 결과와 대조
 
 | 연구 | 원 논문 주요 결론 | 재분석 결과 | 일치 |
 |:--|:--|:--|:--|
@@ -729,7 +792,7 @@ save_fig(sample_view, "S_composition_by_sample", 16, 3.5)
 | McCarthy_2022 | | | |
 | Hsu_2022 | | | |
 
-## 8. 저장
+## 9. 저장
 
 `save_outputs <- TRUE`일 때 통계표를 workbook 하나로 저장한다. 그림은 각 chunk에서 저장한다.
 
