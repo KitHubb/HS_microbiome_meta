@@ -534,7 +534,7 @@ stat_table <- function(stats) {
   tg
 }
 
-pooled_panel <- function(p, colour, values, tag, ellipse = FALSE) {
+pooled_panel <- function(p, colour, values, tag, ellipse = FALSE, table_side = "right") {
   d <- p$ord$coords
   out <- ggplot(d, aes(Axis1, Axis2, colour = .data[[colour]]))
   if (ellipse) {
@@ -554,10 +554,13 @@ pooled_panel <- function(p, colour, values, tag, ellipse = FALSE) {
     theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4), axis.line = element_blank())
   # 표는 패널 오른쪽 아래에 둔다(MetaIBS Fig. 1 배치)
   if (colour == "study_id" && !is.null(p$stats))
-    out <- out + patchwork::inset_element(stat_table(p$stats), left = 0.6, bottom = 0.01, right = 0.99,
-                                          top = 0.2, align_to = "panel", clip = FALSE, on_top = TRUE)
+    out <- out + patchwork::inset_element(stat_table(p$stats),
+                                          left = if (table_side == "left") 0.01 else 0.6, bottom = 0.01,
+                                          right = if (table_side == "left") 0.42 else 0.99, top = 0.2,
+                                          align_to = "panel", clip = FALSE, on_top = TRUE)
   if (colour == "study_id" && is.null(p$stats))
-    out <- out + annotate("text", x = Inf, y = -Inf, label = "visualization only", hjust = 1.05, vjust = -0.8,
+    out <- out + annotate("text", x = if (table_side == "left") -Inf else Inf, y = -Inf, label = "visualization only",
+                          hjust = if (table_side == "left") -0.05 else 1.05, vjust = -0.8,
                           size = stat_text_size, family = font_family, colour = "grey40")
   out
 }
@@ -572,17 +575,21 @@ print(pooled_plot)
 save_fig(pooled_plot, "F_beta_pooled_study_adjustment", 12, 8)
 ```
 
-Aitchison만 따로, 95% 정규 타원을 더한 그림이다. 좌표와 표는 위 b·e와 같다. 타원은 분포 표시이며 유의성 근거가 아니다. 그림 크기 8×4.2 in.
+Aitchison만 따로, 95% 정규 타원을 더한 그림이다. 위 줄은 study 보정 전(CLR), 아래 줄은 보정 후이고, 왼쪽은 연구 색, 오른쪽은 HS/HC 색이다. 표는 보정 전 패널의 왼쪽 아래에 둔다(위 b와 같은 값). 보정 후는 표시용이다. 타원은 분포 표시이며 유의성 근거가 아니다. 그림 크기 8×8 in.
 
-```{r pooled-aitchison-ellipse, fig.width=8, fig.height=4.2}
-pooled_ellipse_panel <- function(colour, values, tag) pooled_panel(pooled[[2]], colour, values, tag, ellipse = TRUE)
+```{r pooled-aitchison-ellipse, fig.width=8, fig.height=8}
+pooled_ellipse_panel <- function(p, colour, values, tag) {
+  pooled_panel(p, colour, values, tag, ellipse = TRUE, table_side = "left")
+}
 pooled_ellipse_plot <- patchwork::wrap_plots(
-  pooled_ellipse_panel("study_id", study_colors, "a"),
-  pooled_ellipse_panel("comparison_group", group_colors, "b"),
-  ncol = 2, guides = "collect") &
+  pooled_ellipse_panel(pooled[[2]], "study_id", study_colors, "a"),
+  pooled_ellipse_panel(pooled[[2]], "comparison_group", group_colors, "b"),
+  pooled_ellipse_panel(pooled[[3]], "study_id", study_colors, "c"),
+  pooled_ellipse_panel(pooled[[3]], "comparison_group", group_colors, "d"),
+  ncol = 2, byrow = TRUE, guides = "collect") &
   theme(legend.position = "bottom", plot.tag = element_text(face = "bold", size = 13))
 print(pooled_ellipse_plot)
-save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 8, 4.2)
+save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 8, 8)
 ```
 
 ## 6. Genus 조성
