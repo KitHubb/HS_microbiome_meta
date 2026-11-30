@@ -1,0 +1,54 @@
+check	passed	detail
+Ring_2017 matches_02_counts	TRUE	Fresh QZA import matches existing 02 counts
+Ring_2017 matches_02_taxonomy	TRUE	Existing taxonomy rules reproduced
+Hsu_2022 matches_02_counts	TRUE	Fresh QZA import matches existing 02 counts
+Hsu_2022 matches_02_taxonomy	TRUE	Existing taxonomy rules reproduced
+Ring_83_true_9_NC	TRUE	All samples retained
+Hsu_33_HSL_10_HC_no_NC	TRUE	Healthy NC aliases are not negative controls
+Hsu_alias_provenance	TRUE	No confirmed baseline claim
+candidate 0.1 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.1 ASV_count	TRUE	3453
+candidate 0.1 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.1 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.2 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.2 ASV_count	TRUE	3426
+candidate 0.2 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.2 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.3 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.3 ASV_count	TRUE	3403
+candidate 0.3 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.3 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.4 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.4 ASV_count	TRUE	3388
+candidate 0.4 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.4 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.5 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.5 ASV_count	TRUE	3380
+candidate 0.5 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.5 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.6 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.6 ASV_count	TRUE	3205
+candidate 0.6 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.6 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.7 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.7 ASV_count	TRUE	3075
+candidate 0.7 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.7 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.8 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.8 ASV_count	TRUE	3012
+candidate 0.8 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.8 Species count_conservation	TRUE	Same library totals after aggregation
+candidate 0.9 sample_preservation	TRUE	NC and biological samples preserved
+candidate 0.9 ASV_count	TRUE	2983
+candidate 0.9 Genus count_conservation	TRUE	Same library totals after aggregation
+candidate 0.9 Species count_conservation	TRUE	Same library totals after aggregation
+Ring_0.5_matches_prior03	TRUE	User-selected 0.5 reproduces prior03
+threshold_user_selected	TRUE	Ring 0.5 confirmed; Hsu not applicable
+six_final_objects	TRUE	ASV / Genus / Species for each study
+final_export Ring_2017 ASV	TRUE	Final object byte-identical to selected source
+final_export Ring_2017 Genus	TRUE	Final object byte-identical to selected source
+final_export Ring_2017 Species	TRUE	Final object byte-identical to selected source
+final_export Hsu_2022 ASV	TRUE	Final object byte-identical to selected source
+final_export Hsu_2022 Genus	TRUE	Final object byte-identical to selected source
+final_export Hsu_2022 Species	TRUE	Final object byte-identical to selected source
+all_genus_export_conservation	TRUE	Counts sum to retained library size; compositions sum to 1

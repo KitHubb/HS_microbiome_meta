@@ -16,7 +16,7 @@
 - Naik 68개: 네 부위마다 HC 5·HSU 12.
 - Lam 16개: Axilla HC 7·HSL 6·HSN 3.
 - McCarthy 130개: Axilla HC 6·HSL 24, Back HC 19·HSL 5, Groin HC 17·HSL 17, Inframammary HC 13·HSL 2, Not-recovered HSL 25·HSN 2. 마지막 27개는 공통 부위 규칙상 HS vs HC 주 분석에서 빠진다. `body_site_code`에는 L1·RM·LM·SP·RAB·LSP·AB·Not-specified가 섞여 있으나, 검증된 해부학적 매핑 없이 재코딩하지 않는다.
-- Hsu 43개: HC 10·HSU 33, 전부 NR. 공개 시료 메타데이터에는 HS baseline 17, 후속 시점 16, HC baseline_control 10으로 기록돼 있다. 현재 객체의 HS 대상자는 19명, HC는 10명이다. 관련 학회 초록은 HS 13명·HC 10명과 치료 후 HS 6명으로 보고해 대상자 수가 다르다. 두 자료의 시료별 연결은 검증되지 않았다. 현재 `analysis/05_meta_analysis.Rmd`의 `sampling_method == "Swab"` 필터는 `skin swab`이라고 적힌 Hsu 시료를 모두 제외한다. 05를 실행하기 전에 필터 표현과 시점 기준을 검토해야 한다.
+- Hsu 43개: HC 10·원래 HSU 33, 전부 부위 NR. **시점 출처 정정(2026-11-30):** `baseline` 17, `followup_F_unknown` 9, `followup_T_unknown` 7, `baseline_control` 10은 공개 BioSample의 명시적 시점 항목이 아니다. `02_Meta_papers/metadata_enriched/build_harmonized_sample_metadata.py`의 `hsu_rows()`가 SRA SampleName의 접두사 없는 HS / F.HS / T.HS / NC를 각각 위 값으로 변환했다. 공개 BioSample XML에는 host_subject_id와 연도 수준 collection_date가 있지만 baseline·치료 전후를 명시한 속성은 없다. 따라서 접두사 없는 HS 17개를 검증된 치료 전 시료라고 부르지 않는다. 정규화한 ID로 HS 19명·HC 10명으로 집계했으며 F/T의 정확한 의미와 대상자 연결은 추가 확인이 필요하다. 관련 학회 초록의 HS 13명·HC 10명 및 치료 후 HS 6명과 현재 자료의 시료별 연결은 검증되지 않았다. 이 문서 작성 당시의 Swab 문자열 문제는 현재 05의 대소문자 무시 swab 검색으로 수정됐으며, 현재 Hsu 제외는 명시적인 연구 선택에 따른다. 이후 사용자 결정으로 04 및 06 외부 평가에서는 HS 33개에 HSL 판정을 적용했다.
 
 ## 통일 규칙
 

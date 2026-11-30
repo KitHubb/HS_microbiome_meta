@@ -1,0 +1,15 @@
+study_id	path	md5
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Ring2017/qza_qzv/feature-table.qza	282e24b2463c7b541e5b037c0ce40070
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Ring2017/qza_qzv/taxonomy-GG2.qza	afc98b9099a84c4f77a362a154424374
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Ring2017/metadata/PRJEB15266_skin_blank_qiime_metadata.tsv	5473fda9c9c37d00d0cfa73860842d32
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/01_import.Rmd	e095ceab51ae24ae5871a6657200f7bb
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/02_preprocessing.Rmd	0a50fbd8c56a5ebdbc1556e5195db079
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/07_RingData/07_RingData.R	fd5cf49a24c5748ff9963bf3ac122fac
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Hsu2022/qza_qzv/feature-table.qza	b58cf8ae0756790a892a7eaea7e8e056
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Hsu2022/qza_qzv/taxonomy-GG2.qza	455c305545569d7c2988dec99e88c520
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/03_Results/preprocess/Hsu2022/metadata/PRJNA724864_qiime_metadata.tsv	2a921de6d6ea44b0b0d231117fa21f0c
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/01_import.Rmd	e095ceab51ae24ae5871a6657200f7bb
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/02_preprocessing.Rmd	0a50fbd8c56a5ebdbc1556e5195db079
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/analysis/07_RingData/07_RingData.R	fd5cf49a24c5748ff9963bf3ac122fac
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/data/metadata/hsu_hsl_adjudication_20261130.tsv	f10f0451a00634f7c30d3f0312ee07f7
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/data/metadata/PRJNA724864_Hsu_2022_SraRunInfo.csv	9556350dc350bb90fc85f1b96d48d605

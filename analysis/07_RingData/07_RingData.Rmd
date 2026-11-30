@@ -1,0 +1,117 @@
+---
+title: "07 · Hsu / Ring external-validation preparation"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, dev = "ragg_png", dpi = 150, fig.width = 10, fig.height = 5)
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+source(file.path(project_root, "analysis", "07_RingData", "07_RingData.R"), encoding = "UTF-8")
+res <- run07(project_root)
+source(file.path(project_root, "analysis", "07_RingData", "finalize_07_RingData.R"), encoding = "UTF-8")
+res <- finalize07(res, selected_threshold = 0.5) # User confirmed 2026-11-30
+group_colors <- c(HC = "#007CAA", HSN = "#F1B3D4", HSL = "#E6007D", NC = "#585756")
+theme07 <- function() theme_classic(base_size = 13, base_family = "Arial") +
+  theme(axis.line = element_line(linewidth = .28), axis.ticks = element_line(linewidth = .28),
+    strip.background = element_blank(), strip.text = element_text(face = "bold"),
+    legend.position = "right", legend.title = element_text(face = "bold"))
+save_plot07 <- function(p, name, height = 5) {
+  ggsave(file.path(res$out, "figures", paste0(name, ".png")), p, width = 10, height = height, dpi = 300, device = ragg::agg_png)
+  ggsave(file.path(res$out, "figures", paste0(name, ".pdf")), p, width = 10, height = height, device = cairo_pdf)
+  print(p)
+}
+```
+
+## 범위와 입력
+
+생성: `r format(Sys.time(), '%Y-%m-%d %H:%M:%S %Z')`.
+
+Hsu 2022와 Ring 2017을 **서로 분리된 외부 검증 후보 데이터**로 준비했다. 이번 단계에는 ML 학습·예측이 없다. Ring은 swab 모델의 **biopsy 전이 평가**이며 Hsu swab 평가와 구분해야 한다.
+
+서버의 승인된 DADA2 결과인 feature-table.qza와 Greengenes2 taxonomy에서 시작한다. FASTQ trimming/DADA2는 재실행하지 않는다. 기존 01의 metadata/import와 02의 taxonomy 정리 코드를 재사용하고 입력 해시를 기록한다. 명확한 chloroplast·mitochondria·Eukaryota만 제거하며 Archaea·Unassigned, NC·mock·저심도 시료는 보존한다. Rarefaction, cohort 기반 genus prevalence filtering, ML 변수 선택을 하지 않는다. ≥1,000 **전체 retained read** 여부는 참고 열이며 genus-assigned depth 확정 필터가 아니다.
+
+```{r inventory}
+knitr::kable(res$inventory)
+```
+
+Hsu의 HSL은 연구 수준 채취 설명에 근거한 사용자 판정이며 원래 HSU와 근거를 보존했다. `baseline` 등의 기존 timepoint 값은 **ID에서 파생된 미확인 값**이다. `unprefixed_HS`를 확인된 치료 전 시료라고 해석하지 않는다. `NC...`라는 Hsu alias는 **건강 대조군**이며 음성대조군이 아니다. Hsu에는 음성대조군·DNA 농도가 없어 decontam을 수행할 수 없다.
+
+Ring은 HSL/HSN의 정확한 axilla–groin 시료 매핑이 미해결이다. taxonomy 기반 제거만으로 원연구의 18S 혼입 가능성이 완전히 해소됐다고 단정하지 않는다. 잔존 Unassigned를 포함한 marker 확인은 별도 후속 점검이다.
+
+## Ring decontam threshold sweep
+
+ASV 수준 prevalence 방법, threshold **0.1–0.9**. Mock 및 0-read 시료만 계산에서 제외한다. 각 threshold의 후보 객체에는 원래 시료를 보존하고 판정된 ASV만 제거한 뒤 genus/species로 집계한다. **사용자 결정(2026-11-30)으로 Ring 최종 threshold를 0.5로 확정했다.** 아래 sweep은 비교 기록으로 보존한다. Hsu에는 threshold를 적용하지 않는다.
+
+```{r threshold-summary}
+knitr::kable(res$summary, digits = 2)
+```
+
+```{r retention}
+d <- res$group_retention %>% filter(study_id == "Ring_2017", scenario != "preprocessed") %>% mutate(threshold = as.numeric(scenario))
+p <- ggplot(d, aes(threshold, retained_pct, color = panel)) + geom_line(linewidth = .6) + geom_point(size = 2) +
+  scale_color_manual(values = group_colors, name = "Group") + scale_x_continuous(breaks = seq(.1, .9, .1)) +
+  labs(x = "Decontam threshold", y = "Reads retained (%)", title = "Ring 2017 · ASV-level prevalence sweep") + theme07()
+save_plot07(p, "Ring_threshold_group_read_retention")
+```
+
+```{r key-taxa, fig.height=8}
+d <- res$key_taxa %>% filter(study_id == "Ring_2017", scenario != "preprocessed", !is.na(retained_pct)) %>% mutate(threshold = as.numeric(scenario))
+p <- ggplot(d, aes(threshold, retained_pct, color = panel)) + geom_line(linewidth = .45) +
+  facet_wrap(~Genus, ncol = 3) + scale_color_manual(values = group_colors, name = "Group") +
+  scale_x_continuous(breaks = c(.1, .5, .9)) + labs(x = "Decontam threshold", y = "Genus reads retained (%)") + theme07()
+save_plot07(p, "Ring_key_genera_read_retention", 8)
+```
+
+## Taxa 결과와 저장 객체
+
+모든 genus의 count·상대조성을 TSV로 저장한다. 아래 표는 제거 전 genus 개수이며 taxonomy 경로가 다른 동일 genus명은 내보낸 count 표에서 합산한다. GG2 접미사는 보존한다. 상대조성은 시료별 read로 나눈 값이며 ASV 제거 후 재계산한다.
+
+```{r taxa}
+res$genus_values %>% filter(scenario == "preprocessed") %>% group_by(study_id) %>%
+  summarise(genus_names = n_distinct(Genus), samples = n_distinct(sample_id), .groups = "drop") %>% knitr::kable()
+```
+
+아래 조성은 제거 전 값이다. Biological 시료는 대상자 안에서 먼저 평균한 뒤 군별로 평균하고 NC는 blank별 평균이다. 그림에는 04와 동일한 고정 genus 색·Other를 사용하며 전체 genus는 TSV에 보존한다.
+
+```{r composition, fig.height=6}
+genus_colors <- c(Corynebacterium = "#00826C", Cutibacterium = "#9ECCC0",
+  Staphylococcus = "#00506B", Anaerococcus = "#007CAA", Finegoldia = "#78BAD7",
+  Peptoniphilus_A = "#AFDEF6", Sphingomonas_L_486704 = "#494999", Prevotella = "#A41A68",
+  Bacteroides_H_857956 = "#CA4E97", Porphyromonas_A = "#E895BF", Phocaeicola_A = "#F5D3E6",
+  Bacteria_k = "#585756", Other = "#D9DDE0")
+d <- res$genus_values %>% filter(scenario == "preprocessed") %>%
+  mutate(panel = if_else(control_type == "NC", "NC", as.character(group)),
+    unit_id = if_else(control_type == "NC", sample_id, subject_uid),
+    genus_plot = if_else(Genus %in% names(genus_colors), Genus, "Other")) %>%
+  group_by(study_id, panel, unit_id, sample_id, genus_plot) %>%
+  summarise(abundance = sum(relative_abundance), .groups = "drop") %>%
+  group_by(study_id, panel, unit_id, genus_plot) %>% summarise(abundance = mean(abundance), .groups = "drop") %>%
+  group_by(study_id, panel, genus_plot) %>% summarise(abundance = mean(abundance), .groups = "drop") %>%
+  mutate(genus_plot = factor(genus_plot, levels = names(genus_colors)), panel = factor(panel, levels = c("HC", "HSL", "HSN", "NC")))
+stopifnot(all(abs((d %>% group_by(study_id, panel) %>% summarise(total = sum(abundance), .groups = "drop"))$total - 1) < 1e-8))
+write_tsv(d, file.path(res$out, "tables", "composition_plot_values.tsv"))
+p <- ggplot(d, aes(abundance, panel, fill = genus_plot)) + geom_col(width = .7) +
+  facet_wrap(~study_id, ncol = 1, scales = "free_y") + scale_fill_manual(values = genus_colors, drop = FALSE, name = "Genus") +
+  scale_x_continuous(labels = scales::label_percent()) + labs(x = "Mean relative abundance", y = "Group") + theme07()
+save_plot07(p, "pre_decontam_genus_composition", 6)
+```
+
+- `phyloseq/`: Ring 최종 `phy_Ring_2017_decontam_ASV.rds`, `_Genus.rds`, `_Species.rds`(threshold 0.5). Hsu는 `phy_Hsu_2022_no_decontam_ASV.rds`, `_Genus.rds`, `_Species.rds`(오염 제거 적용 불가). Imported/preprocessed 및 sweep candidate 객체도 보존한다.
+- `tables/`: input manifest, taxonomy 제거 내역, 시료 provenance·read 유지율, 전체 genus 값, ASV별 threshold 판정, 핵심 genus 손실, decontam QC 상세 표.
+- `cache/`: 연구별 preprocessing 및 decontam sweep 객체. 입력·코드·설정·패키지 버전 해시가 같으면 재사용한다. Threshold 변경은 sweep 캐시만 새로 만든다.
+- `figures/`: PNG와 벡터 PDF. `sessionInfo.txt`: 실행 환경.
+
+최종 저장 파일과 threshold·방법·해시는 `tables/final_phyloseq_manifest.tsv`에 기록한다. Ring의 0.5 선택은 계산 캐시를 변경하지 않는 별도 export 단계다. 기존 candidate 파일과 캐시는 보존하며, 후속 분석은 아래 최종 파일 목록을 사용한다.
+
+```{r final-files}
+knitr::kable(res$final_manifest %>% select(study_id, rank, selected_threshold, final_file, samples, features))
+```
+
+```{r cache}
+knitr::kable(res$cache_log %>% select(study_id, stage, cache_hit, key))
+```

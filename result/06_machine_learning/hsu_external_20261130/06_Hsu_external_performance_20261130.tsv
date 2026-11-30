@@ -1,0 +1,5 @@
+model	evaluation	n_hc	n_hsl	n_samples	AUROC	ci_low	ci_high
+Three-study training	All timepoints	10	19	43	1	1	1
+Three-study training	Baseline-labelled	10	17	27	0.9764705882352941	0.9117647058823529	1
+Naik excluded	All timepoints	10	19	43	0.9947368421052631	0.968421052631579	1
+Naik excluded	Baseline-labelled	10	17	27	0.9529411764705882	0.8529411764705882	1

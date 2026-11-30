@@ -1,0 +1,298 @@
+---
+title: "06 — Hsu 2022 external validation"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = TRUE, dpi = 150, fig.retina = 1)
+suppressPackageStartupMessages({library(dplyr); library(tidyr); library(ggplot2); library(SIAMCAT); library(patchwork)})
+root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(root, "result/06_machine_learning/hsu_external_20261130")
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
+windowsFonts(Arial = windowsFont("Arial"))
+for (expr in parse(file.path(root, "analysis/Rscript/poster_nanopore_palette_20261130.R"), encoding = "UTF-8")) {
+  if (is.call(expr) && identical(expr[[1]], as.name("<-")) && is.symbol(expr[[2]]) &&
+      as.character(expr[[2]]) %in% c("theme_pub", "chunk")) eval(expr)
+}
+for (expr in parse(text = chunk(file.path(root, "analysis/04_basic_analysis_by_site.Rmd"), "setup"))) {
+  if (is.call(expr) && identical(expr[[1]], as.name("<-")) && is.symbol(expr[[2]]) &&
+      as.character(expr[[2]]) %in% c("group_colors", "study_colors")) eval(expr)
+}
+train_studies <- c("Schneider_2020", "Naik_2020", "McCarthy_2022")
+pseudocount <- 0.5
+bootstrap_n <- 2000L
+model_seed <- 61001L
+input_paths <- c(
+  training = file.path(root, "result/05_meta_analysis/genus_merged_decontam.rds"),
+  hsu = file.path(root, "result/02_preprocessing/phyloseq/phy_Hsu_2022_filtered.rds"),
+  metadata04 = file.path(root, "result/04_basic_analysis/by_site_20261130/04_by_site_tables_20261130.xlsx"),
+  adjudication = file.path(root, "data/metadata/hsu_hsl_adjudication_20261130.tsv"),
+  previous06 = file.path(root, "result/06_machine_learning/06_machine_learning_v3_20261130.xlsx"))
+input_hashes <- tibble::tibble(input = names(input_paths), path = unname(input_paths), md5 = unname(tools::md5sum(input_paths)))
+```
+
+## 설계
+
+사용자 요청(2026-11-30)에 따라 **Hsu 2022를 학습에 사용하지 않는 외부 평가 연구**로 추가했다. 기존 06 v3의 CV·CSV·LOSO 결과는 그대로 유지한다. 생성 시각: `r format(Sys.time(), '%Y-%m-%d %H:%M:%S %Z')`.
+
+- 학습: Schneider·Naik·McCarthy의 기존 HSL vs HC 192시료/81명. Hsu의 count·라벨·결과는 genus 선택, 내부 분할, 모형 설정, 임곗값 선택에 사용하지 않는다.
+- 모형: 기존 06과 같은 SIAMCAT random forest, 500 trees, `mtry = floor(sqrt(n_genera))`, 튜닝 없음. 대상자 단위 내부 3-fold의 세 모델로 외부 시료를 각각 예측해 평균한다. 이는 전체 학습 시료를 한 번에 적합한 단일 forest와 구분한다.
+- Genus 선택: 학습 연구 각각에서 prevalence ≥10% 및 total reads ≥10을 통과한 genus의 교집합. 기존 05/06의 1,374개 genus 좌표계를 고정하고 count + 0.5 CLR을 계산한 뒤 선택한 genus를 사용한다. Hsu에만 있는 genus는 이 좌표계에 추가하지 않는다. 기존 좌표계에는 05의 Lam 데이터에서 유래한 항목도 포함되며, 이번 외부 검증은 **Hsu에 대해 독립적**이다.
+- 평가: Hsu의 43시료(HSL 33, HC 10)를 모두 예측하고, 같은 대상자의 시료 점수를 평균해 29명(HSL 19, HC 10)의 AUROC를 구한다. 95% CI는 대상자·군별 층화 bootstrap 2,000회다. 결과를 보고 분류 cutoff를 정하지 않는다.
+- 민감도: 같은 고정 모델의 예측에서 메타데이터의 baseline/baseline_control만 남긴 27명(HSL 17, HC 10)을 평가한다. F/T 시점의 의미는 미상이며, baseline 표기를 독립 검증된 치료 전 상태로 단정하지 않는다. 별도로 Naik을 제외하고 Schneider·McCarthy만 학습한 모델을 평가한다. 좋은 결과만 선택하지 않고 네 조합을 모두 보고한다.
+- Hsu의 HSL 판정은 04에서 사용자가 확정한 연구 수준 근거를 이번 평가에도 적용하며, 원래 HSU 및 판정 출처를 보존한다. Hsu에는 NC가 없어서 02 filtered 입력을 쓰며, 학습 3연구의 03 decontam 입력과 오염 제거 조건이 다르다. 부위는 NR이므로 공통 부위 검증은 하지 않는다.
+- Naik 라벨은 조성에 근거한 후보라 순환성 위험이 남는다. Hsu는 앞선 04에서 이미 탐색한 연구로, 이번 결과를 전향적·맹검 임상 검증이라고 부르지 않는다. 예측 점수는 보정된 임상 위험 확률이 아니다.
+
+[SIAMCAT holdout 절차](https://siamcat.embl.de/articles/SIAMCAT_holdout.html)를 따라 학습 모델과 전처리를 고정해 평가 자료에 적용한다.
+
+## 입력과 대상자
+
+```{r inputs}
+merged <- readRDS(input_paths[["training"]])
+train_meta <- tibble::as_tibble(merged$metadata) %>%
+  filter(study_id %in% train_studies, group %in% c("HC", "HSL"))
+train_counts <- merged$counts[, train_meta$sample_uid, drop = FALSE]
+hsu_meta <- readxl::read_xlsx(input_paths[["metadata04"]], sheet = "sample_metadata") %>%
+  filter(study_id == "Hsu_2022")
+adjudication <- readr::read_tsv(input_paths[["adjudication"]], show_col_types = FALSE)
+stopifnot(nrow(train_meta) == 192L, n_distinct(train_meta$subject_uid) == 81L,
+          nrow(hsu_meta) == 43L, n_distinct(hsu_meta$subject_uid) == 29L,
+          sum(hsu_meta$group == "HSL") == 33L, sum(hsu_meta$group == "HC") == 10L,
+          setequal(hsu_meta$sample_uid[hsu_meta$group == "HSL"], adjudication$sample_uid),
+          !anyDuplicated(train_meta$sample_uid), !anyDuplicated(hsu_meta$sample_uid),
+          length(intersect(train_meta$subject_uid, hsu_meta$subject_uid)) == 0L,
+          length(intersect(train_meta$sample_uid, hsu_meta$sample_uid)) == 0L)
+phy <- readRDS(input_paths[["hsu"]])
+raw_meta <- data.frame(phyloseq::sample_data(phy), check.names = FALSE)
+ids <- rownames(raw_meta)[match(hsu_meta$sample_uid, raw_meta$sample_uid)]
+stopifnot(!anyNA(ids), all(raw_meta[ids, "control_type"] == "true"),
+          all(raw_meta[ids, "sampling_method"] == "skin swab"))
+# Mirror the existing 05 species collapse followed by genus summation.
+g <- speedyseq::tax_glom(phyloseq::prune_samples(ids, phy), "Species", NArm = FALSE)
+species_counts <- as(phyloseq::otu_table(g), "matrix")
+if (!phyloseq::taxa_are_rows(g)) species_counts <- t(species_counts)
+species_counts <- species_counts[, ids, drop = FALSE]
+tax <- data.frame(phyloseq::tax_table(g), check.names = FALSE)
+hsu_full <- rowsum(species_counts, group = tax[rownames(species_counts), "Genus"], reorder = TRUE)
+colnames(hsu_full) <- hsu_meta$sample_uid
+stopifnot(all(colSums(hsu_full) >= 1000),
+          isTRUE(all.equal(unname(colSums(hsu_full)), unname(phyloseq::sample_sums(phy)[ids]))))
+hsu_counts <- matrix(0, nrow = nrow(train_counts), ncol = nrow(hsu_meta),
+                     dimnames = list(rownames(train_counts), hsu_meta$sample_uid))
+shared <- intersect(rownames(train_counts), rownames(hsu_full))
+hsu_counts[shared, ] <- hsu_full[shared, , drop = FALSE]
+coverage <- hsu_meta %>% select(sample_uid, subject_uid, group, timepoint) %>%
+  mutate(total_reads = unname(colSums(hsu_full)), aligned_reads = unname(colSums(hsu_counts)),
+         retained_fraction = aligned_reads / total_reads)
+stopifnot(all(colSums(hsu_counts) > 0))
+count_fingerprints <- function(m) apply(m, 2, function(x) digest::digest(unname(x)))
+duplicate_profiles <- intersect(count_fingerprints(train_counts), count_fingerprints(hsu_counts))
+stopifnot(length(duplicate_profiles) == 0L)
+cohorts <- bind_rows(train_meta %>% mutate(role = "Training"),
+                    hsu_meta %>% select(any_of(names(train_meta))) %>% mutate(role = "External test")) %>%
+  group_by(role, study_id, group) %>%
+  summarise(samples = n(), subjects = n_distinct(subject_uid), .groups = "drop")
+knitr::kable(cohorts)
+hsu_meta %>% group_by(group, timepoint) %>%
+  summarise(samples = n(), subjects = n_distinct(subject_uid), .groups = "drop") %>% knitr::kable()
+coverage %>% summarise(min_retained = min(retained_fraction), median_retained = median(retained_fraction),
+                        max_retained = max(retained_fraction)) %>% knitr::kable(digits = 5)
+```
+
+## 고정 모델의 외부 예측
+
+```{r fit-models}
+fit_external <- function(studies, model_name, seed) {
+  tm <- train_meta %>% filter(study_id %in% studies) %>%
+    mutate(model_label = if_else(group == "HSL", "HS", "HC"))
+  eligible <- lapply(studies, function(study) {
+    m <- train_counts[, tm$sample_uid[tm$study_id == study], drop = FALSE]
+    rowMeans(m > 0) >= 0.10 & rowSums(m) >= 10
+  })
+  genera <- rownames(train_counts)[Reduce(`&`, eligible)]
+  stopifnot(length(genera) > 0L, length(intersect(tm$subject_uid, hsu_meta$subject_uid)) == 0L)
+  clr <- function(m) { x <- log(m + pseudocount); sweep(x, 2, colMeans(x), "-")[genera, , drop = FALSE] }
+  train_x <- clr(train_counts[, tm$sample_uid, drop = FALSE])
+  test_x <- clr(hsu_counts)
+  td <- tm %>% tibble::column_to_rownames("sample_uid") %>% data.frame(check.names = FALSE)
+  set.seed(seed)
+  sc <- SIAMCAT::siamcat(feat = train_x, meta = td, label = "model_label", case = "HS", verbose = 0)
+  sc <- SIAMCAT::normalize.features(sc, norm.method = "pass", feature.type = "original", verbose = 0)
+  valid <- FALSE
+  for (attempt in seq_len(100L)) {
+    candidate <- tryCatch(SIAMCAT::create.data.split(sc, num.folds = 3, num.resample = 1,
+                             inseparable = "subject_uid", verbose = 0), error = identity)
+    if (inherits(candidate, "error")) next
+    split <- SIAMCAT::data_split(candidate)
+    valid <- all(vapply(split$training.folds[[1]], function(x) n_distinct(td[x, "model_label"]) == 2L, logical(1)))
+    if (valid) { sc <- candidate; break }
+  }
+  stopifnot(valid)
+  folds <- purrr::imap_dfr(split$training.folds[[1]], function(x, i) {
+    held <- setdiff(rownames(td), x)
+    stopifnot(length(intersect(td[x, "subject_uid"], td[held, "subject_uid"])) == 0L)
+    tibble::tibble(model = model_name, internal_fold = as.integer(i), sample_uid = rownames(td),
+                   subject_uid = td$subject_uid, role = if_else(rownames(td) %in% x, "train", "held_out"))
+  })
+  sc <- SIAMCAT::train.model(sc, method = "randomForest",
+          param.set = list(num.trees = 500L, mtry = max(1L, floor(sqrt(length(genera))))),
+          measure = "classif.auc", verbose = 0)
+  # Test labels are supplied only to the holdout container. Check invariance by reversing them.
+  predict_holdout <- function(reverse = FALSE) {
+    hd <- hsu_meta %>% mutate(model_label = if_else(group == "HSL", "HS", "HC"))
+    if (reverse) hd$model_label <- ifelse(hd$model_label == "HS", "HC", "HS")
+    hd <- hd %>% tibble::column_to_rownames("sample_uid") %>% data.frame(check.names = FALSE)
+    hold <- SIAMCAT::siamcat(feat = test_x, meta = hd, label = "model_label", case = "HS", verbose = 0)
+    pred <- SIAMCAT::make.predictions(sc, siamcat.holdout = hold, normalize.holdout = TRUE, verbose = 0)
+    mat <- SIAMCAT::pred_matrix(pred)
+    scores <- rowMeans(mat); names(scores) <- rownames(mat)
+    scores[hsu_meta$sample_uid]
+  }
+  score <- predict_holdout()
+  reverse_score <- predict_holdout(TRUE)
+  label_difference <- max(abs(score - reverse_score))
+  stopifnot(label_difference < 1e-12, all(is.finite(score)), all(score >= 0 & score <= 1))
+  list(predictions = hsu_meta %>% mutate(model = model_name, score = unname(score)),
+       features = tibble::tibble(model = model_name, genus = genera,
+           hsu_detected = rowSums(hsu_counts[genera, , drop = FALSE]) > 0),
+       folds = folds,
+       audit = tibble::tibble(model = model_name, seed = seed, n_train_samples = nrow(tm),
+           n_train_subjects = n_distinct(tm$subject_uid), n_genera = length(genera),
+           n_test_samples = nrow(hsu_meta), n_test_subjects = n_distinct(hsu_meta$subject_uid),
+           subject_overlap = 0L, sample_overlap = 0L, duplicate_count_profiles = length(duplicate_profiles),
+           label_reversal_max_difference = label_difference))
+}
+# Prespecified models, both reported regardless of Hsu performance.
+fits <- list(
+  fit_external(train_studies, "Three-study training", model_seed),
+  fit_external(c("Schneider_2020", "McCarthy_2022"), "Naik excluded", model_seed + 1L))
+sample_predictions <- bind_rows(lapply(fits, `[[`, "predictions"))
+features <- bind_rows(lapply(fits, `[[`, "features"))
+folds <- bind_rows(lapply(fits, `[[`, "folds"))
+audit <- bind_rows(lapply(fits, `[[`, "audit"))
+knitr::kable(audit)
+```
+
+## 대상자 단위 성능
+
+```{r evaluate}
+subject_predictions <- bind_rows(
+  sample_predictions %>% mutate(evaluation = "All timepoints"),
+  sample_predictions %>% filter(timepoint %in% c("baseline", "baseline_control")) %>%
+    mutate(evaluation = "Baseline-labelled")) %>%
+  group_by(model, evaluation, subject_uid, group) %>%
+  summarise(n_samples = n(), score = mean(score), .groups = "drop")
+stopifnot(!anyDuplicated(subject_predictions[c("model", "evaluation", "subject_uid")]))
+evaluation_plan <- subject_predictions %>% distinct(model, evaluation) %>%
+  arrange(match(model, c("Three-study training", "Naik excluded")),
+          match(evaluation, c("All timepoints", "Baseline-labelled")))
+results <- purrr::pmap_dfr(evaluation_plan, function(model, evaluation) {
+  d <- subject_predictions %>% filter(.data$model == .env$model, .data$evaluation == .env$evaluation)
+  roc <- pROC::roc(factor(d$group, levels = c("HC", "HSL")), d$score, direction = "<", quiet = TRUE)
+  set.seed(62001L)
+  ci <- as.numeric(pROC::ci.auc(roc, method = "bootstrap", boot.n = bootstrap_n, boot.stratified = TRUE))
+  # Independent pairwise-rank check of the AUROC, with ties counting as 0.5.
+  differences <- outer(d$score[d$group == "HSL"], d$score[d$group == "HC"], "-")
+  rank_auc <- mean((differences > 0) + 0.5 * (differences == 0))
+  stopifnot(abs(rank_auc - as.numeric(pROC::auc(roc))) < 1e-12)
+  tibble::tibble(model, evaluation, n_hc = sum(d$group == "HC"), n_hsl = sum(d$group == "HSL"),
+     n_samples = sum(d$n_samples), AUROC = as.numeric(pROC::auc(roc)), ci_low = ci[1], ci_high = ci[3])
+})
+knitr::kable(results, digits = 3)
+```
+
+주 모델의 전체 시점 AUROC는 1.000, baseline 표기 시료만 평가한 AUROC는 0.976이다. Naik 제외 학습에서는 각각 0.995와 0.953이다. 전체 시점의 bootstrap CI [1, 1]은 이 소표본에서 모든 HSL–HC 점수쌍의 순위가 분리되어 생긴 퇴화 구간이며, 일반화 성능의 불확실성이 없다는 뜻이 아니다. AUROC 1.000을 임곗값 분류 정확도 100%로 해석하지 않는다.
+
+전체 시점 결과는 29명 안에서 반복 시료를 평균한 성능이며, 특정 시점·치료 전의 분류 성능과 같지 않다. HSL 19명 중 2명은 baseline 표기 시료 없이 추적 시료만 있다. Baseline-labelled 분석은 같은 모델의 예측 부분집합으로, 독립된 두 번째 검증 연구가 아니다. 두 평가는 일부 대상자를 공유한다. CI는 고정된 학습 모델에 조건부인 평가 대상자 재표집 결과로 학습 표본·seed의 불확실성까지 포함하지 않는다. 이 보고서는 AUROC와 CI를 보고하며 별도 가설 검정 p/q 또는 검정 후 cutoff를 생성하지 않는다.
+
+## 포스터 그림
+
+```{r figures, fig.width=11, fig.height=4}
+main_scores <- subject_predictions %>% filter(model == "Three-study training", evaluation == "All timepoints")
+main_result <- results %>% filter(model == "Three-study training", evaluation == "All timepoints")
+main_roc <- pROC::roc(factor(main_scores$group, levels = c("HC", "HSL")), main_scores$score, direction = "<", quiet = TRUE)
+curve <- tibble::tibble(FPR = 1 - main_roc$specificities, TPR = main_roc$sensitivities)
+roc_text <- sprintf("AUROC %.3f\n95%% CI %.3f–%.3f\nHC n = %d; HSL n = %d",
+                    main_result$AUROC, main_result$ci_low, main_result$ci_high, main_result$n_hc, main_result$n_hsl)
+p_roc <- ggplot(curve, aes(FPR, TPR)) +
+  geom_abline(slope = 1, intercept = 0, colour = "grey70", linetype = "dashed", linewidth = 0.35) +
+  geom_path(colour = unname(study_colors["Hsu_2022"]), linewidth = 0.8) +
+  annotate("text", x = 0.98, y = 0.04, label = roc_text, hjust = 1, vjust = 0,
+           size = 3.2, family = "Arial", colour = "#202A30") +
+  scale_x_continuous(limits = c(0, 1), breaks = c(0, .5, 1), expand = expansion(mult = .01)) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0, .5, 1), expand = expansion(mult = .01)) +
+  coord_fixed() + labs(x = "False positive rate", y = "True positive rate") + theme_pub()
+p_scores <- ggplot(main_scores, aes(factor(group, levels = c("HC", "HSL")), score, colour = group)) +
+  geom_boxplot(width = .45, outlier.shape = NA, linewidth = .35, fill = "white") +
+  geom_point(position = position_jitter(width = .12, seed = 42), size = 2, alpha = .85) +
+  scale_colour_manual(values = group_colors[c("HC", "HSL")], name = "Group") +
+  scale_x_discrete(labels = c(HC = "HC\n(n = 10)", HSL = "HSL\n(n = 19)")) +
+  scale_y_continuous(limits = c(0, 1), breaks = c(0, .5, 1)) +
+  labs(x = NULL, y = "HSL prediction score") + theme_pub() + theme(legend.position = "none")
+performance_data <- results %>% mutate(
+  row = paste(model, evaluation, sep = "\n"),
+  row = factor(row, levels = rev(paste(evaluation_plan$model, evaluation_plan$evaluation, sep = "\n"))),
+  annotation = sprintf("%.3f [%.3f–%.3f]", AUROC, ci_low, ci_high))
+p_performance <- ggplot(performance_data, aes(AUROC, row, colour = model)) +
+  geom_vline(xintercept = .5, linetype = "dashed", colour = "grey70", linewidth = .35) +
+  geom_errorbar(aes(xmin = ci_low, xmax = ci_high), orientation = "y", width = .12, linewidth = .5) +
+  geom_point(size = 2.2) +
+  geom_text(aes(x = 1.04, label = annotation), hjust = 0, family = "Arial", size = 3.1, colour = "#202A30") +
+  scale_colour_manual(values = c(`Three-study training` = unname(study_colors["Hsu_2022"]), `Naik excluded` = "#585756"), name = "Training") +
+  scale_x_continuous(limits = c(0, 1.65), breaks = c(0, .5, 1)) +
+  labs(x = "AUROC (95% CI)", y = NULL) + theme_pub() +
+  theme(legend.position = "none", axis.text.y = element_text(size = 10))
+p_pair <- (p_roc | p_scores) + plot_layout(widths = c(1.15, 1))
+print(p_pair)
+```
+
+두 패널은 Hsu 전체 29명을 평가한 주 모델이다. 왼쪽 ROC는 Hsu 연구 색(주황), 오른쪽 점은 HC 청록·HSL 자홍으로 기존 Beta와 일치한다. 점 하나는 대상자 하나이며 박스는 점수 분포를 요약한다.
+
+```{r sensitivity-figure, fig.width=8.2, fig.height=3.5}
+print(p_performance)
+```
+
+```{r export, include=FALSE}
+plots <- list(F06D_Hsu_external_ROC = list(p_roc, 4.2, 4.0),
+              F06E_Hsu_prediction_scores = list(p_scores, 3.8, 4.0),
+              F06F_Hsu_sensitivity_AUROC = list(p_performance, 8.2, 3.5),
+              F06DE_Hsu_external_composite = list(p_pair, 8.0, 4.0))
+for (nm in names(plots)) {
+  item <- plots[[nm]]; stem <- file.path(out, nm)
+  ggsave(paste0(stem, ".png"), item[[1]], width = item[[2]], height = item[[3]], dpi = 300, device = ragg::agg_png, bg = "white")
+  ggsave(paste0(stem, ".pdf"), item[[1]], width = item[[2]], height = item[[3]], device = cairo_pdf, bg = "white")
+  ppt <- officer::read_pptx()
+  size <- xml2::xml_find_first(ppt$presentation$get(), "p:sldSz")
+  xml2::xml_set_attrs(size, c(cx = sprintf("%.0f", item[[2]] * 914400), cy = sprintf("%.0f", item[[3]] * 914400)))
+  ppt <- officer::add_slide(ppt, layout = "Blank", master = "Office Theme")
+  ppt <- officer::ph_with(ppt, rvg::dml(ggobj = item[[1]], editable = TRUE, fonts = list(sans = "Arial")),
+                          location = officer::ph_location_fullsize())
+  print(ppt, target = paste0(stem, ".pptx"))
+}
+stopifnot(identical(input_hashes$md5, unname(tools::md5sum(input_paths))))
+tables <- list(performance = results, subject_predictions = subject_predictions,
+               sample_predictions = sample_predictions, selected_genera = features,
+               training_folds = folds, model_audit = audit, cohort_counts = cohorts,
+               hsu_feature_coverage = coverage, input_hashes = input_hashes)
+openxlsx::write.xlsx(tables, file.path(out, "06_Hsu_external_validation_20261130.xlsx"), overwrite = TRUE)
+readr::write_tsv(results, file.path(out, "06_Hsu_external_performance_20261130.tsv"))
+readr::write_tsv(subject_predictions, file.path(out, "06_Hsu_external_subject_predictions_20261130.tsv"))
+```
+
+## 검증 및 산출물
+
+학습–Hsu 시료/대상자 ID 교집합 0, 동일 aligned count profile 0을 확인했다. 내부 fold도 대상자가 겹치지 않는다. 고정 모델에서 Hsu 평가 라벨을 반대로 바꿔도 예측값은 동일하다. AUROC는 모든 HSL–HC 대상자 점수쌍의 순위로 다시 계산해 일치했다. 입력 파일과 기존 06 workbook의 해시는 실행 전후 동일하다. 이 검사는 공개 원자료 수준의 모든 중복·교란을 배제하는 것은 아니다.
+
+- [성능·예측·대상자·genus·검증 workbook](06_Hsu_external_validation_20261130.xlsx)
+- [포스터 ROC + 예측 점수 — 편집형 PPT](F06DE_Hsu_external_composite.pptx)
+- [민감도 AUROC — 편집형 PPT](F06F_Hsu_sensitivity_AUROC.pptx)
+- [기존 06 v3 보고서](../06_machine_learning_v3_20261130.html)
+
+```{r session-info}
+sessionInfo()
+```

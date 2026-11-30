@@ -1,0 +1,3 @@
+group	samples	minimum	first_quartile	median	mean	third_quartile	maximum
+biological	83	8643	18411.5	34252	32157.31325301205	41660.5	78973
+control	9	13547	22147	25583	36942.77777777778	28147	121824

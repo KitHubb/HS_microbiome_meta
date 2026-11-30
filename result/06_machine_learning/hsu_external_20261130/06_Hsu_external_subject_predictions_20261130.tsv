@@ -1,0 +1,113 @@
+model	evaluation	subject_uid	group	n_samples	score
+Naik excluded	All timepoints	Hsu_2022::HS01	HSL	3	0.36064885361552035
+Naik excluded	All timepoints	Hsu_2022::HS02	HSL	3	0.31526252204585536
+Naik excluded	All timepoints	Hsu_2022::HS03	HSL	2	0.4176910052910053
+Naik excluded	All timepoints	Hsu_2022::HS04	HSL	3	0.5936422398589065
+Naik excluded	All timepoints	Hsu_2022::HS05	HSL	3	0.582955467372134
+Naik excluded	All timepoints	Hsu_2022::HS06	HSL	3	0.30559585537918876
+Naik excluded	All timepoints	Hsu_2022::HS07	HSL	1	0.6098674603174603
+Naik excluded	All timepoints	Hsu_2022::HS08	HSL	2	0.2632212962962963
+Naik excluded	All timepoints	Hsu_2022::HS09	HSL	1	0.2657071428571428
+Naik excluded	All timepoints	Hsu_2022::HS10	HSL	1	0.6324375661375659
+Naik excluded	All timepoints	Hsu_2022::HS11	HSL	2	0.499813492063492
+Naik excluded	All timepoints	Hsu_2022::HS12	HSL	1	0.6088843915343914
+Naik excluded	All timepoints	Hsu_2022::HS13	HSL	1	0.36362989417989416
+Naik excluded	All timepoints	Hsu_2022::HS14	HSL	2	0.2576448412698413
+Naik excluded	All timepoints	Hsu_2022::HS17	HSL	1	0.7540843915343916
+Naik excluded	All timepoints	Hsu_2022::HS19	HSL	1	0.32738439153439153
+Naik excluded	All timepoints	Hsu_2022::HS20	HSL	1	0.4065907407407408
+Naik excluded	All timepoints	Hsu_2022::HS21	HSL	1	0.30768465608465617
+Naik excluded	All timepoints	Hsu_2022::HS22	HSL	1	0.2987269841269841
+Naik excluded	All timepoints	Hsu_2022::NC01	HC	1	0.17123280423280426
+Naik excluded	All timepoints	Hsu_2022::NC02	HC	1	0.16151746031746034
+Naik excluded	All timepoints	Hsu_2022::NC03	HC	1	0.19053730158730162
+Naik excluded	All timepoints	Hsu_2022::NC04	HC	1	0.22617142857142855
+Naik excluded	All timepoints	Hsu_2022::NC05	HC	1	0.12369735449735453
+Naik excluded	All timepoints	Hsu_2022::NC06	HC	1	0.24198809523809528
+Naik excluded	All timepoints	Hsu_2022::NC07	HC	1	0.23938994708994704
+Naik excluded	All timepoints	Hsu_2022::NC08	HC	1	0.26077671957671955
+Naik excluded	All timepoints	Hsu_2022::NC11	HC	1	0.16961851851851853
+Naik excluded	All timepoints	Hsu_2022::NC12	HC	1	0.16657328042328043
+Naik excluded	Baseline-labelled	Hsu_2022::HS01	HSL	1	0.44636931216931225
+Naik excluded	Baseline-labelled	Hsu_2022::HS02	HSL	1	0.42469550264550265
+Naik excluded	Baseline-labelled	Hsu_2022::HS04	HSL	1	0.5979129629629629
+Naik excluded	Baseline-labelled	Hsu_2022::HS05	HSL	1	0.6154531746031746
+Naik excluded	Baseline-labelled	Hsu_2022::HS06	HSL	1	0.3220039682539683
+Naik excluded	Baseline-labelled	Hsu_2022::HS07	HSL	1	0.6098674603174603
+Naik excluded	Baseline-labelled	Hsu_2022::HS08	HSL	1	0.1807119047619048
+Naik excluded	Baseline-labelled	Hsu_2022::HS09	HSL	1	0.2657071428571428
+Naik excluded	Baseline-labelled	Hsu_2022::HS10	HSL	1	0.6324375661375659
+Naik excluded	Baseline-labelled	Hsu_2022::HS11	HSL	1	0.43354999999999994
+Naik excluded	Baseline-labelled	Hsu_2022::HS12	HSL	1	0.6088843915343914
+Naik excluded	Baseline-labelled	Hsu_2022::HS13	HSL	1	0.36362989417989416
+Naik excluded	Baseline-labelled	Hsu_2022::HS14	HSL	1	0.23507460317460319
+Naik excluded	Baseline-labelled	Hsu_2022::HS19	HSL	1	0.32738439153439153
+Naik excluded	Baseline-labelled	Hsu_2022::HS20	HSL	1	0.4065907407407408
+Naik excluded	Baseline-labelled	Hsu_2022::HS21	HSL	1	0.30768465608465617
+Naik excluded	Baseline-labelled	Hsu_2022::HS22	HSL	1	0.2987269841269841
+Naik excluded	Baseline-labelled	Hsu_2022::NC01	HC	1	0.17123280423280426
+Naik excluded	Baseline-labelled	Hsu_2022::NC02	HC	1	0.16151746031746034
+Naik excluded	Baseline-labelled	Hsu_2022::NC03	HC	1	0.19053730158730162
+Naik excluded	Baseline-labelled	Hsu_2022::NC04	HC	1	0.22617142857142855
+Naik excluded	Baseline-labelled	Hsu_2022::NC05	HC	1	0.12369735449735453
+Naik excluded	Baseline-labelled	Hsu_2022::NC06	HC	1	0.24198809523809528
+Naik excluded	Baseline-labelled	Hsu_2022::NC07	HC	1	0.23938994708994704
+Naik excluded	Baseline-labelled	Hsu_2022::NC08	HC	1	0.26077671957671955
+Naik excluded	Baseline-labelled	Hsu_2022::NC11	HC	1	0.16961851851851853
+Naik excluded	Baseline-labelled	Hsu_2022::NC12	HC	1	0.16657328042328043
+Three-study training	All timepoints	Hsu_2022::HS01	HSL	3	0.3299376543209876
+Three-study training	All timepoints	Hsu_2022::HS02	HSL	3	0.278497795414462
+Three-study training	All timepoints	Hsu_2022::HS03	HSL	2	0.3991812169312169
+Three-study training	All timepoints	Hsu_2022::HS04	HSL	3	0.6402300705467371
+Three-study training	All timepoints	Hsu_2022::HS05	HSL	3	0.5905820105820104
+Three-study training	All timepoints	Hsu_2022::HS06	HSL	3	0.33330679012345676
+Three-study training	All timepoints	Hsu_2022::HS07	HSL	1	0.6773650793650793
+Three-study training	All timepoints	Hsu_2022::HS08	HSL	2	0.27338280423280426
+Three-study training	All timepoints	Hsu_2022::HS09	HSL	1	0.25954179894179896
+Three-study training	All timepoints	Hsu_2022::HS10	HSL	1	0.6726941798941799
+Three-study training	All timepoints	Hsu_2022::HS11	HSL	2	0.6093306878306877
+Three-study training	All timepoints	Hsu_2022::HS12	HSL	1	0.6699190476190475
+Three-study training	All timepoints	Hsu_2022::HS13	HSL	1	0.36764841269841275
+Three-study training	All timepoints	Hsu_2022::HS14	HSL	2	0.2245895502645503
+Three-study training	All timepoints	Hsu_2022::HS17	HSL	1	0.7721309523809525
+Three-study training	All timepoints	Hsu_2022::HS19	HSL	1	0.3486701058201058
+Three-study training	All timepoints	Hsu_2022::HS20	HSL	1	0.502134126984127
+Three-study training	All timepoints	Hsu_2022::HS21	HSL	1	0.3118362433862434
+Three-study training	All timepoints	Hsu_2022::HS22	HSL	1	0.2382256613756614
+Three-study training	All timepoints	Hsu_2022::NC01	HC	1	0.13187248677248675
+Three-study training	All timepoints	Hsu_2022::NC02	HC	1	0.11699682539682542
+Three-study training	All timepoints	Hsu_2022::NC03	HC	1	0.150228835978836
+Three-study training	All timepoints	Hsu_2022::NC04	HC	1	0.12859497354497354
+Three-study training	All timepoints	Hsu_2022::NC05	HC	1	0.10042698412698414
+Three-study training	All timepoints	Hsu_2022::NC06	HC	1	0.1841666666666667
+Three-study training	All timepoints	Hsu_2022::NC07	HC	1	0.15671640211640214
+Three-study training	All timepoints	Hsu_2022::NC08	HC	1	0.1982955026455027
+Three-study training	All timepoints	Hsu_2022::NC11	HC	1	0.12244550264550268
+Three-study training	All timepoints	Hsu_2022::NC12	HC	1	0.12555899470899473
+Three-study training	Baseline-labelled	Hsu_2022::HS01	HSL	1	0.43662724867724856
+Three-study training	Baseline-labelled	Hsu_2022::HS02	HSL	1	0.41741798941798924
+Three-study training	Baseline-labelled	Hsu_2022::HS04	HSL	1	0.6271050264550263
+Three-study training	Baseline-labelled	Hsu_2022::HS05	HSL	1	0.65050582010582
+Three-study training	Baseline-labelled	Hsu_2022::HS06	HSL	1	0.39997222222222223
+Three-study training	Baseline-labelled	Hsu_2022::HS07	HSL	1	0.6773650793650793
+Three-study training	Baseline-labelled	Hsu_2022::HS08	HSL	1	0.14951957671957675
+Three-study training	Baseline-labelled	Hsu_2022::HS09	HSL	1	0.25954179894179896
+Three-study training	Baseline-labelled	Hsu_2022::HS10	HSL	1	0.6726941798941799
+Three-study training	Baseline-labelled	Hsu_2022::HS11	HSL	1	0.554439947089947
+Three-study training	Baseline-labelled	Hsu_2022::HS12	HSL	1	0.6699190476190475
+Three-study training	Baseline-labelled	Hsu_2022::HS13	HSL	1	0.36764841269841275
+Three-study training	Baseline-labelled	Hsu_2022::HS14	HSL	1	0.2381304232804233
+Three-study training	Baseline-labelled	Hsu_2022::HS19	HSL	1	0.3486701058201058
+Three-study training	Baseline-labelled	Hsu_2022::HS20	HSL	1	0.502134126984127
+Three-study training	Baseline-labelled	Hsu_2022::HS21	HSL	1	0.3118362433862434
+Three-study training	Baseline-labelled	Hsu_2022::HS22	HSL	1	0.2382256613756614
+Three-study training	Baseline-labelled	Hsu_2022::NC01	HC	1	0.13187248677248675
+Three-study training	Baseline-labelled	Hsu_2022::NC02	HC	1	0.11699682539682542
+Three-study training	Baseline-labelled	Hsu_2022::NC03	HC	1	0.150228835978836
+Three-study training	Baseline-labelled	Hsu_2022::NC04	HC	1	0.12859497354497354
+Three-study training	Baseline-labelled	Hsu_2022::NC05	HC	1	0.10042698412698414
+Three-study training	Baseline-labelled	Hsu_2022::NC06	HC	1	0.1841666666666667
+Three-study training	Baseline-labelled	Hsu_2022::NC07	HC	1	0.15671640211640214
+Three-study training	Baseline-labelled	Hsu_2022::NC08	HC	1	0.1982955026455027
+Three-study training	Baseline-labelled	Hsu_2022::NC11	HC	1	0.12244550264550268
+Three-study training	Baseline-labelled	Hsu_2022::NC12	HC	1	0.12555899470899473

@@ -1,0 +1,9 @@
+model	study_id	sample_ID_overlap	subject_ID_overlap	identical_aligned_count_profiles	reload_external_max_difference
+Schneider_2020	Hsu_2022	0	0	0	0
+Schneider_2020	Ring_2017	0	0	0	0
+Naik_2020	Hsu_2022	0	0	0	0
+Naik_2020	Ring_2017	0	0	0	0
+McCarthy_2022	Hsu_2022	0	0	0	0
+McCarthy_2022	Ring_2017	0	0	0	0
+Pooled	Hsu_2022	0	0	0	0
+Pooled	Ring_2017	0	0	0	0

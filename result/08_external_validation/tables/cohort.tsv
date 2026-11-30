@@ -1,0 +1,11 @@
+role	study_id	group	samples	subjects
+External	Hsu_2022	HC	10	10
+External	Hsu_2022	HSL	33	19
+External	Ring_2017	HC	24	24
+External	Ring_2017	HSL	30	30
+Training	McCarthy_2022	HC	55	19
+Training	McCarthy_2022	HSL	48	24
+Training	Naik_2020	HC	20	5
+Training	Naik_2020	HSL	27	12
+Training	Schneider_2020	HC	20	10
+Training	Schneider_2020	HSL	22	11

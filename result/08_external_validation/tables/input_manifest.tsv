@@ -1,0 +1,5 @@
+input	path	md5
+training	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/05_meta_analysis/genus_merged_decontam.rds	bad9077c0155158742ce541fc78b4329
+Hsu_2022	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/07_RingData/phyloseq/phy_Hsu_2022_no_decontam_Genus.rds	d8b863eb39b4b991e0acef0e5744ec91
+Ring_2017	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/07_RingData/phyloseq/phy_Ring_2017_decontam_Genus.rds	f6753e5529feb316617026d7574fda24
+manifest	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/07_RingData/tables/final_phyloseq_manifest.tsv	b93d918f2a4b73ebffb4a04b35e886ab

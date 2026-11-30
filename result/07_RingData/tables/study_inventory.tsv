@@ -1,0 +1,3 @@
+study_id	samples	true_samples	true_subjects	NC	HSL	HSN	HC	ASV_before	ASV_after	reads_before	reads_after	retained_archaea_ASV	retained_unassigned_ASV	selected_threshold	decontam_status
+Ring_2017	92	83	54	9	30	29	24	3516	3509	3002779	3001542	12	40	0.5	user_selected_decontam
+Hsu_2022	43	43	29	0	33	0	10	5019	5016	2569801	2569774	0	9	NA	not_assessable_no_negative_controls_or_DNA_concentration

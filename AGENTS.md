@@ -388,3 +388,238 @@
 - 05: 4개 연구(Schneider·Naik·Lam·McCarthy) one-stage, Lam 제외 3개 연구 two-stage·forest·core. 미리보기(Claude 환경): genus core 47개 중 27개 q < 0.05(HSL↑ 22, HC↑ 5), species core 72개 중 35개. one- vs two-stage ρ 0.992(genus), 방향 일치 47/47. Species forest + 조성 히트맵(`S_forest_composition_species`, 11.5×7 in) 추가.
 - 06: Schneider·Naik·McCarthy. 비교 `HSL_vs_HC`(주, Naik 후보 포함)와 `HSL_confirmed_vs_HC`(Schneider·McCarthy만, 민감도). 06은 새 05 RDS(`group_original`, `label_source` 열 필요)가 있어야 돌아간다 → **05를 먼저 다시 렌더링**한 뒤 06을 렌더링한다. 06 코드만 수정, 실행 전.
 - **다음 할 일(05 그림, 사용자 요청 2026-11-30)**: forest·조성 히트맵에서 유의하지 않은 taxon(one-stage q ≥ 0.05, 회색)은 표시하지 않는다. 표시 taxon은 HSL↑ 10 + HC↑ 10 대신 **효과 크기 기준 top 20**(유의한 것 중 |one-stage 효과| 상위 20개)으로 바꾼다. genus·species, 논문용·포스터용 모두 적용. 아직 코드 미수정.
+
+### 2026-11-30 — 06 연구 내 CV 3-fold 변경 (사용자 결정)
+
+- Naik을 학습·평가에 유지한다. 세 연구의 연구 내 CV를 대상자 단위 **3-fold × 5회**로 변경했다(약 67/33). RF는 500 trees, `mtry = floor(sqrt(n_genera))`로 고정하며 내부 하이퍼파라미터 튜닝은 하지 않는다. SIAMCAT 내부 3-fold의 고정 모형 예측 평균 절차는 유지한다. CSV·LOSO 설정은 그대로다.
+- 현재 06 제목과 workbook·그림 출력명을 v3로 변경했다. 렌더링 시 HTML도 `06_machine_learning_v3_YYYYMMDD.html`로 지정해 기존 v2를 보존한다.
+- 검증: R chunk 전체 문법 검사 통과. 기존 05 메타데이터에 Naik 후보 라벨을 메모리에서만 적용하고 공통 부위 기준을 다시 적용해, 실제 연구 내 CV 코드의 90개 학습/평가 분할(3연구 × 2변환 × 5회 × 3fold)을 점검했다. 대상자 중복 없이 각 학습·평가 세트에 두 군이 존재했다. Naik 평가 fold의 HC는 1–2명, HSL은 4명이다. 모형 학습·내부 SIAMCAT 분할 검증은 아직 하지 않았다.
+- 실행 전 남은 사항: 이 PC의 `genus_merged_decontam.rds`에는 `group_original`·`label_source`가 없고 Naik은 HSU 48시료로 남아 있어 최신 05 입력 갱신이 필요하다. 현재 R 4.5.2 라이브러리에서 SIAMCAT을 찾을 수 없다. 이번에는 06 코드 변경과 분할 검증만 했으며, 전체 분석 결과를 생성하거나 기존 결과를 덮어쓰지 않았다.
+
+### 2026-11-30 — 06 v3 실행·검증 완료
+
+- 사용자 요청으로 필요한 패키지를 설치했다: SIAMCAT 2.14.0(Bioconductor 3.22), metafor 5.2-1 및 의존 패키지. R 4.5.2에서 기존 05 Rmd를 재렌더링해 최신 HSL vs HC 입력 RDS를 갱신했다. Naik 후보 라벨과 `group_original`·`label_source`가 저장된 것을 확인했다. 05 그림 선택 코드는 이번 작업에서 변경하지 않았다.
+- 06 v3: Schneider·Naik·McCarthy 192시료/81명. Schneider HC 20시료/10명·HSL 22시료/11명, Naik HC 20시료/5명·HSL 후보 27시료/12명, McCarthy HC 55시료/19명·HSL 48시료/24명. 대상자 단위 3-fold × 5회, 내부 튜닝 없음, 고정 RF 설정과 SIAMCAT 내부 3-fold 모델 예측 평균, 전체 genus count + 0.5 CLR을 적용했다. 상대조성 및 Axilla·Groin 민감도, 확정 HSL 비교도 완료했다.
+- 산출물: `result/06_machine_learning/06_machine_learning_v3_20261130.html/.xlsx`, `06_AUROC_matrix_v3_20261130.png/.pdf`. 기존 v2는 보존했다. 예측 캐시 126개는 `cache/9a57a96a97f1ecfac4897b35831b0e23/`에 있다.
+- 검증: workbook 9개 sheet를 읽고 연구 내 CV 50개·CSV 32개·LOSO 12개 AUROC(재사용 비교 포함)를 대상자 예측에서 재계산해 모두 일치했다. 고유 대상자 분할 45개에서 학습·평가 대상자 중복이 없고 두 군이 모두 존재했다. SIAMCAT의 pass 정규화가 음수 CLR 값을 그대로 유지하며 실제 RF learner에 튜닝 토큰이 없음을 확인했다. PNG와 HTML에 포함된 그림을 시각적으로 확인했다.
+- CLR 연구 내 CV AUROC 중앙값(5회 범위): Schneider 0.891(0.855–0.955), Naik 0.667(0.433–0.833), McCarthy 0.862(0.836–0.908). 주 범위 LOSO AUROC(대상자 bootstrap 2,000회 95% CI): McCarthy 0.875(0.750–0.969), Naik 0.917(0.750–1.000), Schneider 1.000(1.000–1.000). 작은 평가군의 CI [1,1]은 불확실성 부재를 뜻하지 않으며, Naik 후보 라벨의 조성 기반 순환성과 소수 HC 한계는 유지된다.
+- 재실행 환경: R 실행 후 `Sys.setlocale('LC_ALL', 'English_United States.utf8')`를 적용해야 한글 프로젝트 경로를 올바르게 인식한다. `grDevices::windowsFonts(Arial = grDevices::windowsFont('Arial'))`로 HTML 그림의 Windows 글꼴 경고를 해결했다. `RSTUDIO_PANDOC`는 `C:/Program Files/RStudio/resources/app/bin/quarto/bin/tools`. 06의 최종 캐시 재렌더링에서 렌더 경고는 0개다.
+
+### 2026-11-30 — 04 군·부위 표시 및 편집 가능한 PPT 출력
+
+- 사용자 결정: 04는 Schneider·Naik·Lam·McCarthy·Hsu 5개 연구를 유지한다. Naik은 후보 HSL 27·HSN 21·HC 20을 적용하며 원래 HSU와 미검증 출처를 보존한다. Hsu는 43시료를 유지하고 그림에서 HSU를 **HS**로 표시한다. 05·06의 Hsu 제외 결정과는 별개다.
+- 새 실행 파일: `analysis/04_basic_analysis_by_site.Rmd`. 기존 04 코드·결과를 덮어쓰지 않고 `result/04_basic_analysis/by_site_20261130/`에 HTML, workbook, PNG/PDF, 개별 PPTX, 통합 PPTX를 저장했다. 입력은 기존 04와 같은 02 decontam 전 true swab·read ≥1,000으로, 319시료/127명이다.
+- 사용자 승인 rarefaction depth: Schneider 30,000 / Naik 5,000 / Lam 4,000 / McCarthy 8,000 / Hsu 30,000. 319시료가 모두 유지된다. 연구별 곡선·유지율표를 출력했다.
+- **Alpha 배치 최종 정정:** 부위별 facet을 주 그림으로 쓰지 않는다. 기존 `figures/poster_alpha_violin.png`처럼 **연구별 행, Observed·Shannon 두 열의 가로 violin**으로 표시한다. 연구 안에서 HC·HSN·HSL, Hsu는 HC·HS. 대상자·군별 시료 평균이며, 3명 미만 군은 box와 점만 표시한다. 부위별 통계는 별도 표로 제공하고 그 별표를 통합 부위 포스터에 옮기지 않는다. 초기 부위별 alpha 그림은 최종 산출물에서 제거했다.
+- Beta: 첨부된 2×2 포스터 구성을 유지한다(위 보정 전, 아래 study-adjusted / 왼쪽 연구 색, 오른쪽 군 색). 점은 대상자×부위×군 평균, shape은 부위. 모든 부위와 HSN을 시각화한다. 대상자당 총 가중치를 같게 하여 군을 보존하고 study 항만 제거한다. 타원은 색별 분포이며 반복 시료에 대한 독립 표본 검정이 아니다.
+- 통합 Beta 왼쪽 위 통계는 **HSL/HS vs HC 공통부위 부분집합의 대상자 평균 123명**을 대상으로 한다. 그림의 네 군 전체에 대한 검정과 구분하는 문구를 넣었다. 보정 후는 visualization only로 표시한다. 연구별 Beta도 각각 별도 출력한다.
+- Taxa: 전체 genus(상위 rank로 채운 이름 포함)를 유지하며 Other로 합치지 않는다. 기존 포스터식 연구별 가로 평균 조성을 먼저 제공하고, 각 연구의 부위×군 시료 조성 및 평균 그림을 별도 제공한다. 모든 이름 범례는 별도 55슬라이드다.
+- PPT는 officer/rvg DrawingML로 출력했다. 주 그림 23슬라이드에 native shape 37,760개, 범례 55슬라이드에 native shape 6,552개이며 raster picture 0개다. 실제 PowerPoint로 모든 슬라이드를 열어 PNG 렌더링하고 확인했다. Alpha 단독 PPT는 192개 도형·텍스트로 편집할 수 있다.
+- 검증: 원본 군 보존, Naik/Hsu 군별 수, depth 전후 시료 수, 대상자·군별 alpha 중복 없음, 조성 합 1, PPT XML의 native shape/text 및 bitmap 부재를 확인했다. 현재 05·06 코드와 결과는 변경하지 않았다.
+### 2026-11-30 — 06 최종 violin·통합 ROC·행렬 구성 완료
+
+- 주 결과는 ① 논문형 CV·CSV·LOSO violin 성능 비교 `F06A_validation_performance_CLR`, ② 단일 macro-average CV·LOSO ROC `F06B_ROC_macro_CV_LOSO_CLR`, ③ 학습 연구(열) × 평가 연구(행) 행렬 `F06C_AUROC_matrix_CLR`로 각각 저장한다. 각 파일은 PNG 300 dpi와 벡터 PDF다. 이전 facet ROC·연구별 ROC 파일은 최종 산출물에서 제거했다.
+- 성능 비교는 Romano et al. 2025 Fig. 2의 형식을 따른다. 각 평가 연구의 방향 있는 CSV AUROC 2개를 중앙의 회색 violin으로 그리고 평균±SD는 중앙의 회색 원·선, 연구 내 3-fold × 5회 AUROC 중앙값은 왼쪽의 파란 원, LOSO는 오른쪽의 노란 삼각형으로 표시한다. 원 저장소 `16S/R_analyses/AC_metaG_16S.Rmd`의 `position_dodge2(width = 0.5)`를 확인해 두 점을 연구 중심에서 각각 ±0.125만큼 분리했다. 배경색 띠와 전체 평균선은 넣지 않는다. 연구가 3개뿐이라 violin 밀도는 값 2개에 기반한 탐색적 표시다.
+- 통합 ROC는 연구마다 대상자별 5회 OOF 평균 점수로 만든 CV ROC와 LOSO ROC를 공통 FPR 격자에서 보간한 뒤 TPR을 평균한 macro-average다. 연구별 모델 원점수를 대상자 수준에서 직접 합치지 않는다. 표시 AUC는 연구별 AUROC의 산술평균이며 CV 0.851, LOSO 0.931이다. 총 평가 대상자는 3연구 81명이다.
+- 행렬 대각선은 CV 중앙값(회색 테두리), 비대각선은 방향별 CSV다. CSV mean은 대각선을 제외한 외부 CSV 평균이며 LOSO를 별도 열로 표시한다. Naik 단독 학습 결과는 탐색 결과 기호 †를 유지한다. 2연구 확정 HSL 비교에서는 외부 CSV와 중복되는 LOSO를 별도 표시하지 않는다.
+- 모델 재학습 없이 기존 예측 캐시 126개를 재사용했다. 주 결과의 violin·통합 ROC·행렬과 상대조성·확정 HSL 보조 파일을 시각적으로 확인했고 v3 HTML에는 주 결과를 독립 그림으로 순서대로 반영했다.
+
+### 2026-11-30 — 06 포스터용 patchwork 합본 추가
+
+- 사용자 후속 지시에 따라 세 주 결과의 독립 파일을 유지하면서, 포스터 Machine learning 영역용 가로 1행 합본 `F06ABC_ML_validation_composite_CLR`을 추가한다. 순서는 성능 비교–통합 ROC–AUROC 행렬이고 상대 폭은 1.05:1.05:1.85다. PNG 300 dpi와 벡터 PDF로 저장하며 v3 HTML에도 표시한다.
+- 통계값이나 모델은 변경하지 않는다. 기존 예측 캐시 126개로 세 ggplot 객체를 복원한 뒤 `patchwork::wrap_plots()`로만 조립한다.
+
+### 2026-11-30 — Schneider AUROC 1.00 의심 결과 재점검
+
+- 사용자 지적에 따라 주 CLR LOSO(Schneider 평가)를 캐시 없이 동일 seed 30001로 다시 학습했다. 기존 대상자 점수와 최대 차이는 5.55e-17이었다. 학습·평가 시료 ID 및 대상자 ID 교집합은 0, 학습·평가 간 동일 count profile도 0이었다. 이 검사는 ID/완전 동일 count 중복을 확인한 것으로 원자료 수준의 모든 중복·교란을 배제하지는 않는다.
+- 동일 학습 모델에서 holdout HC/HS 라벨을 전부 반대로 바꿔 다시 예측해도 예측 행렬 차이는 0이었다. 평가 라벨로 점수가 결정되는 현상은 이 점검에서 발견되지 않았다.
+- 시료 단위 AUROC는 0.9568182(42시료), 대상자 안에서 두 시료 점수를 평균한 뒤 AUROC는 1.000(21명)이었다. HC 10명 점수 0.108–0.539, HSL 11명 0.571–0.705로 110개 군 간 순서쌍이 모두 일치했다. 고정 0.5 임곗값 정확도는 20/21로 AUROC 1을 100% 정확도와 동일시하면 안 된다.
+- 공통 부위 학습 민감도의 Schneider LOSO AUROC는 0.990909이며, 소수 대상자의 완전 순위 분리와 퇴화한 bootstrap CI [1,1]을 일반화 성능의 확정으로 해석하지 않는다. 기존 결과·그림 숫자는 재현되었으므로 수정하지 않았다.
+
+### 2026-11-30 — 04 Beta·taxa 포스터 스타일 복원
+
+- 사용자 후속 지시: Alpha는 괜찮으므로 그대로 유지하고, Beta·taxa는 AGENTS.md와 원본 포스터의 형식·색을 따를 것. 앞선 기록의 임의 전체-genus 색과 범례 55슬라이드는 사용자 확정 스타일이 아니며 이번 수정으로 대체한다.
+- Alpha의 계산·배치·색 및 개별 PNG/PDF/PPTX를 보존했다. Alpha PNG SHA256은 `B493B19700AAF33DAF76B0B5455C7D7429923DDE6A899CBB46FDEE9FA39A467E`로 수정 전후 동일하다. 입력·rarefaction depth·Beta 좌표 계산도 변경하지 않았다.
+- Beta는 원본 `for_poster/poster_beta_pooled_aitchison_ellipse.png`의 2×2 배치, 작은 점·타원, 축 제목만 표시, 좌하단 통계표, 하단 범례를 복원했다. 연구 색은 기존값, 군 색은 HC 파랑·HSL/HS 빨강·HSN 주황이다. shape=부위를 유지하며 부위 범례 공간만 추가했다. 보정 후 그림은 시각화 전용으로 검정값을 새로 붙이지 않는다. 통계표의 HS는 HSL/HS vs HC 공통부위 부분집합임을 본문에 명시한다.
+- Taxa의 “다 보여줘”가 전체 군·부위인지 모든 genus인지 질문했으며, 답변 전에는 이번 원본 복원 지시에 따라 **원본에 표시된 12개 genus와 Other의 동일한 색·순서·오른쪽 범례**를 적용한다는 가정을 알렸다. 새 top-12 선정이나 prevalence filtering은 하지 않는다. 원본 12개 이름을 고정하고 나머지는 그림에서만 Other로 합친다. 전체 genus 값은 두 TSV에 보존한다.
+- Taxa는 연구별 시료 그림 다음에 부위별 대상자 가중 평균을 표시하고, 마지막에 원본과 같은 연구별 가로 막대 포스터를 제공한다. Naik 후보 HSL/HSN, Hsu 표시 HS, 모든 부위를 유지한다.
+- 개별 PPT의 native DrawingML을 원래 캔버스에서 만든 뒤 통합 PPT에서 그룹 전체를 비례 확대한다. 큰 캔버스에 재작도하여 글자·점만 작아지던 문제를 수정했다. PNG는 수정 그림에 대해 300 dpi다.
+
+- 최종 검증: HTML 내 PNG 23개 디코딩 정상, 통합 PPT 23슬라이드를 실제 PowerPoint에서 렌더링했다. 원본 포스터 대비 색·배치·글꼴 비율과 Naik 부위 facet을 확인했다. native shape 7,371개, raster picture 0개이며 공통 범례는 1슬라이드다. 이전의 잘못된 전체-genus 범례 개별 파일 165개를 정리했다.
+
+### 2026-11-30 — Beta 범례 위치·제목 후속 수정
+
+- 사용자 명시 지시: Beta diversity 범례는 왼쪽에 배치하고 각 범례 제목을 지우지 않는다. 연구별 Beta는 Group·Body site, 통합 Beta는 Study·Group·Body site 제목을 표시한다. 왼쪽 범례 공간만 추가하고 색·shape·좌표·통계·Alpha·taxa 구성은 유지한다. 이전 하단 범례 지침보다 이 후속 지시를 우선한다.
+
+### 2026-11-30 — Beta 표시 군을 HS·HC로 통합
+
+- 사용자 지시: Beta 그림이 복잡하므로 HS와 HC 두 군으로 묶는다. 연구별 Beta와 통합 Beta의 군 색·타원·범례에 표시용 beta_group을 사용한다. HSL·HSN·미분류 HS는 HS(빨강), HC는 파랑이다. 왼쪽 범례와 Study·Group·Body site 제목 및 부위 shape을 유지한다.
+- 이번 요청은 그림 표시 변경으로 적용했다. 점의 대상자×부위×원래 군 단위, ordination 좌표, study 보정 및 기존 HSL/미분류 HS vs HC 부분집합 검정은 변경하지 않는다. HSN을 포함한 표시 군과 기존 검정 대상의 차이는 보고서에 명시한다. Alpha·taxa의 병변/비병변 구분은 그대로 둔다.
+
+### 2026-11-30 — 포스터용 Beta 부위 표시 없는 추가판
+
+- 사용자 요청으로 기존 통합 2×2 Beta를 유지하면서 부위 shape·Body site 범례를 생략한 추가 그림 하나를 만든다. 모든 점은 원(shape 16), Study·Group 범례는 제목을 포함해 왼쪽에 표시한다. 군 색은 HC 파랑·HS 빨강이다.
+- 부위나 시료를 제외하거나 좌표·타원·통계·대상자 평균 단위를 재정의하지 않는다. 파일 이름은 poster_beta_pooled_aitchison_no_site이며 PNG·PDF·편집 가능한 개별 PPTX와 보고서·통합 PPT에 추가한다.
+
+### 2026-11-30 — 통합 Beta 보정 전·후 통계표 표시
+
+- 사용자 후속 지시: 통계값은 위·아래 모두 표시한다. 부위 shape판과 부위 표시 없는 포스터판 모두 왼쪽 위에 보정 전, 왼쪽 아래에 보정 후 Study·HS의 R²·p 표를 둔다. 기존 보정 후 통계 생략 지시는 이 요청으로 대체된다.
+- 보정 전과 같은 HSL/미분류 HS vs HC 공통부위 부분집합·대상자 평균·모형·permutation 설정을 쓴다. 아래쪽은 그림에 사용한 연구별 CLR 이동량을 동일 대상자 평균에 적용한 전체 차원 거리로 계산하며, 2D 축 좌표만 검정하지 않는다. 추정 보정량을 고정한 탐색적 참고 검정이므로 주 분석 또는 연구 효과 제거의 독립 검증으로 해석하지 않는다. 보정 전·후 각각 두 항에 BH를 적용하고 beta_pooled_adjusted sheet에 원래 정밀도 p·q·R²를 저장한다. 점·좌표·색·범례·Alpha·taxa는 바꾸지 않는다.
+
+- 검증 결과: 위·아래 모두 동일 123명. 보정 후 Study R²=0.03938203517529552, p=q=0.0202; HS R²=0.04342477705409879, p=0.0001, q=0.0002. 이 부분집합의 보정 후 Study 효과는 0이 아니므로 0으로 강제 표시하지 않았다. 두 개별 PPT 모두 native R²·p 표 2개 및 bitmap 부재를 확인했고 Alpha·taxa PNG 해시는 동일하다.
+
+### 2026-11-30 — 포스터 PCoA 75% 축소·통계표 배경
+
+- 사용자 요청: 전체 plot 폭·높이를 3/4로 줄이되 범례 크기는 유지하고 통계표 뒤에 투명도 50% 흰색 배경을 둔다. 현재 부위 표시 없는 포스터판을 4.9×3.5 in에서 3.675×2.625 in로 줄이며, Study·Group 범례 제목 7.5 pt·항목 6.5 pt·기호 크기는 유지한다.
+- 통계표는 텍스트를 투명하게 하지 않고 표 전체 뒤에 하나의 흰색 alpha 0.5 사각형을 추가한다. 부위 shape판에도 같은 표 배경을 적용한다. 작은 포스터에서 표가 패널 밖으로 나가지 않도록 inset 위치를 조정한다. 좌표·통계값은 유지한다.
+- 통합 PPT에서 축소판을 다시 슬라이드 가득 키우지 않도록 이전 포스터의 확대율을 유지한다. 따라서 통합 PPT에서도 그림은 75% 크기가 되고 범례 글자·기호의 실제 크기는 유지된다.
+
+- 최종 확인: 개별 PPT 캔버스 3.675×2.625 in, 범례 제목 7.5 pt·항목 6.5 pt 유지. 흰색 반투명 사각형 2개의 DrawingML alpha는 약 49.8%(8-bit 반올림)이고 텍스트는 불투명하다. 통합 PPT의 포스터는 기존 11.9×8.5 in에서 8.925×6.375 in로 줄었다. 실제 PowerPoint 렌더에서 통계표가 패널 안에 들어오는 것을 확인했다.
+
+### 2026-11-30 — PCoA 축소 취소 및 Nanopore 색상 시안
+
+- 사용자 후속 요청으로 부위 표시 없는 포스터 PCoA를 축소 전 4.9×3.5 in로 복구했다. 범례 글자·기호와 위·아래 통계표의 50% 투명 흰 배경은 유지한다. HTML·PNG·PDF·개별/통합 PPT를 재생성했다. 개별 PPT 캔버스 4480560×3200400 EMU, bitmap 0개이며 실제 PowerPoint 렌더를 확인했다. Alpha·taxa 기존 PNG 해시는 동일하다.
+- 사용자가 Oxford Nanopore의 poster-apps-metagenomics.pdf에서 색상 영감을 받는 방향을 명시했다. 기존 팔레트 유지 규칙을 새 색상 시안을 막는 제약으로 적용하지 않는다. 별도 시안에서 HC 청록 #007CAA, HS/HSL 자홍 #E6007D, HSN 연분홍 #F1B3D4, Hsu alpha HS 진한 자홍 #A41A68을 적용했다. 연구·taxa·forest·heatmap·ML도 같은 계열로 맞췄다. 연분홍 등은 참조 팔레트에서 파생한 색이며 전부 원본의 직접 추출값이라고 주장하지 않는다.
+- 시안은 `result/04_basic_analysis/poster_nanopore_palette_20261130/`에 7개 패널 PNG/PDF와 8쪽 색상 검토 PDF로 저장했다. 첫 페이지는 큰 Beta와 taxa 색상 견본이며 최종 포스터 배치가 아니다. 기존 분석의 색상은 시안 승인 전까지 보존한다. `analysis/Rscript/poster_nanopore_palette_20261130.R`는 저장된 통계·좌표·예측만 사용하며 모델을 새로 적합하지 않는다.
+
+### 2026-11-30 — 사용자 결정으로 04 Hsu 병변 분류 확정·재분석
+
+- 사용자가 Hsu의 HS 시료를 병변으로 확정하고 04 재실행을 지시했다. `data/metadata/hsu_hsl_adjudication_20261130.tsv`의 33개 시료를 HSL로 적용한다. 기존 04의 Hsu 표시 HS 지침을 대체하며, HC 10개는 유지한다. 근거는 저자들의 SID 2021 abstract 217에 기재된 병변 채취 방법과 사용자 판정이다. 연구 수준 근거이므로 개별 SRA 라벨을 독립 검증했다고 주장하지 않는다. 원래 HSU는 `group_original`, 판정은 `label_source=study_literature_user_confirmed` 및 별도 provenance 열에 보존한다. 해부학적 부위와 F/T 치료 시점은 미상으로 유지한다.
+- 5연구 319시료/127명 및 승인된 연구별 rarefaction depth를 유지했다. Alpha·taxa의 Hsu는 HC/HSL, Beta는 표시용 HC/HS를 유지한다. Naik 후보 HSL/HSN과 그 출처는 변경하지 않았다. 05·06의 연구 포함 기준은 이번 04 요청에 따라 변경하지 않는다.
+- 군을 보존하는 study 보정 모형의 Hsu 군이 HSL로 합쳐지므로 보정 후 좌표와 검정을 다시 계산했다. 123명 부분집합의 보정 전 Study R²=0.2312073, HS R²=0.0348773, 각각 p=0.0001. 보정 후 Study R²=0.0026314, p=1; HS R²=0.0452369, p=0.0001이며 보정 후 검정은 추정 이동량을 고정한 탐색 결과다. 정확히 p=0.0001인 결과를 <0.0001로 표시하던 포맷 경계도 바로잡았다.
+- 같은 시료 ID, Alpha 수치와 보정 전 좌표가 변경 전과 동일함을 확인했다. 통합 PPT 24슬라이드는 native shape 8,621개, bitmap 0개다. Alpha·Beta·taxa 개별 PPT를 실제 PowerPoint로 열고 렌더링해 확인했다. PCoA 복구 크기, 왼쪽 범례 제목, 위·아래 통계표와 50% 흰 배경은 유지한다.
+- Nanopore 색상 시안도 새 HSL 분류·좌표·통계로 갱신한다. 축 설명률은 하드코딩하지 않고 새 workbook의 `ordination_axes`에서 읽는다. Hsu만 별도 HS 색으로 표시하던 예외는 제거했다.
+
+
+### 2026-11-30 — 연결된 HTML 갱신 누락 수정
+
+- 사용자 지적을 확인한 결과, 이전 실행은 PNG/PPT/workbook을 새로 저장했으나 `rmarkdown::render()`의 기본 출력 경로 때문에 HTML만 `analysis/04_basic_analysis_by_site.html`에 생성됐다. 사용자가 열고 있던 `result/04_basic_analysis/by_site_20261130/04_basic_analysis_by_site_20261130.html`은 구버전이었다. 이전 HTML 검증은 이미지 개수·디코딩만 확인해 잘못된 최신성 판단을 했다.
+- 재현 가능한 실행 진입점 `analysis/Rscript/render_04_basic_analysis_by_site.R`에서 output_file과 output_dir를 명시하여 연결된 최종 HTML을 갱신한다. 본문 첫머리에 생성 시간과 Hsu HSL 반영판 표시를 넣는다. 향후 검증은 반드시 배포 경로의 HTML에서 직접 추출한 그림·본문을 확인한다.
+- Hsu 개별 Beta는 HC/HSL로 표시한다. 다른 연구 개별 Beta와 통합 Beta의 HS는 HSL+HSN을 묶은 기존 사용자 요청을 유지한다. Alpha 및 모든 Hsu 조성의 표시군은 HC/HSL이다.
+- 부위 shape가 있는 통합 Beta와 없는 포스터 Beta는 모두 4.9×3.5 in, PNG/HTML 내장 이미지 1470×1050 px, 같은 개별 PPT 크기와 통합 PPT 배율을 사용한다. 구버전 HTML의 포스터 이미지는 1102×787 px로 남아 있었으며 이것도 올바른 HTML 배포로 해결한다. 이번 수정은 라벨·보고서 전달 수정이며 분석값을 변경하지 않는다.
+
+### 2026-11-30 — Nanopore 색상을 04 본 결과에 적용 (사용자 확정)
+
+- 사용자가 앞서 만든 Nanopore 색상 시안으로 alpha·beta·taxa를 바꾸어 보여 달라고 명시했다. 시안에만 적용하고 본 결과의 기존 색을 유지하던 지침은 이 요청으로 대체한다. `04_basic_analysis_by_site.Rmd`의 전체 그림(rarefaction 포함), HTML, PNG/PDF, 개별·통합 native PPT에 같은 팔레트를 적용한다.
+- 군: HC #007CAA, HSL/HS #E6007D, HSN #F1B3D4. 연구: Schneider #007CAA, Naik #9FD6E5, Lam #00826C, McCarthy #494999, Hsu #F7A400. Genus 12개와 Other는 앞선 시안의 이름별 색을 그대로 사용하며 재선정하지 않는다.
+- Hsu HSL 라벨, 연구별 alpha 배치, 두 통합 Beta의 동일 크기, 왼쪽 범례 제목, 위·아래 통계표 및 반투명 흰 배경을 유지한다. 데이터·통계·좌표·희석 깊이는 변경하지 않는다. 최종 HTML은 반드시 지정된 result 경로에 렌더링한다.
+
+- 검증 완료: 색상표 외 workbook 모든 sheet의 값이 변경 전과 동일하다. 최종 HTML의 alpha·Hsu beta·두 통합 beta·taxa에 새 팔레트가 들어 있고, alpha의 0.75 투명도 혼합색도 확인했다. 통합 PPT 24슬라이드 모두 새 색상과 native 객체를 포함하며 기존 팔레트 색 및 bitmap은 없다.
+
+### 2026-11-30 — PCoA 표시군을 HSL·HSN·HC로 분리 (사용자 확정)
+
+- 사용자가 HSU라고 쓴 것은 비병변 HSN을 의미한다고 확인했다. 기존 Beta의 HS/HC 통합 표시를 대체하여 연구별 및 통합 Beta에서 HC #007CAA, HSN #F1B3D4, HSL #E6007D로 분리한다. Hsu에는 HC·HSL만 있으며 HSU 군을 새로 만들지 않는다.
+- 통합 그림의 왼쪽 연구별 색은 유지하고 오른쪽 군 색·타원·범례를 세 군으로 나눈다. 타원은 기존처럼 고유 대상자 4명 이상인 군만 표시한다. 시료·점 집계·좌표·study 보정·PERMANOVA 비교는 바꾸지 않는다.
+- 보정 전·후 통계표 행 이름을 HSL vs HC로 명시한다. HSN을 포함하는 세 군 전체 검정으로 오해하지 않도록 본문에도 같은 범위를 적는다. 긴 행 이름을 수용하도록 통계표 inset 위치만 조정하고 흰색 50% 배경·글자 크기를 유지한다.
+- site shape판과 원형 포스터판의 동일 크기, 왼쪽 Study·Group·Body site 제목, Nanopore 색상 및 native PPT 출력은 유지한다.
+
+- 검증: workbook의 표시용 beta_group 외 모든 값이 변경 전과 동일하다. 최종 HTML의 두 통합 Beta에서 세 군 색과 1470×1050 px를 확인했다. 두 개별 PPT의 HC·HSN·HSL 범례, HSL vs HC 통계행 2개, 동일 캔버스 및 native 객체를 확인했다. 별도 Nanopore 검토 PDF도 세 군으로 갱신했다.
+
+
+### 2026-11-30 — 05 Genus HSL vs HC Nanopore 편집형 포스터
+
+- 사용자 요청으로 기존 05 Genus forest + 조성 heatmap을 Nanopore 색상으로 다시 그렸다. HC #007CAA, HSL #E6007D, 연구 색은 최신 04와 같고 CLR z-score는 청록–흰색–자홍이다. 기존 20개 genus 선택·순서와 192시료(HC 95/HSL 97), 저장된 추정값·CI·q를 유지했다. 모델 재학습이나 05 연구 포함 기준 변경은 하지 않았다.
+- 재현 스크립트: `analysis/Rscript/05_genus_nanopore_editable_20261130.R`. 기존 workbook 및 count/metadata RDS를 읽고 05 Rmd의 plotting 함수만 재사용한다. 앞선 색상 시안의 theme과 study 색을 사용한다.
+- 결과: `result/05_meta_analysis/for_poster/05_genus_HSL_vs_HC_nanopore_editable_20261130.pptx` 및 같은 stem의 PNG/PDF·표시 genus TSV. 원래 보고서와 species 그림은 이번 개별 Genus 그림 요청에서 덮어쓰지 않았다.
+- PPT 1슬라이드(316×196 mm), native shape 4,649개, text run 64개, bitmap/media 0개. Heatmap 셀과 연속 색상 범례도 개별 벡터 객체다. 실제 PowerPoint로 열고 PNG 렌더를 확인했고, 표시된 20개 pooled effect가 원본 workbook과 일치함을 확인했다.
+
+### 2026-11-30 — 그림 변경 없이 세 군 PERMANOVA 참고값 계산
+
+- 사용자 요청은 그림을 다시 그리지 않고 HSL·HSN·HC 전체 검정 R²·p를 확인하는 것이다. `analysis/Rscript/04_beta_three_group_permanova_20261130.R`에서 기존 species-union CLR과 study 보정량을 복원했으며, 보정 전·후 좌표가 저장된 04 좌표와 1e-8 이내로 같은지 검증했다. 2D 점 좌표가 아닌 전체 차원의 CLR 거리를 사용한다.
+- 전체 319시료/127명을 대상자×군별로 평균하여 154개 profile(HC 51, HSN 27, HSL 76)을 분석했다. 모형 `distance ~ study_id + group`, marginal R², seed 42, 9,999 permutations. Group p는 연구 내 permutation, Study p는 자유 permutation이다. 모든 부위를 포함하므로 기존 HSL/HC 공통부위 123명 분석과 N·필터가 다르다.
+- **탐색적 참고값만 제공한다.** 27명은 HSL·HSN 양쪽 profile에 포함되어 있어 study 내 permutation만으로는 반복측정 상관을 완전히 반영하지 못한다. subject strata만 걸면 HC와의 대상자 간 비교를 검정할 수 없어 그렇게 하지 않았다. 이 p를 반복측정이 해결된 확정적 세 군 omnibus 검정으로 쓰지 않는다. 보정 후도 추정 study 이동량을 고정한 참고값이다.
+- 결과는 `result/04_basic_analysis/by_site_20261130/three_group_permanova_exploratory_20261130.tsv`에 별도 저장했다. 기존 그림·HTML·PPT·통계 workbook은 변경하지 않았다.
+
+
+### 2026-11-30 — 05 Genus 범례 오른쪽 정렬·beta 색 연결
+
+- 사용자 요청으로 05 편집형 Genus 그림의 heatmap 양 끝색과 질환 annotation 색을 현재 04 Beta 팔레트에서 직접 읽도록 연결했다(HC #007CAA, HSL #E6007D). 연구 annotation 색도 같은 04 정의를 사용한다. 연속 heatmap은 이 두 색 사이 흰색 중심의 CLR z-score다.
+- 범례는 모두 오른쪽 세로 배치하며 Effect → Study → Annotation → CLR z-score 순서다. CLR z-score는 범례 묶음 맨 아래의 가로 색상 막대다. 글자 크기를 유지하며 오른쪽 범례 공간을 위해 전체 캔버스를 366×196 mm로 확장했다.
+- 기존 PPT/PNG/PDF를 갱신했다. 표시 genus TSV는 변경 전과 byte 단위 동일하며, PPT의 범례 위치·순서와 bitmap 부재를 확인했다. 실제 PowerPoint 렌더에서 잘림 없이 표시됨을 확인했다.
+
+
+### 2026-11-30 — 05 Study 범례 색 수정
+
+- 사용자 지적으로 회색 Study 기호 범례를 수정했다. 05에 포함된 Schneider #007CAA, Naik #9FD6E5, McCarthy #494999를 beta와 동일하게 표시한다. Study 기호의 색은 heatmap의 연구 annotation, 모양은 forest의 연구 추정값을 나타낸다. Forest 점 자체의 색은 기존 효과 방향을 유지한다.
+- 혼합 Annotation 범례를 없애고 중복된 연구 색 항목을 Study 범례에 합쳤다. 질환은 Group(HC #007CAA, HSL #E6007D)으로 별도 표시한다. 오른쪽 순서는 Effect → Study → Group → CLR z-score다. 포함되지 않은 Lam/Hsu/HSN 항목은 추가하지 않는다.
+- PNG에서 색과 범례 구성을 확인했고 PPT XML에서 오른쪽 범례의 정확한 색 코드, Annotation 제목 제거, bitmap 부재를 확인했다. 기존 편집형 PPT/PNG/PDF를 갱신했다.
+
+### 2026-11-30 — 06 Hsu 외부 검증 추가
+
+- 사용자 확인: 이번 요청의 HSU는 비병변 HSN이 아니라 **Hsu 2022 연구**다. 기존 Schneider·Naik·McCarthy 학습에 Hsu를 넣지 않고 별도 외부 검증을 추가한다. 기존 06 v3의 CV·CSV·LOSO와 05 포함 기준은 변경하지 않는다. 04의 Hsu HSL 판정을 이번 외부 평가에도 적용한다.
+- 새 보고서 `analysis/06_hsu_external_validation.Rmd`, 실행 진입점 `analysis/Rscript/render_06_hsu_external_validation.R`. 결과는 `result/06_machine_learning/hsu_external_20261130/`의 HTML·workbook·TSV·PNG/PDF·native PPTX다.
+- 주 모델은 기존 06과 같은 SIAMCAT 고정 RF 500 trees, mtry=floor(sqrt(p)), 내부 대상자 단위 3-fold 모델 예측 평균이다. 학습 192시료/81명에서만 연구별 prevalence ≥10% 및 total ≥10 교집합 genus 47개를 선택한다. 기존 05/06의 1,374개 genus 좌표계(count +0.5 CLR)를 유지하고 Hsu-only genus를 추가하지 않는다. 이 기존 좌표계에는 Lam 유래 항목도 있으므로 완전히 학습 3연구에서만 생성된 좌표계라고 주장하지 않는다.
+- Hsu 43시료/29명(HSL 33시료/19명, HC 10시료/10명)을 모두 예측해 대상자별 평균 점수로 평가한다. Baseline-labelled 27명(HSL 17/HC 10)을 같은 모델에서 별도 평가한다. HSL 2명은 추적 시료만 있다. F/T의 정확한 시점·치료 의미 및 부위는 미상이다. NC가 없어 Hsu는 02 filtered 입력이며, 학습 3연구의 03 decontam 입력과 조건이 다르다. Hsu read의 고정 genus 좌표계 보존 비율은 시료별 84.44–100%다.
+- Naik 후보 라벨 민감도로 Schneider·McCarthy 145시료/64명만 별도 학습했으며 genus 123개다. Hsu 결과로 모델·cutoff를 선택하지 않았고 네 평가 조합을 모두 보고했다.
+- AUROC(대상자 층화 bootstrap 2,000회 95% CI): 주 모델 전체 시점 1.000 [1.000–1.000], baseline-labelled 0.976471 [0.911765–1.000]; Naik 제외 전체 시점 0.994737 [0.968421–1.000], baseline-labelled 0.952941 [0.852941–1.000]. 전체 시점 평균의 완전 순위 분리로 생긴 [1,1]은 불확실성 부재 또는 100% 정확도가 아니다. CI는 고정 모델에 조건부이며 학습 불확실성을 포함하지 않는다.
+- 검증: 학습–평가 시료/대상자 중복 0, 동일 aligned count profile 0, 내부 fold 대상자 중복 0. 평가 라벨 반전 시 예측 차이 0. 독립적인 HSL–HC 점수쌍 순위 계산으로 네 AUROC를 재확인했다. 두 번의 같은 seed 실행 결과도 일치했다. 입력 04/05 및 기존 06 workbook MD5 불변을 확인했다.
+- 색은 최신 04에서 읽어 Hsu ROC 주황 #F7A400, HC 청록 #007CAA, HSL 자홍 #E6007D를 적용한다. 개별 ROC·점수·민감도와 ROC+점수 합본의 4개 PPTX는 bitmap/media 0, 모두 native 도형·텍스트다. 실제 PowerPoint에서 합본을 열어 렌더링했고, 최종 배포 HTML의 내장 PNG 2개 및 경고 부재를 확인했다.
+
+### 2026-11-30 — 06 포스터 ML 3패널 크기 조정·편집형 PPT
+
+- 사용자 첨부 포스터의 오른쪽 아래 ML 영역에 맞춰 기존 성능 비교–macro ROC–AUROC 행렬을 280×125 mm 한 슬라이드로 구성했다. Nanopore 계열 청록·회색과 teal 행렬을 적용하고 글자·범례·여백을 조정했다.
+- 재현 스크립트 `analysis/Rscript/06_ml_poster_editable_20261130.R`는 기존 v3 workbook의 저장된 예측과 결과를 읽는다. 모델 재학습·원본 결과 변경 없이 기존 3연구 HSL vs HC, 81명 결과를 사용하며, 별도 Hsu 외부 검증 결과는 이 3패널에 포함하지 않는다. Macro ROC AUROC는 CV 0.851, LOSO 0.931이다.
+- 출력은 `result/06_machine_learning/for_poster/06_ML_poster_editable_20261130.pptx`와 같은 stem의 PNG/PDF 및 `_values.xlsx`다. 기존 포스터 PPT 자체를 편집한 것이 아니라 삽입용 개별 그림이다.
+- 검증: PPT 1슬라이드 280×125 mm, native shape 223개, text run 75개, bitmap/media 0개. 행렬 15개 값이 원본 workbook과 일치하며 실제 PowerPoint 렌더에서 잘림·겹침 없이 표시됨을 확인했다. 곡선·점·행렬 셀·연속 범례도 벡터 객체로 편집 가능하다.
+
+### 2026-11-30 — 06 ML 왼쪽 패널 가로 폭 2/3
+
+- 사용자가 '2.3'을 현재 폭의 2/3로 명확히 했다. 왼쪽 성능 비교의 plotting area 폭만 64.518→43.012 mm로 줄였다. 가운데 64.518 mm, 오른쪽 100.003 mm 및 글자·점·세로 크기는 유지했다. 캔버스는 약 258.49×125 mm로 줄어들며 동일 PPT/PNG/PDF를 갱신했다.
+- 가운데 ROC의 정의를 코드에서 확인했다: CV는 대상자별 5회 OOF 점수 평균으로 연구별 ROC를 구하고, LOSO는 두 연구 학습→남은 연구 평가의 세 연구별 ROC를 구한다. 공통 FPR 격자에서 각 연구 ROC를 동일 비중으로 평균하며 AUC 표시는 세 연구별 AUC의 산술평균이다(CV 0.851, LOSO 0.931). 세 연구를 모두 합쳐 학습한 단일 모델의 ROC가 아니다.
+- 동일 ragg 장치에서 변경 전후 세 패널 폭을 비교했고 실제 PowerPoint 렌더로 좁아진 연구명·범례 배치가 잘리지 않음을 확인했다. 데이터·예측·검증 방법은 변경하지 않았다.
+
+### 2026-11-30 — Hsu baseline 출처 재점검 및 정정
+
+- 사용자가 baseline 시료가 있었다면 05/06 포함 가능했는지 질문해 원자료와 메타데이터 생성 코드를 추적했다. `02_Meta_papers/metadata_enriched/build_harmonized_sample_metadata.py`의 `hsu_rows()`는 `HS...`를 baseline, `NC...`를 baseline_control, `F.HS...`/`T.HS...`를 followup_F_unknown/followup_T_unknown으로 직접 매핑한다. 이것은 공개 자료의 명시적 시점 변수가 아니라 ID 형식에 따른 로컬 파생값이다.
+- `data/metadata/PRJNA724864_Hsu_2022_BioSample.xml` 43개 레코드의 속성은 collection_date(연도), 환경·숙주·국가·좌표·host_subject_id이며 baseline 또는 치료 시점 속성은 없다. F/T의 정확한 의미도 미확인이다. 따라서 앞서 baseline 중심 주 평가를 추천한 설명은 근거가 부족했다. 기존 baseline-labelled 27명 결과는 **접두사 없는 HS 17개 + NC 10개 부분집합**의 탐색 결과로만 해석하며, 치료 전 성능으로 인용하지 않는다.
+- `docs/05_body_site_audit_20261130.md`의 '공개 시료 메타데이터에 baseline 기록'이라는 잘못된 표현을 정정했다. 원본 ID·파생 timepoint 열·기존 수치와 모형 포함 기준은 이번 확인에서 변경하지 않았다. Hsu를 05/06 학습에 포함할지 여부는 시점·부위 및 외부 검증 역할을 구분해 결정해야 한다. NC 부재 자체는 05의 Lam도 해당하므로 Hsu의 절대적인 제외 사유로 쓰지 않는다.
+
+### 2026-11-30 — 07 Hsu·Ring 외부 검증 데이터 준비 및 캐시
+
+- 사용자 요청으로 `analysis/07_RingData/`와 `result/07_RingData/`를 만들었다. 실행 진입점은 `render_07_RingData.R`, 계산 함수는 `07_RingData.R`, 보고서는 `07_RingData.Rmd`다. 이번 요청에서 phyloseq·계산 캐시 저장이 명시적으로 승인됐다.
+- 서버 DADA2 feature-table.qza 및 GG2 taxonomy에서 시작해 기존 01 import/metadata와 02 taxonomy 정리 규칙을 재사용한다. FASTQ/DADA2 재수행은 아니다. Ring 92시료(83 biological/54명 + blank 9), Hsu 43시료/29명을 별도 유지한다. ASV 병합, ML 학습·예측, rarefaction 또는 외부 코호트 기반 feature selection은 하지 않는다.
+- Hsu 33 HSL/10 HC 판정을 적용하고 원래 HSU 및 연구 수준 근거를 저장한다. 기존 timepoint 원문을 유지하되 `timepoint_source=alias_derived_unverified`, alias 및 unprefixed/F/T 구분을 추가했다. Hsu NC alias는 HC이며 음성대조군이 아니다. NC·DNA 농도가 없어 decontam은 평가 불가다.
+- Ring은 ASV 수준 prevalence, threshold 0.1–0.9 sweep이다. 기존 03의 0.5를 새 07 최종값으로 승계하지 않는다. selected_threshold는 모두 NA이며 사용자 선택을 기다린다. 계산에서 mock·0-read를 제외하되 후보 객체에는 전체 시료를 보존한다. 전체 read ≥1,000은 참고 열이며 genus-assigned eligibility 확정 필터가 아니다.
+- imported ASV 2개, preprocessed ASV/Genus/Species 6개, Ring 후보 ASV/Genus/Species 27개로 총 35개 phyloseq RDS를 저장했다. 연구별 preprocessing/sweep 캐시 4개에는 입력·코드·설정·패키지 버전 해시를 반영한다. Threshold 변경은 sweep만 새로 계산하고 report-only 변경은 계산 캐시를 유지한다. 이전 후보 파일은 보존하므로 현재 후보 목록은 해당 실행의 threshold_summary와 cache key로 확인한다.
+- 전체 genus count·상대조성, sample provenance, taxonomy 제거 내역, ASV threshold flags, score/QC 표, 군별·핵심 genus read 유지율을 TSV로 저장했다. 조성·군별 유지율·핵심 genus 유지율 그림 PNG/PDF 및 HTML은 최신 04 Nanopore 팔레트다. 기존 01–06 코드와 결과는 변경하지 않았다.
+- 검증 46개 통과: 새 import count·taxonomy가 기존 02와 일치하고 Ring 0.5 후보는 기존 03과 일치했다(재현성 확인일 뿐 threshold 선택 아님). 후보별 시료 및 집계 count 보존, 전체 genus 조성 합 1을 확인했다. 재실행에서 캐시 4개 모두 HIT였으며 최종 HTML에 분석 경고가 없다.
+- Ring biological read 유지율은 t=0.1 97.9837%, t=0.5 86.2322%, t=0.9 41.4457%다. Ring은 swab 모델의 biopsy 전이 평가로 구분한다. 정확한 병변 부위 매핑 및 잔존 미분류 ASV marker 확인은 미해결이며 taxonomy filtering만으로 18S 완전 제거를 주장하지 않는다.
+
+### 2026-11-30 — 07 Ring threshold 0.5 사용자 확정
+
+- 사용자 후속 지시로 Ring의 최종 prevalence threshold를 0.5로 확정했다. 앞선 07의 미선택 상태를 대체한다. `finalize_07_RingData.R`가 계산 캐시와 별도로 최종 파일을 내보내며 Rmd/기존 render 진입점에서 자동 실행된다.
+- `result/07_RingData/phyloseq/phy_Ring_2017_decontam_ASV.rds`, `_Genus.rds`, `_Species.rds`를 저장했다. 129 ASV 제거 후 3,380 ASV, 639 genus taxonomy 경로, 914 species taxonomy 경로이며 92시료(83 biological + 9 blank)와 2,445,250 reads를 보존한다.
+- Hsu는 NC·DNA 농도 부재로 0.5를 적용하지 않는다. 같은 폴더의 `phy_Hsu_2022_no_decontam_ASV.rds`, `_Genus.rds`, `_Species.rds`에 43시료를 유지한다. `tables/final_phyloseq_manifest.tsv`에 최종 파일·방법·threshold·원본 후보·MD5를 기록했다. 기존 sweep 후보와 캐시를 보존했다.
+- 보고서 및 inventory의 선택 상태를 갱신했다. 기존 46개 검증에 최종 파일 6개의 원본 동일성/목록 검증을 추가해 53개를 통과했다. 계산 캐시 4개는 모두 재사용했다. ML 외부평가는 실행하지 않았다.
+
+### 2026-11-30 — 08 외부 검증 스크립트 작성 (모델 학습 미실행)
+
+- 사용자 최종 지시: 08은 Hsu·Ring 모두 HSL vs HC만 평가한다. Ring HSN·blank를 포함하지 않는다. 외부 HS 전체 통합을 제안했던 이전 계획은 취소됐다. 이번 요청은 스크립트 먼저 작성하는 범위다.
+- `analysis/08_external_validation/`에 engine R, plot/export R, Rmd, render 진입점을 작성했다. 기본 실행/`--check`는 읽기 전용 입력·recipe 점검이다. `--run`일 때만 모델 학습·캐시·그림·HTML 저장을 실행한다. 이번 턴에서는 `--check`와 R/Rmd parse, AUROC 방향·동점 검증만 실행했다. result/08_external_validation 및 새 모델/예측은 아직 생성하지 않았다.
+- 기존 06 RDS 126개를 실제 확인한 결과 모두 대상자별 예측 tibble이며 forest 객체는 없다. 08은 Schneider·Naik·McCarthy 단독 모델 3개와 Pooled 1개를 새로 적합하는 코드다. 기존 SIAMCAT RF의 실제 ranger 엔진·500 trees·mtry sqrt(p)·permutation importance·1 thread 설정을 확인했다. 내부 fold 평균 대신 각 학습 자료 전체에 probability forest 1개를 적합한다. 모델 자체·학습 metadata·CLR recipe·seed·버전을 models RDS에 묶어 저장하고 재로딩 예측 동일성을 검사하도록 작성했다.
+- 기존 학습 HSL/HC 및 Naik 추정 라벨을 계승한다. 각 모델의 학습 자료에서 양수인 genus만 CLR universe로 정의하고 count+0.5 CLR 후 연구별 prevalence ≥10% 및 total ≥10 교집합 변수로 학습한다. 기존 06의 Lam 유래 항목 포함 1,374-genus universe와 다름을 보고서에 명시한다. 외부자료로 변수/모델을 선택하지 않는다.
+- 입력 점검: 학습 192시료/81명, Hsu 43시료/29명(HSL 33/19명, HC 10/10명), Ring 54시료/54명(HSL 30, HC 24). 07 manifest 해시와 Ring threshold 0.5, Hsu no-decontam을 확인한다. 모델별 CLR universe/선택 genus: Schneider 1060/274, Naik 220/54, McCarthy 754/134, Pooled 1316/47.
+- 외부 주 결과는 대상자 평균 점수 AUROC 및 대상자 층화 bootstrap 2,000회 95% CI다. 시료 단위는 기술 AUROC만 보고하고 반복측정 무시 CI를 붙이지 않는다. Hsu unprefixed alias subset은 미확인 baseline으로 부르지 않는다. Hsu 이전 성능 열람 사실을 명시한다. Ring HSN 보조 평가도 이번 범위에서 제외했다.
+- 그림 코드: A 4행(단독3/Pooled)×2열(Hsu/Ring) AUROC 행렬, B Hsu ROC, C Ring ROC. 단독은 얇은 회색 선 종류 구분, Pooled는 굵은 청록색. 기존 Nanopore 스타일을 사용하고 Pooled 행 강조, 공통 모델 범례, AUROC/CI/N을 표시한다. 개별/합본 PNG·PDF·native PPTX 출력 코드를 포함한다. 실제 학습·보고서 렌더·PPT 시각 검증은 후속 실행 때 수행해야 한다.
+
+### 2026-11-30 — 08 외부 검증 코드 점검·수정 (Claude, 실행 안 함)
+
+- Hsu 주 평가: **접두어 없는 HS + HC alias**(치료 전으로 보이는 시료)만 사용(사용자 결정). F.HS·T.HS를 포함한 전체 시점은 민감도 `hsu_all_timepoints`. alias 유도 구분이며 독립 확인된 baseline은 아니다. 코드에서 Hsu HC가 모두 `healthy_control_NC_alias`인지 확인한다.
+- 민감도(모델 재적합 없음, 외부 입력만 변경): `external_prevalence_filter`(각 외부 데이터에서 prevalence < 10% 또는 total < 10 genus 제거 후 예측), `ring_no_bacteria_k`(Ring에서만 `Bacteria_k` 제거 후 예측). Ring `Bacteria_k`는 decontam 0.5 후 전체 read의 약 15%, 군별 중앙값 HSL 7.5%·HC 17.3%·HSN 29.8%(07 표 기준)로 군 간 차이가 있어 확인용으로 둔다.
+- AUROC 히트맵 색은 06 포스터 그림과 같게 `#F2F8FA` → `#99CCDA` → `#006880`(0–1). 민감도 히트맵 `S08_sensitivity_AUROC`(6.4×4.2 in) 추가.
+- 수정 파일: `analysis/08_external_validation/08_external_validation.R`, `plot_08_external_validation.R`, `08_external_validation.Rmd`. 08은 아직 실행 전.
+
+### 2026-11-30 — 08 최초 실행 및 포스터 그림 완료
+
+- 사용자가 직접 실행을 지시해 08의 네 RF 모델을 최초 적합했다. 외부 주 결과는 추가 genus prevalence/total 필터 미적용 `as_is`이며 Ring decontam 0.5는 유지한다. Hsu는 접두어 없는 HS 17명+HC 10명(27시료/27명), Ring은 HSL 30명+HC 24명(54시료/54명)이다. 치료 전후 시점은 확정하지 않는다.
+- 첫 실행의 계산 완료 후 inclusion_audit 병합에서 phyloseq sample_data S4 형식 오류가 발생했다. `as.data.frame(sample_data(p))`를 `data.frame(sample_data(p), check.names=FALSE)`로 수정했다. 이후 모델 4개·예측 20개·평가 24개 캐시를 모두 재사용해 보고서와 그림을 완료했다. 스타일 수정에 따른 재렌더에서는 모델 재학습을 하지 않았다.
+- 주 AUROC(Hsu/Ring): Schneider 0.911765/0.851389, Naik 0.964706/0.766667, McCarthy 0.952941/0.798611, Pooled 0.982353/0.819444. Pooled 95% CI는 Hsu [0.929412,1], Ring [0.691632,0.931944]. Ring에서는 Schneider 단독 AUROC가 더 높으므로 pooled 우월성을 주장하지 않는다.
+- 민감도: Pooled Hsu 전체 alias는 1.000, 외부 genus 필터 Hsu 0.982353/Ring 0.815278, Ring Bacteria_k 제거 0.843056. 네 모델 모두 Bacteria_k가 선택 변수다. 외부 Ring에서만 이를 제거하는 것은 재학습이 아닌 입력 교란 민감도이며 전체 CLR 값도 변할 수 있다.
+- 저장 결과는 `result/08_external_validation/`의 HTML/XLSX, tables 12종, models 4개, cache 및 figures 5종 PNG/PDF/PPTX다. 포스터 합본은 280×125 mm로 06의 Arial 11pt 기반, 축 0.28mm, AUROC 팔레트 #F1F8FA/#BDE1EA/#4EA6BE/#006880과 하단 제목 있는 범례를 사용한다. ROC Pooled 청록/단독 회색 구분을 유지하고 통계는 50% 흰색 배경이다. Hsu pre-tx 표시는 삭제하고 unprefixed HS + HC로 명확히 했다.
+- 검증: 저장된 대상자 예측값으로 24개 AUROC를 독립적인 HSL–HC 쌍 비교로 확인했고 군별 N/고유 대상자가 모두 일치했다. train/test ID 중복 및 동일 aligned count profile 0, 모델 재로딩 예측 차이 0. PPT 5개 모두 bitmap/media 0이며 합본·민감도 PPT를 실제 PowerPoint에서 렌더링해 검토했다. HTML의 내장 그림 2개를 디코딩 확인했고 pre-tx 표시가 없다. 보고서의 유일한 warning은 ggplot2가 R 4.5.3에서 빌드됐다는 버전 안내(R 실행 4.5.2)이며 계산 경고/오류는 없다.
+
+### 2026-11-30 — Figure 4 연구별 ROC 선 구분 강화
+
+- 사용자 요청으로 얇은 회색 ROC를 기존 연구 색으로 변경했다: Schneider #007CAA 긴 파선(82), Naik #9FD6E5 점선(13), McCarthy #494999 일점쇄선(4313). Pooled는 #007CAA 굵은 실선을 유지한다. 단독 선 두께 0.65mm(Naik 0.8mm), pooled 0.85mm로 조정하고 범례 선 견본 폭을 14mm로 늘렸다.
+- `render_08_external_validation.R --plots`를 추가해 저장된 TSV만 읽어 그림/HTML을 갱신한다. 모델 적합·예측·bootstrap 함수는 호출하지 않는다. 개별 ROC 및 합본 PNG/PDF/native PPTX와 배포 HTML을 갱신했다.
+- performance.tsv와 subject_predictions.tsv SHA256이 변경 전과 동일함을 확인했고 합본을 실제 PowerPoint로 렌더링해 선 구분·범례를 확인했다. 앞서 작성한 Figure 4 영문 legend의 'single-study models in grey'는 연구별 색/선 종류 표시 설명으로 대체해야 한다.

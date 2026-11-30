@@ -1,0 +1,89 @@
+---
+title: "08 · HSL vs HC external validation"
+params:
+  run_analysis: false
+  use_saved_results: false
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+if (!isTRUE(params$run_analysis)) stop("Script-only draft. Use render_08_external_validation.R --check; --run explicitly enables fitting and export.")
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = TRUE, dev = "ragg_png", dpi = 150)
+root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+source(file.path(root, "analysis/08_external_validation/08_external_validation.R"), encoding = "UTF-8")
+source(file.path(root, "analysis/08_external_validation/plot_08_external_validation.R"), encoding = "UTF-8")
+cfg <- config08(root)
+if (isTRUE(params$use_saved_results)) {
+  table_files <- list.files(file.path(cfg$out, "tables"), pattern = "[.]tsv$", full.names = TRUE)
+  stopifnot(length(table_files) > 0)
+  tables <- setNames(lapply(table_files, readr::read_tsv, show_col_types = FALSE),
+    tools::file_path_sans_ext(basename(table_files)))
+} else {
+  tables <- run08(cfg)
+}
+```
+
+## 설계와 모델 정의
+
+Schneider 2020, Naik 2020, McCarthy 2022에서 HSL vs HC를 학습한다. 각각의 전체 학습 시료로 적합한 RF 3개와 세 연구 전체로 적합한 Pooled RF 1개를 Hsu 2022·Ring 2017에 고정 적용한다. 네 모델 모두 ranger probability forest 500 trees, mtry=floor(sqrt(p)), permutation importance, 단일 thread, 튜닝 없음이다. 기존 06 SIAMCAT의 ranger 엔진을 사용하지만 내부 fold 예측 평균이 아닌 **전체 학습 자료에 적합한 단일 forest**다. 기존 예측 캐시로 RF 자체를 복원할 수 없어 새로 적합한다.
+
+외부 평가는 **HSL/HC만** 사용한다. Ring의 HSN 및 blank는 제외한다. **Hsu 주 평가는 접두어 없는 HS + HC alias 시료만** 쓴다(2026-11-30 사용자 결정). alias에서 유도한 구분이며 독립적으로 확인한 baseline은 아니다. Hsu의 HSL은 연구 수준 문헌에 근거한 사용자 판정이다. Naik의 후보 HSL은 조성 기반 추정 라벨로 순환 가능성이 있으므로 †를 표시한다. 학습 단계는 기존 05의 부위·depth 범위를 계승하며 외부 데이터는 승인한 07 대상 범위를 유지한다. Ring은 decontam 0.5, Hsu는 NC 부재로 no-decontam이다.
+
+Genus 선택은 각 학습 연구에서 prevalence ≥10% 및 total ≥10을 만족하는 교집합이다. 각 모델에서 학습 자료에 검출된 genus 전체를 CLR 좌표계로 고정하고 count+0.5 CLR 후 선택 변수만 사용한다. 기존 06의 Lam 유래 항목이 포함된 1,374-genus 좌표계와 달라 과거 AUROC를 재현하는 분석이라고 해석하지 않는다. 외부 genus를 변수 목록에 추가하거나 외부 성능으로 설정을 고르지 않는다. 사라진 학습 genus는 0으로 정렬하며 외부 read 포괄률을 함께 저장한다.
+
+```{r cohort}
+knitr::kable(tables$cohort)
+```
+
+## 외부 성능
+
+시료를 예측한 뒤 대상자별 점수를 평균한다. AUROC 방향은 HSL 점수가 높을수록 양성으로 고정한다. 대상자 층화 bootstrap 2,000회 percentile 95% CI는 고정 모델에 조건부이며 학습 불확실성을 포함하지 않는다. 완전 분리로 [1,1]이 나오더라도 불확실성이 없다는 뜻이 아니다. 분류 cutoff 최적화·새 진단 기준을 만들지 않는다. Hsu는 이전 탐색 평가에서 이미 성능을 확인한 데이터로 미개봉 검증 세트라고 주장하지 않는다. Ring의 검체·부위 및 marker 차이는 swab 모델 전이의 한계다.
+
+```{r performance}
+knitr::kable(tables$performance[tables$performance$evaluation == "primary_subject_mean", ], digits = 3)
+```
+
+```{r figures, fig.width=11.02362, fig.height=4.92126}
+plots <- plots08(tables, cfg)
+print(plots$F08ABC_external_validation$plot)
+export_plots08(plots, cfg)
+```
+
+## 보조 평가와 검증 기록
+
+민감도 분석은 모델을 다시 적합하지 않고 외부 입력만 바꿔 예측한다(2026-11-30 사용자 결정).
+
+- `hsu_all_timepoints`: Hsu의 F.HS·T.HS(시점 의미 미확인) 시료까지 포함해 대상자 평균.
+- `external_prevalence_filter`: 각 외부 데이터 안에서 prevalence < 10% 또는 total < 10인 genus를 제거(정렬 시 0)한 뒤 예측. 라벨은 쓰지 않지만 외부 자료가 입력 형태에 관여한다. 필터 기준 시료는 해당 연구의 포함 시료 전체(Hsu는 전체 시점)이다.
+- `ring_no_bacteria_k`: Ring에서만 `Bacteria_k`(kingdom까지만 분류된 read; decontam 후 전체의 약 15%, 군별 중앙값 HSL 7.5%·HC 17.3%)를 제거한 뒤 예측. 학습 모델에 `Bacteria_k`가 포함돼 있으면 그 값이 0으로 들어가므로 해석에 주의한다.
+
+시료 단위 AUROC는 반복 대상자가 있어 기술통계만 제시하며 독립 시료 가정의 CI를 붙이지 않는다. Ring HSN은 이번 08 성능 평가에 포함하지 않는다.
+
+```{r sensitivity-figure, fig.width=8.5, fig.height=4.2}
+print(plots$S08_sensitivity_AUROC$plot)
+```
+
+```{r sensitivity}
+knitr::kable(tables$performance[tables$performance$evaluation != "primary_subject_mean", ], digits = 3)
+```
+
+```{r audit}
+knitr::kable(tables$audit)
+knitr::kable(tables$model_manifest)
+knitr::kable(tables$cache_log[, c("stage", "name", "cache_hit")])
+```
+
+## 저장 위치
+
+- `models/`: forest·CLR universe·선택 genus·학습 ID·seed·패키지 버전이 포함된 모델 RDS 4개. 현재 파일은 model_manifest.tsv로 식별한다.
+- `cache/`: 모델과 독립된 예측·bootstrap 캐시. 그림 변경은 모델 캐시를 무효화하지 않는다.
+- `tables/` 및 workbook: 전체 정밀도 AUROC·CI·예측·포괄률·모델/입력 해시·검증 내역.
+- `figures/`: A/B/C 및 합본 PNG 300 dpi·벡터 PDF·편집 가능한 native PPTX.
+
+저장된 모델을 재로딩하여 학습 probe와 외부 예측값 일치를 확인한다. 입력 ID 중복·동일 count profile을 점검하며 이 점검만으로 모든 교란을 배제했다고 해석하지 않는다. 그림은 기존 06 포스터의 Arial·축 두께·청록 AUROC 팔레트를 적용하며 PPT는 개별 객체로 편집할 수 있다.
+

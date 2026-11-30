@@ -1,0 +1,13 @@
+Design-only copies; original reports and plots unchanged.
+No model fitting. Data from final 04/05/06 workbooks and 05 merged count export.
+04: alpha observations 308; ordination points 285 before and 285 after.
+05: 20 displayed genera; 192 heatmap samples.
+# A tibble: 6 × 3
+  test           method        AUROC
+  <chr>          <chr>         <dbl>
+1 McCarthy_2022  CV (mean OOF) 0.884
+2 Naik_2020      CV (mean OOF) 0.75 
+3 Schneider_2020 CV (mean OOF) 0.918
+4 McCarthy_2022  LOSO          0.875
+5 Naik_2020      LOSO          0.917
+6 Schneider_2020 LOSO          1    

@@ -1,0 +1,598 @@
+---
+title: "04 연구별 기초 분석: 군과 채취 부위"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+## 분석 범위와 변경 사항
+
+**보고서 갱신: `r format(Sys.time(), '%Y-%m-%d %H:%M')` · Hsu HSL 반영판 · Nanopore 색상 적용.** Hsu는 HSL 33시료·HC 10시료이며, alpha·Hsu 개별 beta·조성 그림에 HSL로 표시한다. Beta는 HSL·HSN·HC를 분리해 표시한다. 통계표는 HSL vs HC 부분집합의 검정이다. 군 색은 HC 청록, HSL/HS 자홍, HSN 연분홍이며 연구·genus 색도 앞서 제시한 Nanopore 시안과 동일하게 적용했다.
+
+5개 연구(Schneider, Naik, Lam, McCarthy, Hsu)를 유지한다. 기존 04와 같은 오염 제거 전 02 입력에서 true swab, read ≥1,000인 시료를 사용한다. 모든 채취 부위를 그림에 남긴다. Naik에는 Fig. 1a 조성 대조로 얻은 HSL/HSN 후보를 적용하며 원래 군과 미검증 출처를 보존한다. Hsu의 HS 33개는 연구진의 병변 채취 설명과 2026-11-30 사용자 확정에 따라 분석군 HSL로 재분류한다. 원래 SRA 기반 군은 group_original에 보존하고, 연구 수준 근거에 따른 판정임을 기록한다. 해부학적 부위와 F/T 치료 시점의 불명확성은 별도로 유지하며 치료 전후를 임의로 분리하지 않는다.
+
+Alpha depth는 사용자 승인값이다: Schneider 30,000, Naik 5,000, Lam 4,000, McCarthy 8,000, Hsu 30,000. 연구 간 alpha 절대값을 같은 depth의 결과로 해석하지 않는다. Naik의 후보 라벨은 조성에서 추정했으므로 군별 차이가 과대평가될 수 있다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 120, fig.retina = 1)
+library(phyloseq)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(purrr)
+library(ggplot2)
+library(patchwork)
+library(vegan)
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+report_date <- "20261130"
+out <- file.path(project_root, "result", "04_basic_analysis", paste0("by_site_", report_date))
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(out, "figures"), showWarnings = FALSE)
+dir.create(file.path(out, "editable_pptx"), showWarnings = FALSE)
+set.seed(42)
+studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022", "Hsu_2022")
+rarefy_depth <- c(Schneider_2020 = 30000, Naik_2020 = 5000, Lam_2021 = 4000,
+                  McCarthy_2022 = 8000, Hsu_2022 = 30000)
+group_colors <- c(HC = "#007CAA", HSN = "#F1B3D4", HSL = "#E6007D")
+# Beta uses the same three-group palette as alpha; Hsu has HC/HSL only.
+poster_group_colors <- group_colors
+study_colors <- c(Schneider_2020 = "#007CAA", Naik_2020 = "#9FD6E5", Lam_2021 = "#00826C",
+                  McCarthy_2022 = "#494999", Hsu_2022 = "#F7A400")
+site_shapes <- c(Axilla = 16, Groin = 17, Gluteal = 15, Inframammary = 18, Back = 8,
+                 `Unknown (McCarthy)` = 4, `Unknown (Hsu)` = 3)
+font_family <- "Arial"
+if (.Platform$OS.type == "windows") grDevices::windowsFonts(Arial = grDevices::windowsFont("Arial"))
+theme_pub <- function(base_size = 10) {
+  theme_classic(base_size = base_size, base_family = font_family) +
+    theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
+          strip.background = element_blank(), strip.text = element_text(face = "bold"),
+          legend.position = "bottom", legend.title = element_blank(),
+          plot.margin = margin(7, 7, 7, 7))
+}
+fmt_p <- function(p) ifelse(is.na(p), "NA", ifelse(p < 0.0001, "<0.0001", formatC(p, digits = 4, format = "f")))
+otu_matrix <- function(p) {
+  x <- as(otu_table(p), "matrix")
+  if (taxa_are_rows(p)) x <- t(x)
+  x
+}
+mean_rows <- function(x, key) {
+  z <- rowsum(x, key, reorder = TRUE)
+  z / as.vector(table(key)[rownames(z)])
+}
+clr_counts <- function(x) {
+  z <- log(x + 0.5)
+  z - rowMeans(z)
+}
+figure_registry <- list()
+new_deck <- function(width, height) {
+  deck <- officer::read_pptx()
+  node <- xml2::xml_find_first(deck$presentation$get(), "p:sldSz")
+  xml2::xml_set_attrs(node, c(cx = as.character(round(width * 914400)), cy = as.character(round(height * 914400))))
+  deck
+}
+save_plot <- function(p, name, width, height) {
+  figure_registry[[name]] <<- list(plot = p, width = width, height = height)
+  # Rebuild every figure so group labels also update in alpha and rarefaction exports.
+  stem <- file.path(out, "figures", name)
+  ggsave(paste0(stem, ".png"), p, width = width, height = height, dpi = 300, bg = "white", device = ragg::agg_png, limitsize = FALSE)
+  ggsave(paste0(stem, ".pdf"), p, width = width, height = height, bg = "white", device = cairo_pdf, limitsize = FALSE)
+  # DrawingML, not a bitmap: points, paths and text remain editable in PowerPoint.
+  deck <- new_deck(width, height)
+  deck <- officer::add_slide(deck, layout = "Blank", master = "Office Theme")
+  deck <- officer::ph_with(deck, rvg::dml(ggobj = p, editable = TRUE, fonts = list(sans = font_family)),
+                           location = officer::ph_location_fullsize())
+  print(deck, target = file.path(out, "editable_pptx", paste0(name, ".pptx")))
+  figure_registry[[name]] <<- list(plot = p, width = width, height = height)
+}
+```
+
+## 1. 시료와 부위
+
+```{r import}
+candidate <- read.delim(file.path(project_root, "data", "metadata", "naik_figure_status_candidates_20261130.tsv"))
+stopifnot(!anyDuplicated(candidate$sample_uid), all(candidate$validation_status == "unverified_candidate"))
+hsu_adjudication <- read.delim(file.path(project_root, "data", "metadata", "hsu_hsl_adjudication_20261130.tsv"))
+stopifnot(nrow(hsu_adjudication) == 33, !anyDuplicated(hsu_adjudication$sample_uid),
+          all(hsu_adjudication$adjudicated_group == "HSL"), all(hsu_adjudication$decision_status == "user_confirmed_for_04"))
+phy_list <- setNames(lapply(studies_keep, function(st) {
+  p <- readRDS(file.path(project_root, "result", "02_preprocessing", "phyloseq", paste0("phy_", st, "_filtered.rds")))
+  m <- data.frame(sample_data(p), check.names = FALSE)
+  keep <- m$control_type == "true" & grepl("swab", m$sampling_method, ignore.case = TRUE) & sample_sums(p) >= 1000
+  p <- prune_samples(keep, p)
+  prune_taxa(taxa_sums(p) > 0, p)
+}), studies_keep)
+sample_df <- imap_dfr(phy_list, function(p, st) {
+  m <- data.frame(sample_data(p), check.names = FALSE) %>% rownames_to_column("sample_id")
+  m$reads <- sample_sums(p)[m$sample_id]
+  m
+}) %>% mutate(group_original = group) %>%
+  left_join(candidate %>% select(sample_uid, predicted_group, validation_status, provenance), by = "sample_uid") %>%
+  left_join(hsu_adjudication %>% select(sample_uid, adjudicated_group, decision_status, evidence_level, source_url, decision_note), by = "sample_uid") %>%
+  mutate(group = case_when(!is.na(adjudicated_group) ~ adjudicated_group,
+                          study_id == "Naik_2020" ~ predicted_group, TRUE ~ group_original),
+         label_source = case_when(!is.na(adjudicated_group) ~ "study_literature_user_confirmed",
+                                  study_id == "Naik_2020" ~ "unverified_candidate", TRUE ~ "original_metadata"),
+         validation_status = if_else(!is.na(adjudicated_group), decision_status, validation_status),
+         provenance = if_else(!is.na(adjudicated_group), paste(evidence_level, source_url, decision_note, sep = "; "), provenance),
+         display_group = group,
+         site = case_when(body_site_harmonized == "NR" ~ "Unknown (Hsu)",
+                          body_site_harmonized == "Not-recovered" ~ "Unknown (McCarthy)",
+                          TRUE ~ body_site_harmonized),
+         display_group = factor(display_group, levels = names(group_colors)),
+         site = factor(site, levels = names(site_shapes)), study_id = factor(study_id, levels = studies_keep))
+stopifnot(!anyNA(sample_df$group), !anyNA(sample_df$site), !anyDuplicated(sample_df$sample_uid))
+stopifnot(identical(as.integer(table(factor(sample_df$group[sample_df$study_id == "Naik_2020"], levels = c("HC", "HSL", "HSN")))), c(20L, 27L, 21L)))
+stopifnot(all(hsu_adjudication$sample_uid %in% sample_df$sample_uid),
+          identical(as.integer(table(factor(sample_df$group[sample_df$study_id == "Hsu_2022"], levels = c("HC", "HSL")))), c(10L, 33L)),
+          all(sample_df$group_original[!is.na(sample_df$adjudicated_group)] == "HSU"))
+inventory <- sample_df %>% group_by(study_id, site, display_group) %>%
+  summarise(samples = n(), subjects = n_distinct(subject_uid), min_reads = min(reads), .groups = "drop")
+knitr::kable(inventory)
+```
+
+같은 부위 미상 표기가 같은 해부학적 부위를 뜻하지는 않는다.
+
+## 2. 연구별 rarefaction
+
+곡선은 시료별 기대 ASV 수다. 세로 점선은 해당 연구에서 승인한 depth다. Depth 미만의 시료 수를 군별로 따로 확인한다.
+
+```{r rarefaction, fig.width=10, fig.height=3.5, results='asis'}
+depth_audit <- sample_df %>% mutate(depth = rarefy_depth[as.character(study_id)]) %>%
+  group_by(study_id, display_group, depth) %>%
+  summarise(before = n(), retained = sum(reads >= depth), .groups = "drop")
+stopifnot(all(depth_audit$before == depth_audit$retained))
+knitr::kable(depth_audit)
+for (st in studies_keep) {
+  m <- otu_matrix(phy_list[[st]])
+  steps <- unique(round(c(seq(100, max(rowSums(m)), length.out = 30), rarefy_depth[[st]])))
+  curves <- map_dfr(rownames(m), function(id) {
+    s <- steps[steps <= sum(m[id, ])]
+    tibble(sample_id = id, reads = s, ASVs = as.numeric(vegan::rarefy(m[id, , drop = FALSE], s)))
+  }) %>% left_join(sample_df %>% select(sample_id, display_group), by = "sample_id")
+  p <- ggplot(curves, aes(reads, ASVs, group = sample_id, colour = display_group)) +
+    geom_line(alpha = 0.4, linewidth = 0.3) + geom_vline(xintercept = rarefy_depth[[st]], linetype = 2) +
+    scale_colour_manual(values = group_colors) + labs(x = "Reads", y = "Expected ASVs") + theme_pub()
+  cat("\n\n### ", gsub("_", " ", st), "\n\n", sep = "")
+  print(p)
+  save_plot(p, paste0("S_rarefaction_", st), 10, 3.5)
+}
+```
+
+## 3. Alpha: 기존 포스터 형식의 연구별 비교
+
+기존 poster_alpha_violin 그림처럼 연구를 세로로 배열하고 Observed·Shannon을 두 열로 보여준다. 각 연구 안에서 HC·HSN·HSL을 가로 violin으로 표시하며 Hsu는 HC·HSL로 표시한다. 대상자·군 안에서 시료별 alpha를 먼저 평균하므로 여러 부위와 반복 시료가 많은 대상자가 더 큰 가중치를 갖지 않는다. 각 연구의 depth는 다르므로 연구 간 절대값 차이를 직접 검정하지 않는다. 3명 미만인 군은 violin 대신 점과 box로 표시한다.
+
+부위별 표는 별도 보조 통계로 제공한다. 각 군 ≥3명일 때 Wilcoxon 검정을 하며, 같은 대상자가 두 군에 있으면 완전한 쌍 ≥3명을 이용한 paired 검정만 한다. 부위 미상의 HSL–HSN 비교는 검정하지 않는다. BH는 연구 × 지수 × 비교 안의 부위별 검정을 묶는다. 이 부위별 검정의 별표를 전체 부위를 합친 포스터에 옮기지 않는다.
+
+```{r alpha-data}
+alpha_samples <- imap_dfr(phy_list, function(p, st) {
+  z <- rarefy_even_depth(p, sample.size = rarefy_depth[[st]], rngseed = 42, replace = FALSE, verbose = FALSE)
+  a <- estimate_richness(z, measures = c("Observed", "Shannon"))
+  a$sample_id <- sample_names(z)
+  as_tibble(a)
+}) %>% pivot_longer(c(Observed, Shannon), names_to = "index", values_to = "value") %>%
+  inner_join(sample_df, by = "sample_id")
+alpha_subject <- alpha_samples %>% group_by(study_id, site, display_group, subject_uid, index) %>%
+  summarise(value = mean(value), samples = n(), .groups = "drop")
+alpha_tests <- alpha_subject %>% group_by(study_id, site, index) %>% group_modify(function(d, key) {
+  gr <- intersect(names(group_colors), unique(as.character(d$display_group)))
+  if (length(gr) < 2) return(tibble())
+  map_dfr(combn(gr, 2, simplify = FALSE), function(g) {
+    a <- d[d$display_group == g[1], ]; b <- d[d$display_group == g[2], ]
+    common <- intersect(a$subject_uid, b$subject_uid)
+    paired <- length(common) > 0
+    reason <- "tested"
+    p <- NA_real_
+    if (all(c("HSL", "HSN") %in% g) && grepl("Unknown", key$site)) reason <- "unknown_site"
+    else if (paired && length(common) < 3) reason <- "fewer_than_3_pairs"
+    else if (!paired && min(nrow(a), nrow(b)) < 3) reason <- "fewer_than_3_subjects"
+    else if (paired) p <- wilcox.test(a$value[match(common, a$subject_uid)], b$value[match(common, b$subject_uid)], paired = TRUE, exact = FALSE)$p.value
+    else p <- wilcox.test(a$value, b$value, exact = FALSE)$p.value
+    tibble(comparison = paste(g, collapse = " vs "), n1 = nrow(a), n2 = nrow(b), n_pairs = length(common), paired = paired, p = p, status = reason)
+  })
+}) %>% ungroup() %>% group_by(study_id, index, comparison) %>% mutate(q = p.adjust(p, "BH")) %>% ungroup()
+knitr::kable(alpha_tests %>% mutate(across(c(p,q), fmt_p)))
+```
+
+```{r alpha-plots, fig.width=6.2, fig.height=4.3}
+alpha_poster <- alpha_samples %>% group_by(study_id, display_group, subject_uid, index) %>%
+  summarise(value = mean(value), .groups = "drop") %>%
+  mutate(study_id = factor(study_id, levels = rev(studies_keep))) %>%
+  group_by(study_id, display_group, index) %>% mutate(n_subjects = n()) %>% ungroup()
+# Explicit group offsets keep all layers aligned even if a group has too few subjects for a violin.
+poster_rows <- alpha_poster %>% distinct(study_id, display_group) %>%
+  arrange(study_id, display_group) %>% group_by(study_id) %>%
+  mutate(y = as.numeric(study_id) + (row_number() - (n() + 1) / 2) * 0.22) %>% ungroup()
+alpha_poster <- alpha_poster %>% left_join(poster_rows, by = c("study_id", "display_group"))
+poster_alpha <- ggplot(alpha_poster, aes(value, y, fill = display_group,
+                                       group = interaction(study_id, display_group))) +
+  geom_violin(data = alpha_poster %>% filter(n_subjects >= 3), orientation = "y",
+              width = 0.22, colour = NA, alpha = 0.75, scale = "width", trim = TRUE) +
+  geom_boxplot(orientation = "y", width = 0.075, outlier.shape = NA,
+                colour = "grey20", linewidth = 0.25, fill = "white") +
+  geom_point(data = alpha_poster %>% filter(n_subjects < 3), aes(colour = display_group),
+               size = 1.3, show.legend = FALSE) +
+  facet_wrap(~ index, scales = "free_x", nrow = 1) +
+  scale_fill_manual(values = group_colors) + scale_colour_manual(values = group_colors) +
+  scale_y_continuous(breaks = seq_along(studies_keep), labels = gsub("_", " ", rev(studies_keep)),
+                     expand = expansion(add = 0.4)) +
+  labs(x = NULL, y = NULL) + theme_pub(base_size = 10) +
+  theme(legend.position = "bottom", panel.spacing.x = unit(0.6, "lines"),
+        legend.margin = margin(0,0,0,0), legend.key.size = unit(0.3,"cm"))
+print(poster_alpha)
+save_plot(poster_alpha, "poster_alpha_violin_by_study", 6.2, 4.3)
+```
+
+## 4. Beta: 색은 군, 모양은 부위
+
+점은 대상자 × 부위 × 군의 평균 CLR이다. 서로 다른 부위·상태를 한 점으로 합치지 않는다. 같은 대상자의 점이 여러 개 있을 수 있으며, 타원은 시각적 분포 표시다. 타원은 모양별이 아닌 색별로 그리고, 대상자가 4명 이상인 색 군에만 표시한다.
+
+Beta의 색·타원·범례는 HC(청록)·HSN(연분홍)·HSL(자홍)을 구분한다. Hsu에는 HC·HSL만 존재한다. 연구별 및 통합 Beta 모두 같은 군 정의와 색을 사용한다. Hsu를 HSL로 확정한 군 변수를 사용하여 study 보정 모형과 보정 후 좌표·통계를 다시 계산한다. 보정 전 분석 대상은 동일하다.
+
+연구별 Aitchison은 각 연구의 전체 ASV를 사용한다. 통합 2×2 그림은 기존 04의 species union을 유지하며 Naik(V1–V3)과 다른 연구(V3–V4) 사이 species 대응의 한계가 있다. HSN과 부위 미상 시료까지 시각화에 포함한다. Study 보정은 군을 보존하고 연구 항만 빼며, 대상자당 총 가중치를 같게 한 선형모형으로 계산한다. 보정 후 그림과 검정은 탐색적 보조 결과다.
+
+```{r beta-functions}
+ordinate_matrix <- function(x, m) {
+  stopifnot(nrow(x) == nrow(m))
+  pc <- prcomp(x, center = TRUE, scale. = FALSE)
+  list(coords = m %>% mutate(Axis1 = pc$x[,1], Axis2 = pc$x[,2]),
+       pct = 100 * pc$sdev[1:2]^2 / sum(pc$sdev^2))
+}
+point_means <- function(x, m) {
+  key <- paste(m$subject_uid, m$site, m$display_group, sep = "::")
+  z <- mean_rows(x, key)
+  meta <- m %>% mutate(point_id = key,
+                       beta_group = factor(as.character(display_group), levels = names(group_colors))) %>%
+    distinct(point_id, .keep_all = TRUE)
+  meta <- meta[match(rownames(z), meta$point_id), ]
+  stopifnot(identical(rownames(z), meta$point_id))
+  list(x = z, meta = meta)
+}
+beta_panel <- function(ord, colour, colors, adjusted = FALSE, stats = NULL, show_site = TRUE) {
+  d <- ord$coords
+  ell <- d %>% group_by(.data[[colour]]) %>% filter(n_distinct(subject_uid) >= 4) %>% ungroup()
+  points <- if (show_site) geom_point(aes(shape = site), size = 1.275, alpha = 0.7, stroke = 0.3) else
+    geom_point(shape = 16, size = 1.275, alpha = 0.7, stroke = 0.3)
+  p <- ggplot(d, aes(Axis1, Axis2, colour = .data[[colour]])) +
+    stat_ellipse(data = ell, aes(group = .data[[colour]]), type = "norm", level = 0.95, linewidth = 0.375, show.legend = FALSE) +
+    points +
+    scale_colour_manual(values = colors, name = if (colour == "study_id") "Study" else "Group") +
+    scale_shape_manual(values = site_shapes, name = "Body site") +
+    labs(x = sprintf("%s1 (%.1f%%)", if (adjusted) "PC" else "PCoA", ord$pct[1]),
+         y = sprintf("%s2 (%.1f%%)", if (adjusted) "PC" else "PCoA", ord$pct[2])) +
+    guides(colour = guide_legend(order = if (colour == "study_id") 1 else 2,
+                                 ncol = 1, byrow = TRUE,
+                                 override.aes = list(shape = 16, size = 2, alpha = 1)),
+           shape = guide_legend(order = 3, ncol = 1, byrow = TRUE, override.aes = list(colour = "grey25", size = 1.8, alpha = 1))) +
+    theme_classic(base_size = 8, base_family = font_family) +
+    theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4),
+                       axis.line = element_blank(), axis.ticks = element_blank(), axis.text = element_blank(),
+          axis.ticks.length = unit(0, "pt"), axis.title = element_text(size = 7, colour = "black"),
+          axis.title.x = element_text(margin = margin(t = 1.5)),
+          axis.title.y = element_text(margin = margin(r = 1.5)),
+          plot.margin = margin(1.5, 2, 1.5, 2),
+          legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+          legend.position = "left", legend.key.size = unit(0.25, "cm"),
+          legend.text = element_text(size = 6.5, margin = margin(l = 1, r = 4)),
+          legend.box = "vertical", legend.box.just = "left", legend.spacing.y = unit(3, "pt"),
+          legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(2, "pt"))
+  if (!show_site) p <- p + guides(shape = "none")
+  if (adjusted) p <- p + annotate("text", x = -Inf, y = Inf, label = "Study-adjusted", hjust = -0.05, vjust = 1.4, fontface = "bold", family = font_family, size = 2.55)
+  if (!is.null(stats)) {
+    tab <- data.frame(` ` = stats$term, `R²` = sprintf("%.3f", stats$R2),
+                      `p-value` = fmt_p(stats$p), check.names = FALSE)
+    tg <- gridExtra::tableGrob(tab, rows = NULL, theme = gridExtra::ttheme_minimal(
+      base_size = 6.375, base_family = font_family, padding = grid::unit(c(2.125, 1.0625), "mm"),
+      core = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA)),
+      colhead = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA))))
+    # One translucent rectangle behind the complete table; text remains fully opaque.
+    tg <- gtable::gtable_add_grob(tg,
+      grid::rectGrob(gp = grid::gpar(fill = "white", col = NA, alpha = 0.5)),
+      t = 1, l = 1, b = nrow(tg), r = ncol(tg), z = -Inf, name = "statistics_background")
+    table_plot <- patchwork::wrap_elements(full = tg) &
+      theme(plot.background = element_rect(fill = NA, colour = NA), panel.background = element_rect(fill = NA, colour = NA))
+    p <- p + patchwork::inset_element(table_plot,
+      left = 0.02, bottom = 0.04, right = 0.98, top = 0.30,
+      align_to = "panel", clip = FALSE)
+  }
+  p
+}
+```
+
+```{r beta-study, fig.width=4.8, fig.height=3.4, dpi=300, results='asis'}
+beta_coordinates <- list()
+for (st in studies_keep) {
+  m <- sample_df %>% filter(study_id == st)
+  x <- otu_matrix(phy_list[[st]])[m$sample_id, , drop = FALSE]
+  z <- point_means(clr_counts(x), m)
+  ord <- ordinate_matrix(z$x, z$meta)
+  beta_coordinates[[st]] <- ord$coords
+  p <- beta_panel(ord, "beta_group", poster_group_colors)
+  cat("\n\n### ", gsub("_", " ", st), "\n\n", sep = "")
+  print(p)
+  save_plot(p, paste0("F_beta_aitchison_site_shapes_", st), 4.8, 3.4)
+}
+```
+
+### 통합 그림의 검정 단위
+
+통합 그림의 점과 검정 단위는 다르다. 왼쪽 위·아래 통계는 HSL 대 HC 부분집합을 대상자 평균으로 계산한 값이며, 그림의 HSL·HSN·HC 세 군 전체에 대한 검정이 아니다. 검정에서는 HSN을 제외하고 연구 안에서 두 군이 모두 있는 부위 범주를 사용한다. Hsu는 부위 미상 범주로 유지하므로 실제 해부학적 부위가 일치함을 뜻하지 않는다. Study 항은 자유 permutation, HS/HC 항은 연구 내 permutation을 각각 9,999회 수행한다.
+
+위 표는 보정 전 전체 CLR 거리, 아래 표는 그림에 사용한 동일한 study 보정량을 적용한 전체 CLR 거리로 계산한다. 2차원에 투영된 점 좌표만으로 검정하지 않는다. 보정 후 검정은 추정된 보정량을 고정한 탐색적 참고값이며 주 분석이나 연구 효과 제거의 독립적인 검증으로 해석하지 않는다. 같은 대상자·모형·permutation 설정을 유지하고, BH q는 보정 전·후 각각 Study·HS 두 검정을 묶어 표와 workbook에 제공한다.
+
+```{r beta-pooled-data}
+taxon_tables <- imap(phy_list, function(p, st) {
+  x <- otu_matrix(p)
+  colnames(x) <- as.character(tax_table(p)[colnames(x), "Species"])
+  stopifnot(!anyNA(colnames(x)), all(nzchar(colnames(x))))
+  t(rowsum(t(x), colnames(x)))
+})
+taxa_union <- sort(unique(unlist(lapply(taxon_tables, colnames))))
+pooled_counts <- matrix(0, nrow(sample_df), length(taxa_union), dimnames = list(sample_df$sample_id, taxa_union))
+for (x in taxon_tables) pooled_counts[rownames(x), colnames(x)] <- x
+stopifnot(all(rowSums(pooled_counts) == sample_df$reads))
+all_clr <- clr_counts(pooled_counts)
+z <- point_means(all_clr, sample_df)
+before <- ordinate_matrix(z$x, z$meta)
+model_meta <- z$meta %>% mutate(study_id = factor(study_id, levels = studies_keep), display_group = droplevels(display_group))
+design <- model.matrix(~ display_group, model_meta)
+batch <- model.matrix(~ study_id, model_meta, contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+X <- cbind(design, batch)
+weights <- 1 / as.numeric(table(model_meta$subject_uid)[model_meta$subject_uid])
+fit <- lm.wfit(X, z$x, w = weights)
+stopifnot(fit$rank == ncol(X), !anyNA(fit$coefficients))
+adjusted <- z$x - batch %*% fit$coefficients[colnames(batch), , drop = FALSE]
+after <- ordinate_matrix(adjusted, model_meta)
+primary <- sample_df %>% filter(group %in% c("HC", "HSL")) %>%
+  mutate(comparison_group = if_else(group == "HC", "HC", "HS")) %>%
+  group_by(study_id, site) %>% filter(n_distinct(comparison_group) == 2) %>% ungroup()
+sub_clr <- mean_rows(all_clr[primary$sample_id, , drop = FALSE], primary$subject_uid)
+sub_meta <- primary %>% distinct(subject_uid, study_id, comparison_group)
+sub_meta <- sub_meta[match(rownames(sub_clr), sub_meta$subject_uid),]
+stopifnot(!anyDuplicated(sub_meta$subject_uid), identical(rownames(sub_clr), sub_meta$subject_uid))
+d <- dist(sub_clr)
+set.seed(42)
+free <- adonis2(d ~ study_id + comparison_group, data = sub_meta, by = "margin", permutations = 9999)
+set.seed(42)
+blocked <- adonis2(d ~ study_id + comparison_group, data = sub_meta, by = "margin",
+                   permutations = permute::how(nperm = 9999, blocks = sub_meta$study_id))
+pooled_stats <- tibble(term = c("Study", "HS vs HC"), R2 = c(free["study_id","R2"], blocked["comparison_group","R2"]),
+                       p = c(free["study_id","Pr(>F)"], blocked["comparison_group","Pr(>F)"]),
+                       unit = "subject mean; HSL vs HC shared site-category subset (Hsu anatomy unknown)", subjects = nrow(sub_meta))
+pooled_stats$q <- p.adjust(pooled_stats$p, "BH")
+knitr::kable(pooled_stats)
+
+# Apply exactly the plotted study shift to the same subject-mean test subset.
+# The shift is constant within study, so subtracting it commutes with subject averaging.
+subject_batch <- model.matrix(~ study_id, sub_meta,
+                              contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+stopifnot(identical(colnames(subject_batch), colnames(batch)))
+sub_clr_adjusted <- sub_clr - subject_batch %*% fit$coefficients[colnames(batch), , drop = FALSE]
+stopifnot(identical(dimnames(sub_clr_adjusted), dimnames(sub_clr)), all(is.finite(sub_clr_adjusted)))
+d_adjusted <- dist(sub_clr_adjusted)
+set.seed(42)
+free_adjusted <- adonis2(d_adjusted ~ study_id + comparison_group, data = sub_meta,
+                          by = "margin", permutations = 9999)
+set.seed(42)
+blocked_adjusted <- adonis2(d_adjusted ~ study_id + comparison_group, data = sub_meta, by = "margin",
+                             permutations = permute::how(nperm = 9999, blocks = sub_meta$study_id))
+pooled_stats_adjusted <- tibble(term = c("Study", "HS vs HC"),
+  R2 = c(free_adjusted["study_id", "R2"], blocked_adjusted["comparison_group", "R2"]),
+  p = c(free_adjusted["study_id", "Pr(>F)"], blocked_adjusted["comparison_group", "Pr(>F)"]),
+  unit = "subject mean; same HSL vs HC subset; fitted study shift fixed; exploratory",
+  subjects = nrow(sub_meta))
+pooled_stats_adjusted$q <- p.adjust(pooled_stats_adjusted$p, "BH")
+knitr::kable(pooled_stats_adjusted)
+```
+
+```{r beta-pooled-plot, fig.width=4.9, fig.height=3.5, dpi=300}
+pooled_plot <- (beta_panel(before, "study_id", study_colors, stats = pooled_stats %>% mutate(term = c("Study", "HSL vs HC"))) +
+                 beta_panel(before, "beta_group", poster_group_colors)) /
+              (beta_panel(after, "study_id", study_colors, adjusted = TRUE,
+                          stats = pooled_stats_adjusted %>% mutate(term = c("Study", "HSL vs HC"))) +
+                 beta_panel(after, "beta_group", poster_group_colors, adjusted = TRUE)) +
+  plot_layout(guides = "collect") & theme(legend.position = "left", legend.box = "vertical", legend.box.just = "left",
+    legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+    legend.spacing.y = unit(3, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(4, "pt"))
+print(pooled_plot)
+save_plot(pooled_plot, "F_beta_pooled_aitchison_site_shapes", 4.9, 3.5)
+```
+
+### 포스터용 추가 그림: 부위 표시 생략
+
+위 통합 Beta와 같은 점·좌표·타원·통계를 사용하되 모든 점을 원으로 표시하고 Body site 범례만 생략한다. 부위나 시료를 분석에서 제외하거나 점을 다시 평균한 것이 아니다. 왼쪽 Study·Group 범례와 HSL·HSN·HC 세 군 색을 유지한다.
+
+포스터판과 위의 site shape판은 모두 4.9×3.5 in로 저장하고 HTML에서도 같은 폭으로 표시한다. 통합 PPT에서도 두 그림에 같은 배율을 적용한다. 범례의 글자·기호 크기는 유지하며, 위·아래 통계표 뒤에는 투명도 50%의 흰색 배경을 둔다.
+
+```{r beta-pooled-poster-no-site, fig.width=4.9, fig.height=3.5, dpi=300}
+pooled_poster_no_site <-
+  (beta_panel(before, "study_id", study_colors, stats = pooled_stats %>% mutate(term = c("Study", "HSL vs HC")), show_site = FALSE) +
+     beta_panel(before, "beta_group", poster_group_colors, show_site = FALSE)) /
+  (beta_panel(after, "study_id", study_colors, adjusted = TRUE,
+              stats = pooled_stats_adjusted %>% mutate(term = c("Study", "HSL vs HC")), show_site = FALSE) +
+     beta_panel(after, "beta_group", poster_group_colors, adjusted = TRUE, show_site = FALSE)) +
+  plot_layout(guides = "collect") & theme(legend.position = "left", legend.box = "vertical", legend.box.just = "left",
+    legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+    legend.spacing.y = unit(3, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(4, "pt"))
+print(pooled_poster_no_site)
+save_plot(pooled_poster_no_site, "poster_beta_pooled_aitchison_no_site", 4.9, 3.5)
+```
+
+## 5. Genus 조성: Nanopore 색상과 기존 포스터 배치
+
+원본 poster_taxa_group_mean의 12개 genus와 순서를 유지하고, 앞서 제시한 Nanopore 시안의 민트·청록·하늘색·보라·분홍 팔레트를 적용한다. 나머지는 옅은 회색 Other로 합쳐 표시한다. 이는 그림의 표시 방식이며 prevalence filtering이나 분석 대상 삭제가 아니다. 전체 genus 수치는 별도 TSV에 보존한다. 막대와 범례는 원본처럼 Actinobacteria·Firmicutes·Proteobacteria·Bacteroidetes·기타 문·Other 순서다. DB 접미사도 유지한다.
+
+모든 연구·군·부위를 포함한다. 먼저 연구별 시료 조성, 이어서 대상자 가중 평균을 표시한다. 연구별 평균 그림의 행은 부위이며 각 부위 안에서 HC·HSN·HSL(Hsu는 HC·HSL)을 구분한다. 마지막 가로 막대 요약은 원본 포스터와 같이 연구를 행으로 놓는다. 평균은 대상자 안에서 먼저 구하므로 시료가 많은 대상자가 더 큰 가중치를 갖지 않는다.
+
+```{r composition-data}
+genus_df <- imap_dfr(phy_list, function(p, st) {
+  x <- otu_matrix(p)
+  tax <- data.frame(tax_table(p), check.names = FALSE)
+  colnames(x) <- tax[colnames(x), "Genus"]
+  stopifnot(!anyNA(colnames(x)), all(nzchar(colnames(x))))
+  x <- t(rowsum(t(x), colnames(x)))
+  x <- x / rowSums(x)
+  as_tibble(x, rownames = "sample_id") %>% pivot_longer(-sample_id, names_to = "Genus", values_to = "abundance") %>%
+    filter(abundance > 0)
+}) %>% left_join(sample_df %>% select(sample_id, study_id, subject_uid, site, display_group), by = "sample_id")
+# Preserve the original taxon key and use the approved Nanopore-inspired colours.
+genus_colors <- c(Corynebacterium = "#00826C", Cutibacterium = "#9ECCC0",
+  Staphylococcus = "#00506B", Anaerococcus = "#007CAA", Finegoldia = "#78BAD7", Peptoniphilus_A = "#AFDEF6",
+  Sphingomonas_L_486704 = "#494999", Prevotella = "#A41A68", Bacteroides_H_857956 = "#CA4E97",
+  Porphyromonas_A = "#E895BF", Phocaeicola_A = "#F5D3E6", Bacteria_k = "#585756", Other = "#D9DDE0")
+stopifnot(all(setdiff(names(genus_colors), "Other") %in% genus_df$Genus))
+# Include structural zero abundance when averaging: denominator is all samples in each subject/site/group.
+denom <- sample_df %>% count(study_id, subject_uid, site, display_group, name = "n_samples")
+subject_genus <- genus_df %>% group_by(study_id, subject_uid, site, display_group, Genus) %>%
+  summarise(abundance = sum(abundance), .groups = "drop") %>%
+  left_join(denom, by = c("study_id", "subject_uid", "site", "display_group")) %>% mutate(abundance = abundance / n_samples)
+subjects_per_cell <- sample_df %>% distinct(study_id, subject_uid, site, display_group) %>%
+  count(study_id, site, display_group, name = "n_subjects")
+group_genus <- subject_genus %>% group_by(study_id, site, display_group, Genus) %>%
+  summarise(abundance = sum(abundance), .groups = "drop") %>%
+  left_join(subjects_per_cell, by = c("study_id", "site", "display_group")) %>% mutate(abundance = abundance / n_subjects)
+stopifnot(all(abs((group_genus %>% group_by(study_id, site, display_group) %>% summarise(total = sum(abundance), .groups = "drop"))$total - 1) < 1e-8))
+poster_den <- sample_df %>% count(study_id, subject_uid, display_group, name = "n_samples")
+poster_subject_genus <- genus_df %>% group_by(study_id, subject_uid, display_group, Genus) %>%
+  summarise(abundance = sum(abundance), .groups = "drop") %>%
+  left_join(poster_den, by = c("study_id", "subject_uid", "display_group")) %>% mutate(abundance = abundance / n_samples)
+poster_nsub <- sample_df %>% distinct(study_id, subject_uid, display_group) %>% count(study_id, display_group, name = "n_subjects")
+poster_means <- poster_subject_genus %>% group_by(study_id, display_group, Genus) %>%
+  summarise(abundance = sum(abundance), .groups = "drop") %>%
+  left_join(poster_nsub, by = c("study_id", "display_group")) %>% mutate(abundance = abundance / n_subjects)
+stopifnot(all(abs((poster_means %>% group_by(study_id, display_group) %>% summarise(total = sum(abundance), .groups = "drop"))$total - 1) < 1e-8))
+# Reverse factor levels so both horizontal stacks and their legend match the reference poster.
+poster_taxon <- function(x) factor(ifelse(x %in% names(genus_colors), x, "Other"), levels = rev(names(genus_colors)))
+sample_plot_df <- genus_df %>% mutate(Genus = poster_taxon(Genus)) %>%
+  group_by(sample_id, study_id, subject_uid, site, display_group, Genus) %>% summarise(abundance = sum(abundance), .groups = "drop")
+site_mean_plot_df <- group_genus %>% mutate(Genus = poster_taxon(Genus)) %>%
+  group_by(study_id, site, display_group, Genus) %>% summarise(abundance = sum(abundance), .groups = "drop")
+mean_plot_df <- poster_means %>% mutate(Genus = poster_taxon(Genus)) %>%
+  group_by(study_id, display_group, Genus) %>% summarise(abundance = sum(abundance), .groups = "drop")
+theme_taxa_poster <- function() {
+  theme_classic(base_size = 8, base_family = font_family) +
+    theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black", size = 7.2),
+          axis.line = element_line(linewidth = 0.4), axis.ticks = element_line(linewidth = 0.4),
+          strip.background = element_blank(), strip.text = element_text(face = "bold", size = 7.5),
+          legend.title = element_blank(), legend.key.size = unit(0.25, "cm"),
+          legend.text = element_text(face = "italic", size = 6.5), legend.position = "right",
+          plot.margin = margin(3, 3, 3, 3), strip.placement = "outside",
+          strip.text.y.left = element_text(angle = 0), panel.spacing.y = unit(0.15, "lines"))
+}
+```
+
+```{r composition-plots, fig.width=5.8, fig.height=3.5, dpi=300, results='asis'}
+for (st in studies_keep) {
+  d <- sample_plot_df %>% filter(study_id == st)
+  order <- sample_df %>% filter(study_id == st) %>% arrange(site, display_group, subject_uid, sample_id) %>%
+    group_by(site, display_group) %>% mutate(sample_order = row_number()) %>% ungroup() %>% select(sample_id, sample_order)
+  d <- d %>% left_join(order, by = "sample_id")
+  p <- ggplot(d, aes(sample_order, abundance, fill = Genus)) + geom_col(width = 1) +
+    facet_grid(site ~ display_group, scales = "free_x", drop = TRUE) +
+    scale_fill_manual(values = genus_colors, drop = FALSE) +
+    guides(fill = guide_legend(ncol = 1, reverse = TRUE)) +
+    scale_y_continuous(labels = scales::label_percent(), breaks = c(0, 0.5, 1), expand = expansion(mult = c(0,0.01))) +
+    labs(x = NULL, y = "Relative abundance") + theme_taxa_poster() +
+    theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(), panel.spacing.x = unit(0.3, "lines"),
+          panel.spacing.y = unit(0.8, "lines"))
+  cat("\n\n### ", gsub("_", " ", st), ": 시료별 조성\n\n", sep = "")
+  print(p)
+  save_plot(p, paste0("F_taxa_all_samples_", st), 5.8, max(2.8, 0.9 * n_distinct(d$site)))
+  means <- site_mean_plot_df %>% filter(study_id == st)
+  p <- ggplot(means, aes(abundance, forcats::fct_rev(display_group), fill = Genus)) +
+    geom_col(width = 0.85, colour = "white", linewidth = 0.1) +
+    facet_grid(site ~ ., scales = "free_y", space = "free_y", switch = "y") +
+    scale_fill_manual(values = genus_colors, drop = FALSE) +
+    scale_x_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.25), expand = expansion(mult = c(0,0.01))) +
+    guides(fill = guide_legend(ncol = 1, reverse = TRUE)) +
+    labs(x = "Mean relative abundance", y = NULL) + theme_taxa_poster() +
+    theme(axis.line.y = element_blank(), axis.ticks.y = element_blank())
+  cat("\n\n", gsub("_", " ", st), ": 부위별 대상자 가중 평균\n\n", sep = "")
+  print(p)
+  save_plot(p, paste0("F_taxa_all_group_means_", st), 4.8, max(2.8, 0.8 * n_distinct(d$site)))
+}
+```
+
+### 포스터 요약: 연구별 평균 조성
+
+```{r composition-poster, fig.width=3.9, fig.height=2.8, dpi=300}
+poster_taxa <- ggplot(mean_plot_df, aes(abundance, forcats::fct_rev(display_group), fill = Genus)) +
+  geom_col(width = 0.85, colour = "white", linewidth = 0.1) +
+  facet_grid(study_id ~ ., scales = "free_y", space = "free_y", switch = "y",
+             labeller = labeller(study_id = function(x) sub("_", "\n", x))) +
+  scale_fill_manual(values = genus_colors, drop = FALSE) +
+  scale_x_continuous(labels = scales::label_percent(), expand = expansion(mult = c(0, 0.01))) +
+  guides(fill = guide_legend(ncol = 1, reverse = TRUE)) +
+  labs(x = "Mean relative abundance", y = NULL) + theme_taxa_poster() +
+  theme(axis.line.y = element_blank(), axis.ticks.y = element_blank())
+print(poster_taxa)
+save_plot(poster_taxa, "poster_taxa_group_mean_by_study", 3.9, 2.8)
+# A compact shared key replaces the former multi-page all-genus colour keys.
+leg <- tibble(Genus = factor(names(genus_colors), levels = rev(names(genus_colors))), x = 1)
+legend_plot <- ggplot(leg, aes(x, Genus)) + geom_point(aes(colour = Genus), shape = 15, size = 3) +
+  geom_text(aes(label = Genus), hjust = 0, nudge_x = 0.08, family = font_family, fontface = "italic", size = 2.8) +
+  scale_colour_manual(values = genus_colors, guide = "none") +
+  coord_cartesian(xlim = c(0.95, 2.5), clip = "off") + theme_void(base_family = font_family)
+save_plot(legend_plot, "L_taxa_legend_shared_poster", 4, 3.5)
+```
+
+## 6. 결과 저장과 편집 안내
+
+각 그림은 PNG, PDF, 편집 가능한 PowerPoint로 저장했다. PPTX에는 DrawingML 점·선·막대·텍스트가 들어 있다. PowerPoint에서 필요하면 그룹을 해제해 개별 요소를 편집할 수 있다. 통합 PPTX는 그림별 한 슬라이드이며 각 그림의 개별 PPTX도 제공한다. Taxa 범례는 모든 조성 그림 오른쪽에 넣었고, 공통 범례 PPTX도 제공한다. 전체 genus 수치는 별도 TSV에서 확인할 수 있다. 원래 04 결과는 덮어쓰지 않는다.
+
+```{r save}
+main_names <- names(figure_registry)[!grepl("^L_", names(figure_registry))]
+legend_names <- names(figure_registry)[grepl("^L_", names(figure_registry))]
+for (kind in c("figures", "taxa_legends")) {
+  chosen <- if (kind == "figures") main_names else legend_names
+  deck <- new_deck(13.333, 9)
+  for (nm in chosen) {
+    f <- figure_registry[[nm]]
+    # The site-shape and no-site beta figures share the same canvas and scaling.
+    scale <- min(12.9 / f$width, 8.5 / f$height)
+    w <- f$width * scale; h <- f$height * scale
+    deck <- officer::add_slide(deck, layout = "Blank", master = "Office Theme")
+    # Copy the native DrawingML at its original canvas size, then scale the entire group.
+    # Re-drawing on a larger device would shrink fonts and points relative to the plot.
+    source_dir <- tempfile("poster_slide_")
+    dir.create(source_dir)
+    utils::unzip(file.path(out, "editable_pptx", paste0(nm, ".pptx")), files = "ppt/slides/slide1.xml", exdir = source_dir)
+    source_xml <- xml2::read_xml(file.path(source_dir, "ppt", "slides", "slide1.xml"))
+    stopifnot(length(xml2::xml_find_all(source_xml, ".//p:pic")) == 0)
+    drawing <- xml2::xml_find_first(source_xml, ".//p:spTree/p:grpSp")
+    transform <- xml2::xml_find_first(drawing, "p:grpSpPr/a:xfrm")
+    xml2::xml_set_attrs(xml2::xml_find_first(transform, "a:off"), c(x = sprintf("%.0f", (13.333 - w)/2 * 914400), y = sprintf("%.0f", (9 - h)/2 * 914400)))
+    xml2::xml_set_attrs(xml2::xml_find_first(transform, "a:ext"), c(cx = sprintf("%.0f", w * 914400), cy = sprintf("%.0f", h * 914400)))
+    # PowerPoint scales group geometry but leaves explicit text sizes and line widths unchanged.
+    for (node in xml2::xml_find_all(drawing, ".//a:rPr[@sz] | .//a:defRPr[@sz] | .//a:endParaRPr[@sz]"))
+      xml2::xml_set_attr(node, "sz", sprintf("%.0f", as.numeric(xml2::xml_attr(node, "sz")) * scale))
+    for (node in xml2::xml_find_all(drawing, ".//a:ln[@w]"))
+      xml2::xml_set_attr(node, "w", sprintf("%.0f", as.numeric(xml2::xml_attr(node, "w")) * scale))
+    xml2::xml_add_child(xml2::xml_find_first(deck$slide$get_slide(deck$cursor)$get(), "//p:spTree"), drawing)
+  }
+  print(deck, target = file.path(out, paste0("04_", kind, "_editable_", report_date, ".pptx")))
+}
+writexl::write_xlsx(list(sample_metadata = sample_df, inventory = inventory, depth_audit = depth_audit,
+                       alpha_subject = alpha_subject, alpha_poster = alpha_poster, alpha_tests = alpha_tests, beta_pooled = pooled_stats,
+                       beta_pooled_adjusted = pooled_stats_adjusted,
+                       beta_test_subjects = sub_meta, beta_plot_coordinates = bind_rows(beta_coordinates),
+                       pooled_before = before$coords, pooled_after = after$coords,
+                       ordination_axes = tibble(stage = rep(c("before", "after"), each = 2), axis = rep(1:2, 2), percent = c(before$pct, after$pct)),
+                       hsu_adjudication = hsu_adjudication,
+                       genus_colors = tibble(Genus = names(genus_colors), color = unname(genus_colors))),
+                    file.path(out, paste0("04_by_site_tables_", report_date, ".xlsx")))
+write.table(group_genus, file.path(out, "all_genus_subject_weighted_means.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+write.table(genus_df, file.path(out, "all_genus_sample_abundance.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+figure_index <- tibble(slide = seq_along(main_names), figure = main_names)
+knitr::kable(figure_index)
+write.table(figure_index, file.path(out, "editable_figure_index.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

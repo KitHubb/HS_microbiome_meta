@@ -12,3 +12,9 @@ tmp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Reproducible analysis caches and local authoring diagnostics
+result/**/cache/
+analysis/04_basic_analysis_by_site.html
+result/poster_final_20261130/
+push_to_github.bat
