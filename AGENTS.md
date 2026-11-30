@@ -34,7 +34,8 @@
 ├── result/
 │   ├── NN_목적/               # 해당 Rmd의 최종 결과만
 │   └── old/                   # 이전 결과 보관 (읽기 전용)
-└── docs/                      # 문헌 선별표, 메타데이터 사전, 회의 메모
+├── docs/                      # 문헌 선별표, 메타데이터 사전, 회의 메모
+└── data/metadata/             # 공개 보충자료에서 확인한 임상 메타데이터 후보·출처 점검표
 ```
 
 - 루트에 새 폴더를 만들지 않는다. 필요해 보이면 먼저 질문한다.
@@ -57,7 +58,7 @@
 | Pardo 2024 | – | – | – | 제외 | HC 없음 |
 | Lev-Tov 2026 | – | – | – | 제외 | HC 없음, 공개 데이터 구성 불일치(raw 97개) |
 
-- 최종 분석(04–06): Schneider 2020, Naik 2020, Lam 2021, McCarthy 2022, Hsu 2022의 5개 연구(2026-11-29 사용자 결정). 01–03은 처리된 8개 연구를 모두 다루고, 연구 선택은 04부터 `studies_keep`으로 적용한다.
+- 04와 05 one-stage는 Schneider 2020, Naik 2020, Lam 2021, McCarthy 2022, Hsu 2022의 5개 연구다. 05 two-stage·forest는 Lam을 제외한 4개 연구다. 실행 완료된 06 버전 2는 Schneider·Naik·McCarthy 3개 연구이며, 현재 06 Rmd는 사용자 후속 결정에 따라 Hsu를 추가한 4개 연구 코드 초안이다(미실행). 01–03은 처리된 8개 연구를 모두 다룬다.
 - 이전 통합(참고): 4개 연구, 226 시료 / 94명(HS 124, HC 102).
 - 문헌 tier: A = FASTQ와 메타데이터 보유, B = FASTQ는 있으나 메타데이터 불충분, C = FASTQ 비공개.
 - 선정 기준은 결과를 보고 바꾸지 않는다. 연구를 추가·제외할 때는 사유와 함께 아래 기록에 남기고 사용자 확인을 받는다.
@@ -214,12 +215,12 @@
 
 ### 06_machine_learning — 진단 신호의 연구 간 일반화
 
-- `SIAMCAT` Random forest, 입력은 05의 genus 통합 table(CLR 또는 relative abundance, 사용자 확인).
-- 검증 3가지: 연구 내 CV(80/20 반복), 연구 간 CSV(pairwise train → test), LOSO(하나 빼고 학습 → 빠진 연구 검증).
-- 대상자 단위로 train/test를 나눠 같은 대상자의 시료가 양쪽에 들어가지 않게 한다.
-- Feature 조합: microbiome만 / 임상 변수만 / 둘 다(임상 변수가 충분한 연구만). 최소 몇 개 genus가 필요한지 확인한다.
-- Lam 2021(n = 13)은 ML에서 뺀다(2026-11-30 사용자 결정).
-- 산출: AUROC 표와 Fig. 3. 결과는 "연구 간 일반화 가능성"으로 해석하고 진단 모델로 주장하지 않는다.
+- `SIAMCAT` Random forest, 입력은 05의 decontam genus 통합 count table. 실행 완료된 버전 2는 Schneider·Naik·McCarthy 3개 연구다. 현재 코드 초안은 Hsu를 더한 4개 연구이며 아직 실행하지 않았다. CLR을 주 결과, 상대조성을 민감도 분석으로 둔다.
+- 검증 3가지: 연구 내 대상자 단위 5-fold × 5회, 연구 간 CSV(pairwise train → test), LOSO(하나 빼고 학습 → 빠진 연구 검증). LOSO가 주 결과다.
+- 모델은 시료별로 학습한다. 같은 대상자의 시료는 학습·평가 양쪽에 들어가지 않으며, AUROC는 대상자별 예측 점수 평균으로 계산한다.
+- 실행 완료된 버전 2의 주 비교는 HS_case(HSL+HSU) vs HC(3개 연구), 별도 비교는 확정 HSL vs HC(Schneider·McCarthy)이며 후보 병변 라벨은 쓰지 않았다. 현재 4연구 코드 초안은 Naik·Hsu의 미검증 후보 라벨을 별도로 적용한다. 해당 결과를 검증된 HSL 분석으로 부르지 않는다.
+- 임상 변수 모델은 Naik·McCarthy의 대상자별 age·sex 연결이 없어 보류한다. 이번 결과는 미생물 단독 모델만 포함한다.
+- 산출: AUROC와 신뢰구간, 대상자별 예측·CV 분할표, Fig. 3. 결과는 "연구 간 일반화 가능성"으로 해석하고 진단 모델로 주장하지 않는다.
 
 ## 기록
 
@@ -262,7 +263,7 @@
 | Naik 2020 | 83 | 17 | 0 / 0 / 20 / 48 | NC 15 | 포함 |
 | Lam 2021 | 16 | 13 | 6 / 3 / 7 / 0 | – | 포함 |
 | McCarthy 2022 | 131 | 47 | 73 / 2 / 55 / 0 | NC 1 | 포함 |
-| Hsu 2022 | 43 | 29 | 0 / 0 / 10 / 33 | – | 포함 (baseline·follow-up 반복) |
+| Hsu 2022 | 43 | 29 | 0 / 0 / 10 / 33 | – | 포함 (반복 시료; 시료별 치료 시점 미확인) |
 | Ring 2017 | 92 | 54 | 30 / 29 / 24 / 0 | NC 9 | 01–03만 |
 | Guenin-Macé 2020 | 24 | 18 | 6 / 8 / 10 / 0 | – | 01–03만 (read 유지율 4%) |
 | Pardo 2024 | 97 | 33 | 92 / 0 / 0 / 0 | NC 3 | 01–03만 (HC 없음) |
@@ -326,3 +327,64 @@
 - 결과: genus core 46개 중 33개 q < 0.05(HS↑ 24, HC↑ 9), species core 60개 중 40개. one-stage vs two-stage Spearman ρ 0.992(genus), 방향 일치 46/46. 상위 HS↑ Peptoniphilus_A, Peptoniphilus_B, Porphyromonas_A, Finegoldia, Prevotella, Ezakiella / HC↑ Cutibacterium, Acinetobacter, Paracoccus, Neisseria, Streptococcus. 이전 4개 연구 결과와 방향이 같다.
 - 06 입력 `result/05_meta_analysis/genus_merged_decontam.rds`(counts = 전체 genus × 시료, species_counts, metadata, core, input_source)를 저장했다.
 - 메타데이터: 공개 sample 메타데이터의 `age`, `sex`는 5개 연구 모두 값이 없다(열만 있음). BMI·smoking·Hurley도 없다. 임상 변수 ML은 논문 보충자료에서 대상자 단위 값을 구하지 않으면 할 수 없다.
+
+### 2026-11-30 — 공개 보충자료 임상 메타데이터 재점검
+
+- 05의 원래 sample 메타데이터에서 `age`, `sex`가 비어 있다는 사실은 그대로다. 별도로 논문 보충자료·저자 학위논문·대표 SRA/ENA BioSample을 조사했다. 조사 근거와 ID 대조 상태는 `data/metadata/clinical_metadata_source_audit_20261130.md`, 대상자별 후보값은 `data/metadata/clinical_metadata_candidates_20261130.tsv`에 저장했다(`docs/`에도 동일본 보존).
+- Schneider 2020 보충 Table S1: HC 10명과 HS 11명, 총 21명의 나이·성별을 Normal 1–10 ↔ `N001`–`N010`, HS 1–11 ↔ `HS001`–`HS011`로 대조했다. HS Hurley도 있다. BMI는 없다.
+- Lam 2021 저자 학위논문 Supplementary Table S1: 피부 swab 대상자 13명 전원의 나이·성별·BMI·흡연, HS 6명의 Hurley를 로컬 `subject_id`와 대조했다. 06에서는 사용자 결정에 따라 Lam을 제외한다.
+- Naik 2020 보충 Table 1: HS 12명과 HC 5명의 나이·성별·Hurley가 있으나 논문 HS1–HS12와 로컬 `HS0003`–`HS0014`의 crosswalk가 없다. 번호에 2를 더해 임의로 붙이지 않는다. HC `HV1`–`HV5` ↔ `HV0001`–`HV0005`도 추가 확인 전에는 후보표에 넣지 않았다.
+- Hsu 2022 보충 Table S1에는 로컬 ID와 일치하는 HS 19명의 Hurley·HS-PGA·치료 정보가 있다. 나이·성별·BMI·흡연은 본문 Table 1의 군별 요약만 확인했다. McCarthy 2022도 검토한 공개자료에서는 개별 age/sex/BMI를 찾지 못했다. 군 평균을 개별 대상자에게 배정하지 않는다.
+- 현재 **확실히 대응된 age/sex 후보는 Schneider 21명 + Lam 13명 = 34명**이다. 후보 TSV를 기존 phyloseq RDS나 05/06 입력에 아직 병합하지 않았다. Lam을 제외하는 06의 연구 간 임상 변수 모델에는 현재 Schneider 21명만 남으므로, Naik crosswalk나 다른 연구의 개별값을 확보하기 전에는 임상 변수만/임상+미생물 CSV·LOSO를 실행하지 않는다. 미생물 단독 분석과는 분리한다.
+- 2026-11-30 추가: NCBI에서 5개 BioProject의 **원본** `SraRunInfo.csv`와 전체 BioSample XML을 `data/metadata/`에 받았다. RunInfo/BioSample 행은 Schneider 133/133, Naik 83/83, Lam 53/53, McCarthy 263/263, Hsu 43/43. 5개 RunInfo의 `Sex`·`Subject_ID` 열은 모두 비어 있지만, Lam BioSample XML 53개에는 `age`·`gender`·신장·체중·Hurley가 있다. Schneider·Naik·McCarthy·Hsu의 전체 BioSample XML에는 age/sex 속성이 없다. Naik XML에도 논문 HS1–HS12 ↔ 시퀀싱 HS0003–HS0014 crosswalk는 없다. 자세한 원본 파일명과 확인 범위는 `data/metadata/clinical_metadata_source_audit_20261130.md` 참조.
+- Naik 논문 Fig. 1a의 부위·상태별 시료 조성 막대와 보충 Fig. 1의 Hurley별 점에는 개별 대상자 ID가 없다. 우리 05 입력의 Naik 시료 조성은 논문과 군 수준 방향(Cutibacterium HC↑, 혐기균 HS↑)이 대체로 같지만, HS 시료는 모두 HSU이고 처리 파이프라인도 다르다. 따라서 조성 패턴만으로 논문 HS1–HS12와 로컬 `HS0003`–`HS0014`를 일대일 매칭하지 않는다. 비교 내용은 `data/metadata/clinical_metadata_source_audit_20261130.md`에 기록했다.
+- 사용자 요청에 따라 Naik Fig. 1a 막대 68개를 수치화하여 우리 68개 시료와 부위·군 내 1:1 최근접 조성 매칭을 수행했다. **그림 막대 ↔ 로컬 시퀀싱 ID 후보**는 `data/metadata/naik_figure_bar_matches_20261130.tsv`에 있다(68개 중 60개는 독립 최근접과 일치). 네 부위에서 일관된 로컬 HS 표시 순서가 복원되지만, 논문 막대에는 임상표 `HS1`–`HS12` ID가 없고 HV 막대 순서도 숫자순이 아니다. 이 막대 매칭으로 나이·성별·Hurley를 병합하지 않으며 기존 Naik HSU를 변경하지 않는다.
+- 2026-11-30 추가: 위 68개 대응 후보의 그림 상태를 `HC` 20, `HSL` 27, `HSN` 21로 읽은 **미검증 시료별 후보표**를 `data/metadata/naik_figure_status_candidates_20261130.tsv`에 분리 저장했다. `predicted_group`은 그림 막대와 시퀀싱 시료의 조성 유사성에서 추정한 값이므로 원본 01 메타데이터·02/03 phyloseq·05/06 입력의 Naik `HSU`를 덮어쓰지 않는다. 보충 Table 1의 `HS1`–`HS12`와도 연결되지 않아 age/sex/Hurley는 여전히 병합 불가다.
+- 2026-11-30 ENA 확인: McCarthy 원 등록 프로젝트 [`PRJEB43835`](https://www.ebi.ac.uk/ena/browser/api/xml/PRJEB43835)와 직접 sample XML [`SAMEA8426447`](https://www.ebi.ac.uk/ena/browser/api/xml/SAMEA8426447)을 열고 원본을 `data/metadata/PRJEB43835_McCarthy_2022_ENA_SAMPLE_SAMEA8426447.xml`에 저장했다. 이 sample의 ENA 속성에는 나이·성별·BMI가 없다. NCBI에서 받은 동일 프로젝트의 전체 BioSample 263개 XML에도 해당 속성은 없다. 다만 ENA 전체 263개 sample XML을 별도로 일괄 내려받아 대조한 것은 아니므로, ENA 자체의 완전한 독립 검증으로 표현하지 않는다.
+
+### 2026-11-30 — 05 설정 확정과 미룬 작업
+
+- 05는 1차 실행 구성(`analysis/05_meta_analysis.Rmd`)을 그대로 쓴다. pilot(`result/old/four_study_combined`) 설정으로 되돌리지 않는다.
+- Species: **보조 결과로 유지**(사용자 결정). 주 결과는 genus이고, species 표·그림은 보조로만 보고한다. 4절의 "V1–V3와 V3–V4는 genus 수준에서만 비교" 규칙의 예외이며, 해석할 때 Naik(V1–V3)의 species 이름은 연구 간 대응이 불안정함을 명시한다.
+- CLR: **전체 taxon으로 계산한 뒤 core만 검정**하는 현재 방식을 유지한다(인계 메모의 남은 결정 5번 확정). core만으로 CLR(pilot 방식) 민감도 분석은 하지 않는다.
+- 입력: **decontam 버전만** 쓴다(Schneider·Naik·McCarthy = 03 prevalence 0.5, Lam·Hsu = 02). 6절의 raw–decontam 병행 보고는 05에서 하지 않기로 했다(사용자 결정). 결과에 "모든 연구 decontam 완료"라고 쓰지 않는다.
+- 미룬 작업(시간 부족, 나중에 진행): ① DA 도구 비교 — MaAsLin3, ANCOM-BC2(필요하면 ALDEx2)를 주 모형과 방향·유의 일치로 비교 ② 나이·성별 민감도 분석 — 보충자료에서 대응된 Schneider 21명 + Lam 13명으로 HS 효과 유지 확인 ③ MMUPHin 보정 전후 비교 ④ alpha 다양성 통합(04 rarefy depth 확정 후).
+- 05 그림 설정(2026-11-30 사용자 결정, 05 Rmd 7절): forest·히트맵 표시 taxon은 one-stage 효과 크기 기준 HS↑ 10 + HC↑ 10(유의하지 않아도 순위에 들면 포함), 위아래는 two-stage 통합 효과 순. Forest 마름모 = two-stage 통합값, 별표 = one-stage q. I² ≥ 50%는 라벨에 `†`. 그림 라벨에서 GG2 숫자 접미사만 지움(겹치면 유지). 히트맵은 Lam 제외 4개 연구 + Pooled(two-stage) 열, 칸에 CLR 차이 숫자, Pooled 칸에 one-stage q 별표. Species forest도 같은 규칙(보조). 크기: 논문 forest 6×6.9, 히트맵 4.5×6.9 in / 포스터(`result/05_meta_analysis/for_poster/`) forest 3.4×3.9, 히트맵 3.2×3.9 in. 이전 그림 `S_forest_species_q005.*`는 옛 규칙의 잔여 파일이다. 그림은 Claude 작업 환경(R 4.3, speedyseq 대신 phyloseq::tax_glom, Liberation Sans)에서 그렸으므로 연구실 PC에서 다시 렌더링하면 Arial로 덮어써진다.
+- 2026-11-30 수정: 연구별 효과 히트맵을 **시료 조성 히트맵**으로 바꾸고 forest 오른쪽에 붙였다(`F_forest_composition_genus` 11×7 in, 포스터 `poster_forest_composition_genus` 6.6×3.9 in). 행은 forest와 같은 genus 20개·같은 순서, 열은 Lam 제외 4개 연구의 시료 각각, 색은 시료별 CLR의 genus별 z-score(±2.5에서 자름). HC | HS 블록 안에서 Euclidean·Ward.D2 군집화로 정렬(표시용), 위에 연구·원래 군(HC/HSL/HSU) annotation. 성별·BMI annotation은 넣지 않는다. 이전 산출물 `F_heatmap_genus_study_effect.*`, `poster_forest_genus.*`, `poster_heatmap_genus_study_effect.*`는 옛 설정의 잔여 파일이다.
+- 2026-11-30 수정: forest 색을 PCoA 그룹 색으로 바꿨다. one-stage q < 0.05이면 방향에 따라 HS↑ `#CC3311`, HC↑ `#4477AA`, 그 외 회색. 연구는 점 모양(● Schneider, ▲ Naik, ■ McCarthy, × Hsu)으로 구분한다. 통합 마름모는 같은 색 + 검은 테두리.
+
+### 2026-11-30 — 06_machine_learning 버전 2 실행
+
+- 사용자 결정: Schneider·Naik·McCarthy 3개 연구만, 05의 `genus_merged_decontam.rds` 사용. Lam·Hsu는 학습과 평가 모두 제외한다. 세 연구 모두 03 prevalence threshold 0.5를 거친 시료다. 임상 변수 모델은 보류한다.
+- HS_case(HSL+HSU) vs HC가 주 비교, Schneider·McCarthy의 확정 HSL vs HC가 별도 비교다. Naik 그림 기반 추정 병변 라벨은 쓰지 않는다. 05 입력의 true swab·read ≥1,000·연구 내 두 군 공통 부위 기준을 유지한다(3연구 213시료/81명).
+- `SIAMCAT` RF: 학습 fold의 연구별 prevalence ≥10%·total reads ≥10인 genus만 선택하고 선택 genus의 상대조성에 `1e-6`을 더해 CLR(주 결과); 변환하지 않은 상대조성은 민감도 분석. RF는 500 trees, `mtry=floor(sqrt(n_genera))`로 고정한다. 기본 내부 하이퍼파라미터 탐색은 작은 학습 세트에서 AUROC 오류가 나서 사용하지 않았다.
+- **최종 사용자 결정은 모든 연구를 시료별로 학습**하는 것이다. SIAMCAT 내부 3-fold와 연구 내 5-fold × 5회는 `subject_uid`로 묶고, 같은 대상자의 시료가 양쪽에 들어가지 않게 한다. 평가에서는 시료 예측을 대상자 안에서 평균한 후 AUROC를 계산한다. Naik의 HC는 5명이라 Naik 내부 CV와 Naik 단독 학습 CSV는 탐색 결과로 표시한다.
+- 연구 간 CSV는 방향 있는 모든 쌍, LOSO는 나머지 두 연구로 학습한다(주 결과). 05 부위 범위가 주 분석이고 세 연구 공통 Axilla·Groin만 사용한 CSV·LOSO가 부위 민감도 분석이다. 외부 AUROC는 대상자 층화 bootstrap 2,000회 95% CI를 함께 보고한다. 완벽한 순위 분리에서 CI `[1,1]`은 불확실성이 없다는 뜻이 아니다.
+- R 4.5.2와 `RSTUDIO_PANDOC`으로 렌더링 완료(첫 전체 실행 약 207초, 캐시 재렌더 약 47초). 산출물: `result/06_machine_learning/06_machine_learning_v2_20261130.html`, 같은 접두어의 xlsx, `06_AUROC_matrix_v2_20261130.png/.pdf`. 사용자가 이전에 요청한 재적합 방지용 예측 캐시는 `result/06_machine_learning/cache/`에 입력·모형·분할 해시별로 저장했다. workbook에는 대상자별 예측과 CV 분할표를 포함한다.
+- 주 분석 CLR LOSO AUROC(95% CI): McCarthy 0.825(0.686–0.941), Naik 0.917(0.750–1.000), Schneider 0.973(0.891–1.000). Naik 내부 CV 중앙값은 CLR 0.333(5회 범위 0.250–0.617), 상대조성 0.583(0.550–0.667)으로 외부 LOSO와 크게 다르다. 이 불일치를 숨기지 않고, 외부 AUROC가 높아도 Naik 단독 학습의 안정성이 증명된 것으로 해석하지 않는다.
+- 최종 workbook 9개 sheet와 HTML 내 그림을 확인했고, 저장된 대상자 예측에서 모든 CSV·LOSO AUROC를 재계산해 일치함을 검증했다. CV 분할표는 각 대상자가 반복마다 평가 fold 하나에만 있고 각 fold에 HC·HS가 모두 있음을 확인했다.
+
+### 2026-11-30 — 06 코드 점검 후 수정 (Claude, 실행 안 함)
+
+- 예외 승인(사용자): 06의 `save` chunk는 확인 스위치 없이 실행해도 된다. `result/06_machine_learning/cache/`의 모형별 예측 `.rds`는 8절 "중간 객체 저장 금지"의 예외로 둔다.
+- CLR pseudocount를 `1e-6`(선택 genus 상대조성)에서 **0.5(전체 genus count, 05와 같음)**로 바꿨다. 시료별로 전체 genus CLR을 계산한 뒤 학습 자료에서 고른 genus만 쓰고, SIAMCAT 정규화는 `pass`. 시료 안 계산이라 평가 자료 정보가 섞이지 않는다. 05는 이미 count + 0.5·전체 taxon CLR이므로 바꾸지 않는다. 이 변경으로 cache 해시가 바뀌어 다음 렌더링에서 전부 재적합된다. 이전 v2 결과(`06_machine_learning_v2_20261130.*`)는 1e-6 기준이다.
+- AUROC 그림을 `plot_style.R`(`theme_pub`, `save_figure`, 그룹 색 HC 파랑–HS 빨강, 중앙 0.5)로 바꾸고, 패널 이름을 05 forest와 같은 "HS vs HC", "HSL vs HC"로 표시한다. Naik 단독 학습·Naik 연구 내 CV 칸은 `†`(탐색).
+- 미확인: SIAMCAT `siamcat()`에 음수(CLR) feature를 넣을 때 경고가 나는지 첫 렌더링에서 확인한다. 수정 전 Rmd는 `analysis/06_machine_learning.Rmd.bak_20261130_0900`.
+
+### 2026-11-30 — GPT 작업 인계 및 Naik 라벨 설명 정정
+
+- 내가 실행·검증한 06 버전 2의 기준은 **선택 genus의 시료별 상대조성 + 1e-6 CLR**이다. `analysis/06_machine_learning.Rmd.bak_20261130_0900`에 그 실행 당시 코드가 남아 있다. `result/06_machine_learning/06_machine_learning_v2_20261130.html/.xlsx`와 `06_AUROC_matrix_v2_20261130.png/.pdf`도 이 기준의 결과다. Schneider·Naik·McCarthy 3개 연구를 시료별로 학습하고 대상자 단위로 분할·평가했다. workbook의 대상자 예측·CV 분할과 모든 CSV·LOSO AUROC를 다시 대조했고 HTML 그림도 확인했다.
+- 내 결과 설명에서 Naik 병변·비병변 **후보표의 존재를 빠뜨려** 혼동을 줬다. 후보는 `data/metadata/naik_figure_status_candidates_20261130.tsv`에 68시료(HC 20, HSL 추정 27, HSN 추정 21)로 있다. 모든 행은 `unverified_candidate`이며, 논문 Fig. 1a의 조성 막대를 우리 시료 조성과 맞춘 추정값이다. 원본에서 검증된 시료별 병변 메타데이터를 확보했다는 뜻이 아니다.
+- Naik의 05/06 입력은 여전히 HS 48시료를 `HSU`로 둔다. 따라서 내가 보고한 Naik LOSO AUROC 0.917은 **병변 HSL vs HC가 아니라 병변 여부 미확인 HS_case vs HC**다. 확정 HSL vs HC 분석은 Schneider·McCarthy만 포함한다. Naik 후보 라벨을 같은 미생물 조성의 분류 정답으로 쓰면 순환성이 생기므로, 독립적인 시료-ID 대응 근거 없이 주 분석 라벨로 바꾸지 않는다.
+- **현재 작업 파일과 실행 결과를 구분할 것.** 내가 렌더한 후 Claude가 `analysis/06_machine_learning.Rmd`를 전체 genus count + 0.5 CLR 및 새 그림 스타일로 수정했다(바로 위 절). 현재 Rmd의 수정 시각이 v2 HTML보다 늦고 이 수정본은 아직 렌더링되지 않았다. 기존 v2 AUROC를 현재 Rmd 설정의 결과로 인용하지 않는다. 이후 실행 시 기존 v2 파일을 덮어쓰지 않는 새 결과 이름을 쓰고, 음수 CLR 입력·캐시 재적합·예측값과 AUROC 일치·HTML 그림을 다시 검증한다.
+- 이번 인계 요청에서는 AGENTS.md 기록만 추가했다. 현재 06 Rmd나 결과 파일을 수정·재실행하지 않았다.
+- 2026-11-30 사용자 결정(06): **Naik·Hsu에 후보 병변 라벨을 쓴다.** Naik은 `data/metadata/naik_figure_status_candidates_20261130.tsv`(HSL 27·HSN 21, 그림 조성 대조 추정), Hsu는 새로 만든 `data/metadata/hsu_status_candidates_20261130.tsv`(논문이 연구 단위로 "HS 병변 swab"이라고 적은 것을 근거로 HSU 33시료 → HSL 후보; 시점 포함). 둘 다 `unverified_candidate`, 원래 군은 `group_original`로 보존하고 01–05 메타데이터는 바꾸지 않는다. 06 스위치 `use_candidate_labels = TRUE`, `hsu_baseline_only = TRUE`(Hsu HS는 치료 전 baseline 17시료만). 추정 HSN은 HS_case 정의상 06에서 뺀다. Hsu를 06에 다시 넣어 4개 연구(Lam만 제외)로 하고, Hsu는 부위 NR이라 Axilla·Groin 민감도(`studies_common`)에서는 뺀다. 비교 A = 후보 포함 HSL vs HC(4개 연구), 비교 B = 확정 HSL(Schneider·McCarthy) vs HC. Naik 후보 라벨은 조성으로 붙였으므로 분류 성능이 부풀 수 있다(순환)는 한계를 결과에 적는다. 코드만 수정, 실행 전.
+- 2026-11-30 Hsu 포함 범위 재확인: 05 실행 결과에는 Hsu가 들어 있다(one-stage 5연구, two-stage·forest 4연구; Hsu 10 HC·33 HSU 시료). 06 버전 2 결과에서만 Hsu를 제외했고, 최신 06 코드 초안은 Hsu를 다시 포함하되 미실행이다. Hsu 2021 JID 학회 초록은 HS **병변**과 건강인 정상 피부를 채취하고 치료 전후를 비교했다고 기술한다. 하지만 공개된 43개 SRA RunInfo/BioSample에는 `HS` 17개, `T.HS` 7개, `F.HS` 9개가 각각 어느 치료 시점인지 명시한 시료별 대응표가 없다. 06 후보표의 `baseline` 및 `followup_*_unknown`은 접두어로 추정한 미검증 값이다. 특히 `T`·`F`의 뜻과 정확한 시점은 확정하지 않는다. 시료별 HS 비병변(HSN) 표시도 확인되지 않았다. 따라서 Hsu의 시점이나 HSL 후보를 검증된 시료별 메타데이터로 설명하지 않는다.
+
+### 2026-11-30 — 05·06 주 비교를 병변 vs 대조군으로 변경 (사용자 결정)
+
+- 05·06 주 비교: **HSL vs HC**. HSN·HSU는 쓰지 않는다. **Hsu 2022는 05·06에서 제외**(병변 여부 시료별 미확인). 앞 기록의 Hsu 후보표(`hsu_status_candidates_20261130.tsv`)와 06 Hsu 추가는 폐기한다.
+- **Naik 병변 라벨은 후보표(`naik_figure_status_candidates_20261130.tsv`)를 주 분석에 쓴다.** 05 import에서 적용하고 `group_original`·`label_source`를 06 입력 RDS에 함께 저장한다. 그림에서는 후보 라벨을 따로 구분하지 않는다(사용자 결정). 라벨이 조성 유사성에서 나왔다는 순환 한계는 본문에 적는다.
+- 05: 4개 연구(Schneider·Naik·Lam·McCarthy) one-stage, Lam 제외 3개 연구 two-stage·forest·core. 미리보기(Claude 환경): genus core 47개 중 27개 q < 0.05(HSL↑ 22, HC↑ 5), species core 72개 중 35개. one- vs two-stage ρ 0.992(genus), 방향 일치 47/47. Species forest + 조성 히트맵(`S_forest_composition_species`, 11.5×7 in) 추가.
+- 06: Schneider·Naik·McCarthy. 비교 `HSL_vs_HC`(주, Naik 후보 포함)와 `HSL_confirmed_vs_HC`(Schneider·McCarthy만, 민감도). 06은 새 05 RDS(`group_original`, `label_source` 열 필요)가 있어야 돌아간다 → **05를 먼저 다시 렌더링**한 뒤 06을 렌더링한다. 06 코드만 수정, 실행 전.
+- **다음 할 일(05 그림, 사용자 요청 2026-11-30)**: forest·조성 히트맵에서 유의하지 않은 taxon(one-stage q ≥ 0.05, 회색)은 표시하지 않는다. 표시 taxon은 HSL↑ 10 + HC↑ 10 대신 **효과 크기 기준 top 20**(유의한 것 중 |one-stage 효과| 상위 20개)으로 바꾼다. genus·species, 논문용·포스터용 모두 적용. 아직 코드 미수정.

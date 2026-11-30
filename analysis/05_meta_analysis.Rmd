@@ -9,13 +9,15 @@ output:
 
 ## 1. 범위와 결정 (2026-11-30)
 
-- HS(HSL + HSU) vs HC의 taxon 차이가 연구 간에 재현되는지 본다.
-- 입력은 **decontam 버전만** 쓴다. NC가 있는 Schneider·Naik·McCarthy는 03의 prevalence 0.5 결과, NC가 없는 Lam·Hsu는 02 객체 그대로다. 따라서 "모든 연구 decontam 완료"라고 쓰지 않는다.
+- **주 비교: 병변(HSL) vs 건강 대조군(HC)** (2026-11-30 사용자 결정). HSN과 병변 미상(HSU)은 주 비교에 넣지 않는다.
+- Hsu 2022는 병변 여부가 시료별로 확인되지 않아 05에서 뺀다(2026-11-30 사용자 결정). 분석 연구는 Schneider, Naik, Lam, McCarthy의 4개다.
+- **Naik 병변 라벨은 미검증 후보**다(`data/metadata/naik_figure_status_candidates_20261130.tsv`: 논문 Fig. 1a 막대와 우리 시료 조성을 맞춰 추정, HSL 27·HSN 21·HC 20시료). 사용자 결정으로 주 분석에 쓴다. 원래 군은 `group_original`, 출처는 `label_source`에 남긴다. 라벨을 조성 유사성으로 붙였으므로 Naik의 HSL–HC 차이는 과대 추정될 수 있다.
+- 입력은 **decontam 버전만** 쓴다. NC가 있는 Schneider·Naik·McCarthy는 03의 prevalence 0.5 결과, NC가 없는 Lam은 02 객체 그대로다. 따라서 "모든 연구 decontam 완료"라고 쓰지 않는다.
 - ASV는 연구 간에 합치지 않는다(Naik은 V1–V3, 나머지는 V3–V4). 연구별로 **species**로 묶은 뒤 species 이름으로 합친다. 검정은 species와 genus(합친 species를 genus로 더한 것) 두 수준에서 한다.
 - CLR은 각 수준의 **전체 taxon**으로 계산하고, 검정은 core taxon만 한다.
-- Core: Lam을 뺀 4개 연구 **모두에서** prevalence ≥ 10%이고 total ≥ 10인 taxon.
-- 주 분석(one-stage): 5개 연구 시료 전체로 `CLR ~ group + study + body_site + (1 | subject)`, BH.
-- 민감도 분석(two-stage): Lam을 뺀 4개 연구별 효과를 `metafor` random-effects로 합친다. forest plot은 이 4개 연구와 통합값이다.
+- Core: Lam을 뺀 3개 연구(Schneider·Naik·McCarthy) **모두에서** prevalence ≥ 10%이고 total ≥ 10인 taxon.
+- 주 분석(one-stage): 4개 연구 시료 전체로 `CLR ~ group + study + body_site + (1 | subject)`, BH.
+- 민감도 분석(two-stage): Lam을 뺀 3개 연구별 효과를 `metafor` random-effects로 합친다. forest plot은 이 3개 연구와 통합값이다.
 - 견고성: 연구 하나씩 뺀 one-stage(leave-one-study-out).
 - 이전 결과: `result/old/four_study_combined/`(genus core4 17개 중 13개 FDR < 0.05).
 
@@ -49,9 +51,9 @@ source(file.path(project_root, "analysis", "Rscript", "plot_style.R"))
 out <- file.path(project_root, "result", "05_meta_analysis")
 set.seed(42)
 
-studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022", "Hsu_2022")
+studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022")   # Hsu 제외 (2026-11-30)
 studies_forest <- setdiff(studies_keep, "Lam_2021")   # core 기준·two-stage·forest plot (2026-11-30 사용자 결정)
-hs_case_groups <- c("HSL", "HSU")
+hs_case_groups <- "HSL"   # 주 비교: 병변 vs HC
 sampling_method_pattern <- "swab"   # 대소문자 무시. Hsu는 "skin swab"
 min_reads <- 1000
 min_prevalence <- 0.10
@@ -90,23 +92,36 @@ sample_meta <- purrr::imap_dfr(phy_list, ~ data.frame(phyloseq::sample_data(.x),
   tibble::rownames_to_column("sample_id") %>%
   dplyr::mutate(reads = phyloseq::sample_sums(.x)[sample_id]))
 
-# 1차 비교 시료: HS vs HC, 각 연구 안에서 두 군에 모두 있는 부위만
+# Naik 병변 후보 라벨(미검증) 적용. 원래 군은 group_original
+candidate_labels <- utils::read.delim(
+  file.path(project_root, "data", "metadata", "naik_figure_status_candidates_20261130.tsv"),
+  check.names = FALSE) %>%
+  dplyr::select(sample_uid, predicted_group)
+stopifnot(all(candidate_labels$sample_uid %in% sample_meta$sample_uid))
+sample_meta <- sample_meta %>%
+  dplyr::left_join(candidate_labels, by = "sample_uid") %>%
+  dplyr::mutate(group_original = group,
+                label_source = dplyr::if_else(is.na(predicted_group), "metadata", "unverified_candidate"),
+                group = dplyr::coalesce(predicted_group, group)) %>%
+  dplyr::select(-predicted_group)
+
+# 1차 비교 시료: HSL vs HC, 각 연구 안에서 두 군에 모두 있는 부위만
 primary_meta <- sample_meta %>%
-  dplyr::mutate(model_group = dplyr::case_when(group == "HC" ~ "HC", group %in% hs_case_groups ~ "HS")) %>%
+  dplyr::mutate(model_group = dplyr::case_when(group == "HC" ~ "HC", group %in% hs_case_groups ~ "HSL")) %>%
   dplyr::filter(!is.na(model_group)) %>%
   dplyr::group_by(study_id, body_site_harmonized) %>%
   dplyr::filter(dplyr::n_distinct(model_group) == 2) %>%
   dplyr::ungroup() %>%
-  dplyr::mutate(model_group = factor(model_group, levels = c("HC", "HS")),
+  dplyr::mutate(model_group = factor(model_group, levels = c("HC", "HSL")),
                 study_id = factor(study_id, levels = studies_keep))
 stopifnot(!anyDuplicated(primary_meta$sample_uid))
 
 primary_meta %>%
   dplyr::group_by(study_id) %>%
-  dplyr::summarise(HC_samples = sum(model_group == "HC"), HS_samples = sum(model_group == "HS"),
+  dplyr::summarise(HC_samples = sum(model_group == "HC"), HSL_samples = sum(model_group == "HSL"),
                    HC_subjects = dplyr::n_distinct(subject_uid[model_group == "HC"]),
-                   HS_subjects = dplyr::n_distinct(subject_uid[model_group == "HS"]),
-                   HS_groups = paste(sort(unique(group[model_group == "HS"])), collapse = "/"), .groups = "drop") %>%
+                   HSL_subjects = dplyr::n_distinct(subject_uid[model_group == "HSL"]),
+                   label_source = paste(sort(unique(label_source[model_group == "HSL"])), collapse = "/"), .groups = "drop") %>%
   knitr::kable()
 ```
 
@@ -175,13 +190,13 @@ clr <- purrr::map(counts, function(m) {
 
 ## 5. 주 분석: one-stage mixed model
 
-`CLR ~ model_group + study_id + body_site_harmonized + (1 | subject_uid)`, 5개 연구 전체 시료. BH 검정군은 수준별 core taxon 전체다.
+`CLR ~ model_group + study_id + body_site_harmonized + (1 | subject_uid)`, 4개 연구 전체 시료. BH 검정군은 수준별 core taxon 전체다.
 
 ```{r mixed}
 fit_one_stage <- function(level, taxon, meta) {
   d <- meta %>% dplyr::mutate(value = clr[[level]][taxon, sample_uid])
   fit <- lmerTest::lmer(value ~ model_group + study_id + body_site_harmonized + (1 | subject_uid), data = d)
-  co <- summary(fit)$coefficients["model_groupHS", ]
+  co <- summary(fit)$coefficients["model_groupHSL", ]
   tibble::tibble(level = level, taxon = taxon, effect_clr = co[["Estimate"]], se = co[["Std. Error"]],
                  p = co[["Pr(>|t|)"]])
 }
@@ -217,7 +232,7 @@ study_effects <- tidyr::crossing(level = test_levels, study_id = studies_forest)
       d <- d0 %>% dplyr::mutate(value = clr[[level]][taxon, sample_uid])
       fit <- if (repeated) lmerTest::lmer(as.formula(paste("value ~", rhs, "+ (1 | subject_uid)")), data = d)
              else lm(as.formula(paste("value ~", rhs)), data = d)
-      co <- summary(fit)$coefficients["model_groupHS", ]
+      co <- summary(fit)$coefficients["model_groupHSL", ]
       tibble::tibble(level = level, taxon = taxon, study_id = study_id,
                      effect_clr = co[["Estimate"]], se = co[["Std. Error"]])
     })
@@ -241,55 +256,204 @@ concordance <- mixed %>% dplyr::select(level, taxon, one_stage = effect_clr) %>%
 knitr::kable(concordance, digits = 3)
 ```
 
-## 7. Forest plot (Fig. 2 후보)
+## 7. Forest plot과 시료 조성 히트맵 (Fig. 2 후보)
 
-- Lam을 뺀 4개 연구의 효과(색 점)와 random-effects 통합값(검은 마름모)이다. 가로선은 95% CI.
-- 오른쪽 별표는 통합값의 BH q 기준(`*` < 0.05, `**` < 0.01, `***` < 0.001)이며, 유의하지 않으면 비운다.
-- Genus는 core 전체를 보이고, species는 통합 q < 0.05인 것만 보인다. 통합 효과 크기 순으로 정렬한다.
+그림 설정(2026-11-30 사용자 결정):
+
+- 표시 taxon: 주 분석(one-stage) 효과 크기 기준 HS↑ 상위 10개 + HC↑ 상위 10개. 유의하지 않은 것도 효과 크기 순위에 들면 포함한다. 위아래 순서는 two-stage 통합 효과 크기 순이다.
+- Forest: 점은 Lam을 뺀 3개 연구의 효과(연구는 모양 ● Schneider, ▲ Naik, ■ McCarthy), 마름모는 two-stage random-effects 통합값(가로선 95% CI). 색은 PCoA와 같은 그룹 색으로, one-stage q < 0.05이면 방향에 따라 HSL(빨강)·HC(파랑), 아니면 회색이다. 오른쪽 별표는 **one-stage q**(`*` < 0.05, `**` < 0.01, `***` < 0.001)이고, 유의하지 않으면 비운다.
+- 이질성: two-stage I² ≥ 50%인 taxon은 라벨 뒤에 `†`를 붙인다. I²는 네 연구의 효과가 서로 얼마나 다른지(0–100%)이다.
+- 라벨: GG2 숫자 접미사만 지운다(`Peptoniphilus_A_123` → `Peptoniphilus_A`, `Neisseria_563205` → `Neisseria`). 지운 뒤 이름이 겹치면 숫자를 남긴다. 표에는 원래 이름을 그대로 둔다.
+- 시료 조성 히트맵(forest 오른쪽에 붙임): forest와 같은 taxon·같은 순서. 열은 Lam을 뺀 3개 연구의 시료 각각이고, 색은 시료별 CLR을 taxon마다 z-score로 바꾼 값(±2.5에서 자름)이다. HC | HSL 블록으로 나누고 블록 안에서 시료를 군집화(Euclidean, Ward.D2)해 정렬한다. 위에 연구와 군(HC/HSL) annotation을 둔다. Naik 후보 라벨은 그림에서 따로 구분하지 않는다(2026-11-30 사용자 결정). 군집 순서는 표시용이며 검정에 쓰지 않는다.
+- Species는 보조 결과로 genus와 같은 규칙의 forest와 forest + 조성 히트맵을 그린다.
+- 크기: 논문용 forest 단독 6×6.9 in, forest + 조성 히트맵 11×7 in. 포스터용(`for_poster/`) forest + 조성 히트맵 6.6×3.9 in.
 
 ```{r forest}
-plot_forest <- function(level, keep) {
-  pooled <- meta_re %>% dplyr::filter(.data$level == .env$level, taxon %in% keep) %>% dplyr::arrange(pooled_effect)
-  taxa_order <- pooled$taxon
-  studies <- study_effects %>% dplyr::filter(.data$level == .env$level, taxon %in% keep) %>%
-    dplyr::mutate(taxon = factor(taxon, levels = taxa_order), study_id = factor(study_id, levels = studies_forest))
-  pooled <- pooled %>% dplyr::mutate(taxon = factor(taxon, levels = taxa_order), label = q_stars(q))
-  x_max <- max(c(studies$effect_clr + 1.96 * studies$se, pooled$pooled_effect + 1.96 * pooled$se), na.rm = TRUE)
+n_side <- 10   # HS↑, HC↑ 각각 표시할 taxon 수
+direction_colors <- c(`Higher in HSL` = unname(group_colors["HSL"]), `Higher in HC` = unname(group_colors["HC"]),
+                      `Not significant` = "grey65")
+study_shapes <- c(Schneider_2020 = 16, Naik_2020 = 17, McCarthy_2022 = 15)   # ● ▲ ■
+
+# one-stage 효과 크기로 양쪽 상위 n_side개
+pick_taxa <- function(level) {
+  m <- mixed %>% dplyr::filter(.data$level == .env$level)
+  c(m %>% dplyr::filter(effect_clr > 0) %>% dplyr::slice_max(effect_clr, n = n_side) %>% dplyr::pull(taxon),
+    m %>% dplyr::filter(effect_clr < 0) %>% dplyr::slice_min(effect_clr, n = n_side) %>% dplyr::pull(taxon))
+}
+
+# 그림 라벨: GG2 숫자 접미사만 지우고, 지운 뒤 겹치면 원래 이름
+clean_label <- function(x) {
+  y <- stringr::str_replace_all(x, "_[0-9]+(?=_|$)", "")
+  dplyr::if_else(y %in% y[duplicated(y)], x, y)
+}
+
+# forest·히트맵 공통 자료: 통합값(two-stage), one-stage q, 라벨, 순서
+display_data <- function(level) {
+  keep <- pick_taxa(level)
+  pooled <- meta_re %>%
+    dplyr::filter(.data$level == .env$level, taxon %in% keep) %>%
+    dplyr::select(taxon, pooled_effect, pooled_se = se, I2) %>%
+    dplyr::left_join(mixed %>% dplyr::filter(.data$level == .env$level) %>% dplyr::select(taxon, effect_one = effect_clr, q_one = q),
+                     by = "taxon") %>%
+    dplyr::arrange(pooled_effect) %>%
+    dplyr::mutate(label = clean_label(taxon),
+                  label = dplyr::if_else(I2 >= 50, paste0(label, " †"), label),
+                  label = factor(label, levels = label),
+                  stars = q_stars(q_one),
+                  direction = factor(dplyr::case_when(q_one < 0.05 & effect_one > 0 ~ "Higher in HSL",
+                                                      q_one < 0.05 & effect_one < 0 ~ "Higher in HC",
+                                                      TRUE ~ "Not significant"),
+                                     levels = names(direction_colors)))
+  studies <- study_effects %>%
+    dplyr::filter(.data$level == .env$level, taxon %in% keep) %>%
+    dplyr::left_join(pooled %>% dplyr::select(taxon, label, direction), by = "taxon") %>%
+    dplyr::mutate(study_id = factor(study_id, levels = studies_forest))
+  list(pooled = pooled, studies = studies)
+}
+
+# scale: 글자·점 배율(포스터용은 작게)
+# 색은 PCoA와 같은 그룹 색(one-stage q < 0.05의 방향), 유의하지 않으면 회색. 연구는 점 모양으로 구분
+plot_forest <- function(dd, base_size = 10, scale = 1) {
+  x_max <- max(c(dd$studies$effect_clr + 1.96 * dd$studies$se,
+                 dd$pooled$pooled_effect + 1.96 * dd$pooled$pooled_se), na.rm = TRUE)
   ggplot() +
     geom_vline(xintercept = 0, linetype = "dashed", colour = "grey60", linewidth = 0.3) +
-    geom_pointrange(data = studies, aes(x = effect_clr, xmin = effect_clr - 1.96 * se, xmax = effect_clr + 1.96 * se,
-                                        y = taxon, colour = study_id),
-                    position = position_dodge(width = 0.6), size = 0.15, linewidth = 0.3, alpha = 0.8) +
-    geom_errorbarh(data = pooled, aes(xmin = pooled_effect - 1.96 * se, xmax = pooled_effect + 1.96 * se, y = taxon),
-                   height = 0, linewidth = 0.7, colour = "black") +
-    geom_point(data = pooled, aes(x = pooled_effect, y = taxon), shape = 23, size = 2.4, fill = "black", colour = "black") +
-    geom_text(data = pooled, aes(x = x_max * 1.08, y = taxon, label = label), hjust = 0, size = 3,
-              family = font_family) +
-    scale_colour_manual(values = study_colors) +
-    scale_x_continuous(expand = expansion(mult = c(0.03, 0.1))) +
-    labs(x = "HS vs HC (CLR difference, 95% CI)", y = NULL) +
-    theme_pub(base_size = 10) +
+    geom_linerange(data = dd$studies, aes(xmin = effect_clr - 1.96 * se, xmax = effect_clr + 1.96 * se,
+                                          y = label, colour = direction, group = study_id),
+                   position = position_dodge(width = 0.6), linewidth = 0.3 * scale, alpha = 0.6) +
+    geom_point(data = dd$studies, aes(x = effect_clr, y = label, colour = direction, shape = study_id,
+                                      group = study_id),
+               position = position_dodge(width = 0.6), size = 1.3 * scale, alpha = 0.85) +
+    geom_errorbarh(data = dd$pooled, aes(xmin = pooled_effect - 1.96 * pooled_se,
+                                         xmax = pooled_effect + 1.96 * pooled_se, y = label, colour = direction),
+                   height = 0, linewidth = 0.7 * scale, show.legend = FALSE) +
+    geom_point(data = dd$pooled, aes(x = pooled_effect, y = label, fill = direction), shape = 23,
+               size = 2.4 * scale, colour = "black", stroke = 0.3, show.legend = FALSE) +
+    geom_text(data = dd$pooled, aes(x = x_max * 1.08, y = label, label = stars), hjust = 0,
+              size = 3 * scale, family = font_family) +
+    scale_colour_manual(values = direction_colors, drop = FALSE) +
+    scale_fill_manual(values = direction_colors, drop = FALSE) +
+    scale_shape_manual(values = study_shapes) +
+    scale_x_continuous(expand = expansion(mult = c(0.03, 0.12))) +
+    guides(colour = guide_legend(order = 1, override.aes = list(shape = 16, alpha = 1, size = 2)),
+           shape = guide_legend(order = 2, override.aes = list(colour = "grey30", alpha = 1, size = 2))) +
+    labs(x = "HSL vs HC (CLR difference, 95% CI)", y = NULL) +
+    theme_pub(base_size = base_size) +
     theme(axis.text.y = element_text(face = "italic"), legend.position = "bottom",
           panel.grid.major.y = element_line(colour = "grey93", linewidth = 0.3))
 }
 
-forest_genus <- plot_forest("Genus", core$Genus)
-forest_species_keep <- meta_re %>% dplyr::filter(level == "Species", q < 0.05) %>% dplyr::pull(taxon)
-forest_species <- if (length(forest_species_keep)) plot_forest("Species", forest_species_keep) else NULL
+# 시료 조성 히트맵: 행 = forest와 같은 taxon·순서, 열 = Lam 제외 연구의 시료
+# 색은 시료별 CLR을 taxon마다 z-score로 바꾼 값. HC | HSL 블록으로 나누고 블록 안에서 군집화(Euclidean, Ward.D2)
+composition_data <- function(dd, level = "Genus") {
+  meta <- primary_meta %>% dplyr::filter(study_id %in% studies_forest)
+  z <- clr[[level]][dd$pooled$taxon, meta$sample_uid, drop = FALSE]   # pooled는 label 순서로 정렬돼 있음
+  rownames(z) <- as.character(dd$pooled$label)
+  z <- t(scale(t(z)))   # taxon마다 z-score
+  sample_order <- purrr::map(split(meta$sample_uid, meta$model_group), function(ids) {
+    if (length(ids) < 3) return(ids)
+    hc <- stats::hclust(stats::dist(t(z[, ids, drop = FALSE])), method = "ward.D2")
+    ids[hc$order]
+  }) %>% unlist(use.names = FALSE)
+  block_n <- table(meta$model_group)
+  block_label <- setNames(sprintf("%s (n = %d)", names(block_n), as.integer(block_n)), names(block_n))
+  meta <- meta %>%
+    dplyr::mutate(sample_uid = factor(sample_uid, levels = sample_order),
+                  block = factor(block_label[as.character(model_group)], levels = block_label),
+                  study_id = factor(as.character(study_id), levels = studies_forest),
+                  group = factor(group, levels = c("HC", "HSL")))
+  long <- tibble::as_tibble(z, rownames = "label") %>%
+    tidyr::pivot_longer(-label, names_to = "sample_uid", values_to = "z") %>%
+    dplyr::left_join(meta %>% dplyr::mutate(sample_uid = as.character(sample_uid)) %>%
+                       dplyr::select(sample_uid, block), by = "sample_uid") %>%
+    dplyr::mutate(label = factor(label, levels = levels(dd$pooled$label)),
+                  sample_uid = factor(sample_uid, levels = sample_order))
+  list(long = long, meta = meta)
+}
 
-forest_size <- function(n) c(6, max(3, 0.28 * n + 1.3))
+# forest(왼쪽) + 연구·군 annotation과 시료 조성 히트맵(오른쪽)을 붙인 그림
+plot_forest_composition <- function(dd, cd, base_size = 10, scale = 1, z_limit = 2.5) {
+  strip_theme <- theme(strip.text = element_text(face = "bold", size = rel(0.9)),
+                       panel.spacing.x = unit(1.5 * scale, "pt"))
+  annot <- cd$meta %>%
+    dplyr::select(sample_uid, block, Study = study_id, Group = group) %>%
+    tidyr::pivot_longer(c(Study, Group), names_to = "track", values_to = "value") %>%
+    dplyr::mutate(track = factor(track, levels = c("Group", "Study")))
+  annot_colors <- c(study_colors[studies_forest], group_colors[c("HC", "HSL")])
+  p_annot <- ggplot(annot, aes(sample_uid, track, fill = value)) +
+    geom_tile() +
+    facet_grid(~ block, scales = "free_x", space = "free_x") +
+    scale_fill_manual(values = annot_colors, breaks = names(annot_colors)) +
+    scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0), position = "right") +
+    guides(fill = guide_legend(nrow = 1)) +
+    labs(x = NULL, y = NULL) +
+    theme_pub(base_size = base_size) +
+    theme(axis.text.x = element_blank(), axis.ticks = element_blank(), axis.line = element_blank(),
+          axis.text.y = element_text(size = rel(0.8))) +
+    strip_theme
+  p_heat <- ggplot(cd$long, aes(sample_uid, label, fill = pmax(pmin(z, z_limit), -z_limit))) +
+    geom_tile() +
+    facet_grid(~ block, scales = "free_x", space = "free_x") +
+    scale_fill_gradient2(low = "#01665E", mid = "#F7F7F7", high = "#8C510A", midpoint = 0,
+                         limits = c(-z_limit, z_limit), name = "CLR z-score",
+                         guide = guide_colourbar(title.position = "top", title.hjust = 0.5)) +
+    scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
+    labs(x = "Samples", y = NULL) +
+    theme_pub(base_size = base_size) +
+    theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.line = element_blank(),
+          strip.text = element_blank(), panel.spacing.x = unit(1.5 * scale, "pt"),
+          panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.3),
+          legend.title = element_text(size = rel(0.8)),
+          legend.key.width = unit(0.8 * scale, "cm"), legend.key.height = unit(0.25 * scale, "cm"))
+  p_forest <- plot_forest(dd, base_size = base_size, scale = scale)
+  patchwork::wrap_plots(A = p_forest, B = p_annot, C = p_heat,
+                        design = "#B\nAC", widths = c(1, 1.5), heights = c(0.09, 1), guides = "collect") &
+    theme(legend.position = "bottom", legend.box = "vertical", legend.margin = margin(0, 0, 0, 0),
+          legend.spacing.y = unit(0, "pt"))
+}
+
+genus_display <- display_data("Genus")
+species_display <- display_data("Species")
+
+genus_display$pooled %>%
+  dplyr::transmute(taxon, label, two_stage = pooled_effect, I2, one_stage_q = fmt_p(q_one)) %>%
+  dplyr::arrange(dplyr::desc(two_stage)) %>%
+  knitr::kable(digits = 2)
 ```
 
-```{r forest-genus, fig.width=forest_size(length(core$Genus))[1], fig.height=forest_size(length(core$Genus))[2]}
+```{r forest-genus, fig.width=6, fig.height=6.9}
+forest_genus <- plot_forest(genus_display)
 print(forest_genus)
-if (save_outputs) save_figure(forest_genus, file.path(out, "figures"), "F_forest_genus",
-                              forest_size(length(core$Genus))[1], forest_size(length(core$Genus))[2])
+if (save_outputs) save_figure(forest_genus, file.path(out, "figures"), "F_forest_genus", 6, 6.9)
 ```
 
-```{r forest-species, fig.width=forest_size(length(forest_species_keep))[1], fig.height=forest_size(length(forest_species_keep))[2], eval=length(forest_species_keep) > 0}
+```{r forest-composition-genus, fig.width=11, fig.height=7}
+composition_genus <- composition_data(genus_display)
+forest_composition_genus <- plot_forest_composition(genus_display, composition_genus)
+print(forest_composition_genus)
+if (save_outputs) save_figure(forest_composition_genus, file.path(out, "figures"), "F_forest_composition_genus", 11, 7)
+```
+
+```{r forest-composition-species, fig.width=11.5, fig.height=7}
+composition_species <- composition_data(species_display, "Species")
+forest_composition_species <- plot_forest_composition(species_display, composition_species)
+print(forest_composition_species)
+if (save_outputs) save_figure(forest_composition_species, file.path(out, "figures"), "S_forest_composition_species", 11.5, 7)
+```
+
+```{r forest-species, fig.width=6, fig.height=6.9}
+forest_species <- plot_forest(species_display)
 print(forest_species)
-if (save_outputs) save_figure(forest_species, file.path(out, "figures"), "S_forest_species_q005",
-                              forest_size(length(forest_species_keep))[1], forest_size(length(forest_species_keep))[2])
+if (save_outputs) save_figure(forest_species, file.path(out, "figures"), "S_forest_species", 6, 6.9)
+```
+
+포스터용(3번 Meta analysis 칸): 논문용과 같은 자료를 작게 다시 그린다.
+
+```{r poster-forest-composition, fig.width=6.6, fig.height=3.9}
+poster_forest_composition <- plot_forest_composition(genus_display, composition_genus, base_size = 7, scale = 0.6) &
+  theme(legend.text = element_text(size = 6), legend.key.size = unit(0.25, "cm"), plot.margin = margin(2, 2, 2, 2))
+print(poster_forest_composition)
+if (save_outputs) save_figure(poster_forest_composition, file.path(out, "for_poster"), "poster_forest_composition_genus", 6.6, 3.9)
 ```
 
 ## 8. Leave-one-study-out (one-stage)
@@ -334,7 +498,8 @@ writexl::write_xlsx(
 
 # 06 입력: 전체 genus count(core로 줄이지 않음)와 대상 메타데이터
 merged_meta <- primary_meta %>%
-  dplyr::select(sample_uid, study_id, subject_uid, group, model_group, control_type, body_site_harmonized,
+  dplyr::select(sample_uid, study_id, subject_uid, group, group_original, label_source, model_group,
+                control_type, body_site_harmonized,
                 dplyr::any_of(c("age", "sex", "BMI"))) %>%
   dplyr::mutate(study_id = as.character(study_id))
 if (!"BMI" %in% names(merged_meta)) merged_meta$BMI <- NA_real_

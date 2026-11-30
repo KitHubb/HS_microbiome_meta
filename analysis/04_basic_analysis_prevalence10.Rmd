@@ -1,0 +1,254 @@
+---
+title: "5개 연구 genus 조성: 전체 시료 prevalence >10%"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 범위
+
+기존 `04_basic_analysis` 조성 그림과 같은 5개 연구의 `02_preprocessing` 자료를 사용한다. true swab 시료 중 전체 read가 1,000 이상인 시료만 포함한다. decontam 전 자료이며, 이 탐색 그림의 prevalence 필터를 후속 분석의 선택 기준으로 적용하지 않는다.
+
+Genus별 prevalence의 분모는 **5개 연구의 시료 319개 전체**이다. 각 시료에 read가 1개 이상 있으면 검출로 세고, `prevalence > 0.10`인 genus를 모두 개별 색으로 표시한다. 분모가 319이므로 검출 시료가 32개 이상인 genus가 통과한다. 탈락 genus의 read는 회색 `Below 10% prevalence`로 모아 원래 시료의 전체 read를 분모로 한 상대 조성 100%를 유지한다. 연구별 시료 수가 달라서 이 필터 자체가 연구 편향을 보정하지는 않는다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE,
+                      dpi = 150, fig.retina = 1)
+library(phyloseq)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(ggplot2)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "04_basic_analysis")
+figure_dir <- file.path(out, "figures")
+report_date <- format(Sys.Date(), "%Y%m%d")
+studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021",
+                  "McCarthy_2022", "Hsu_2022")
+long_path <- file.path(out, "cache", "genus_long_5studies_raw_swab_min1000.rds")
+stopifnot(file.exists(long_path))
+set.seed(42)
+```
+
+## 입력과 genus별 검출률
+
+`analysis/Rscript/04_prevalence10_genus_cache.R`가 각 연구의 filtered phyloseq을 `speedyseq::tax_glom()`으로 genus 변환하여 `result/04_basic_analysis/cache/phy_<study>_genus.rds`로 저장한다. 이어서 그 5개 RDS에서 0이 아닌 genus × 시료 long table을 만들어 `genus_long_5studies_raw_swab_min1000.rds`로 저장한다. 이미 있는 캐시는 입력보다 새로우면 재계산하지 않는다. 이 보고서는 long RDS만 읽는다. ASV는 연구 사이에서 합치지 않는다.
+
+```{r genus-input}
+genus_counts <- readRDS(long_path)
+sample_meta <- genus_counts %>%
+  dplyr::distinct(study_id, sample_id, subject_uid, group, reads) %>%
+  dplyr::mutate(study_id = factor(study_id, levels = studies_keep),
+                group = factor(group, levels = c("HC", "HSN", "HSL", "HSU")))
+genus_counts <- genus_counts %>%
+  dplyr::mutate(study_id = factor(study_id, levels = studies_keep))
+stopifnot(nrow(sample_meta) == 319L, !anyNA(genus_counts$reads))
+
+prevalence <- genus_counts %>%
+  dplyr::group_by(Genus) %>%
+  dplyr::summarise(detected_samples = dplyr::n(),
+                   prevalence = detected_samples / nrow(sample_meta),
+                   mean_abundance = sum(abundance) / nrow(sample_meta),
+                   .groups = "drop") %>%
+  dplyr::arrange(dplyr::desc(mean_abundance))
+selected_genera <- prevalence %>%
+  dplyr::filter(prevalence > 0.10) %>%
+  dplyr::pull(Genus)
+stopifnot(all(prevalence$detected_samples <= nrow(sample_meta)))
+
+sample_meta %>%
+  dplyr::group_by(study_id, group) %>%
+  dplyr::summarise(samples = dplyr::n(), subjects = dplyr::n_distinct(subject_uid),
+                   .groups = "drop") %>%
+  knitr::kable()
+```
+
+```{r prevalence-summary}
+tibble::tibble(total_samples = nrow(sample_meta), total_genera = nrow(prevalence),
+               genera_above_10_percent = length(selected_genera),
+               minimum_detected_samples = min(prevalence$detected_samples[prevalence$Genus %in% selected_genera])) %>%
+  knitr::kable()
+
+genus_counts %>%
+  dplyr::mutate(retained = Genus %in% selected_genera) %>%
+  dplyr::group_by(study_id, sample_id, retained) %>%
+  dplyr::summarise(reads = sum(count), .groups = "drop") %>%
+  tidyr::pivot_wider(names_from = retained, values_from = reads, values_fill = 0) %>%
+  dplyr::left_join(sample_meta %>% dplyr::select(study_id, sample_id, reads),
+                   by = c("study_id", "sample_id")) %>%
+  dplyr::mutate(retained_fraction = `TRUE` / reads) %>%
+  dplyr::group_by(study_id) %>%
+  dplyr::summarise(samples = dplyr::n(),
+                   median_retained_percent = round(100 * stats::median(retained_fraction), 1),
+                   min_retained_percent = round(100 * min(retained_fraction), 1),
+                   .groups = "drop") %>%
+  knitr::kable()
+```
+
+## 모든 통과 genus의 조성
+
+범례는 전체 prevalence를 통과한 genus를 모두 나열한다. 피부 상재균과 주요 HS 관련 genus의 색은 기존 그림과 맞추고, 그 밖의 genus는 별도 색을 배정한다. 시료는 연구·군별로 모은 다음 Corynebacterium 비율이 큰 순서로 놓는다. 군은 막대 아래 색 띠로 표시한다.
+
+```{r composition-data}
+group_colors <- c(HC = "#4477AA", HSN = "#EE7733", HSL = "#CC3311", HSU = "#AA3377")
+genus_fixed <- c(
+  Staphylococcus = "#4477AA", Corynebacterium = "#77AADD", Cutibacterium = "#228833",
+  Finegoldia = "#CC3311", Peptoniphilus = "#EE7733", Anaerococcus = "#EE3377",
+  Porphyromonas = "#AA3377", Prevotella = "#882255",
+  Bacteroides = "#DDCC77", Sphingomonas = "#44AA99", Bacteria = "#999933",
+  Phocaeicola = "#332288")
+genus_colors <- stats::setNames(rep(NA_character_, length(selected_genera)), selected_genera)
+for (i in seq_along(selected_genera)) {
+  hit <- genus_fixed[sub("_.*$", "", selected_genera[i])]
+  if (!is.na(hit) && !hit %in% genus_colors) genus_colors[i] <- hit
+}
+unassigned <- which(is.na(genus_colors))
+genus_colors[unassigned] <- grDevices::hcl.colors(length(unassigned), palette = "Dynamic")
+genus_colors <- c(genus_colors, `Below 10% prevalence` = "#D9D9D9")
+genus_levels <- names(genus_colors)
+
+retained_counts <- genus_counts %>%
+  dplyr::filter(Genus %in% selected_genera) %>%
+  dplyr::select(study_id, sample_id, Genus, abundance)
+excluded_counts <- genus_counts %>%
+  dplyr::filter(!Genus %in% selected_genera) %>%
+  dplyr::group_by(study_id, sample_id) %>%
+  dplyr::summarise(excluded = sum(abundance), .groups = "drop")
+remainder <- sample_meta %>%
+  dplyr::select(study_id, sample_id) %>%
+  dplyr::left_join(excluded_counts, by = c("study_id", "sample_id")) %>%
+  dplyr::mutate(Genus = "Below 10% prevalence",
+                abundance = tidyr::replace_na(excluded, 0)) %>%
+  dplyr::select(study_id, sample_id, Genus, abundance)
+
+sample_plot_df <- dplyr::bind_rows(retained_counts, remainder) %>%
+  dplyr::left_join(sample_meta %>%
+                     dplyr::select(study_id, sample_id, group, subject_uid),
+                   by = c("study_id", "sample_id")) %>%
+  dplyr::mutate(Genus = factor(Genus, levels = genus_levels))
+sample_totals <- sample_plot_df %>%
+  dplyr::group_by(study_id, sample_id) %>%
+  dplyr::summarise(total = sum(abundance), .groups = "drop")
+stopifnot(all(abs(sample_totals$total - 1) < 1e-8))
+
+sample_order <- sample_plot_df %>%
+  dplyr::filter(Genus == "Corynebacterium") %>%
+  dplyr::select(study_id, sample_id, corynebacterium = abundance) %>%
+  dplyr::right_join(sample_meta %>% dplyr::select(study_id, sample_id, group),
+                    by = c("study_id", "sample_id")) %>%
+  dplyr::mutate(corynebacterium = tidyr::replace_na(corynebacterium, 0)) %>%
+  dplyr::arrange(study_id, group, dplyr::desc(corynebacterium)) %>%
+  dplyr::pull(sample_id)
+stopifnot(!anyDuplicated(sample_order))
+sample_plot_df <- sample_plot_df %>%
+  dplyr::mutate(sample_id = factor(sample_id, levels = sample_order))
+sample_group_bar <- sample_plot_df %>%
+  dplyr::distinct(study_id, group, sample_id) %>%
+  dplyr::arrange(study_id, sample_id) %>%
+  dplyr::group_by(study_id) %>%
+  dplyr::mutate(x = dplyr::row_number()) %>%
+  dplyr::group_by(study_id, group) %>%
+  dplyr::summarise(xmin = min(x) - 0.4, xmax = max(x) + 0.4, .groups = "drop")
+```
+
+### 시료별 조성
+
+```{r sample-view, fig.width=24, fig.height=14}
+sample_view <- ggplot2::ggplot(sample_plot_df,
+                               ggplot2::aes(sample_id, abundance, fill = Genus)) +
+  ggplot2::geom_col(width = 1) +
+  ggplot2::geom_rect(data = sample_group_bar,
+                     ggplot2::aes(xmin = xmin, xmax = xmax,
+                                  ymin = -0.035, ymax = -0.025, colour = group),
+                     fill = NA, linewidth = 1.6, inherit.aes = FALSE) +
+  ggplot2::facet_grid(~ study_id, scales = "free_x", space = "free_x") +
+  ggplot2::scale_fill_manual(values = genus_colors, drop = FALSE) +
+  ggplot2::scale_colour_manual(values = group_colors, name = NULL) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(),
+                              breaks = seq(0, 1, 0.25),
+                              expand = ggplot2::expansion(mult = c(0, 0.01))) +
+  ggplot2::guides(colour = ggplot2::guide_legend(order = 1),
+                  fill = ggplot2::guide_legend(ncol = 8, byrow = FALSE,
+                                               label.theme = ggplot2::element_text(size = 7))) +
+  ggplot2::labs(x = NULL, y = "Relative abundance") +
+  ggplot2::theme_classic(base_size = 11, base_family = "sans") +
+  ggplot2::theme(axis.text.x = ggplot2::element_blank(),
+                 axis.ticks.x = ggplot2::element_blank(),
+                 axis.line.x = ggplot2::element_blank(),
+                 strip.background = ggplot2::element_blank(),
+                 strip.text = ggplot2::element_text(face = "bold"),
+                 panel.spacing.x = grid::unit(0.3, "lines"),
+                 legend.position = "bottom", legend.title = ggplot2::element_blank(),
+                 legend.key.size = grid::unit(0.3, "cm"),
+                 legend.box = "vertical")
+print(sample_view)
+dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
+ggplot2::ggsave(file.path(figure_dir, paste0("S_composition_all_genera_prevalence_gt10_", report_date, ".png")),
+                sample_view, width = 24, height = 14, dpi = 300, bg = "white", device = ragg::agg_png)
+ggplot2::ggsave(file.path(figure_dir, paste0("S_composition_all_genera_prevalence_gt10_", report_date, ".pdf")),
+                sample_view, width = 24, height = 14, bg = "white", device = grDevices::cairo_pdf)
+```
+
+### 대상자 가중 군 평균
+
+한 대상자의 같은 군 시료를 먼저 평균하고 연구·군 안의 대상자 평균을 구한다. 172개 genus의 색은 위 시료 그림과 같다.
+
+```{r mean-view, fig.width=16, fig.height=7}
+mean_plot_df <- tidyr::crossing(sample_meta %>%
+                                 dplyr::select(study_id, sample_id, subject_uid, group),
+                               Genus = factor(genus_levels, levels = genus_levels)) %>%
+  dplyr::left_join(sample_plot_df %>%
+                     dplyr::mutate(sample_id = as.character(sample_id)) %>%
+                     dplyr::select(study_id, sample_id, Genus, abundance),
+                   by = c("study_id", "sample_id", "Genus")) %>%
+  dplyr::mutate(abundance = tidyr::replace_na(abundance, 0)) %>%
+  dplyr::group_by(study_id, group, subject_uid, Genus) %>%
+  dplyr::summarise(abundance = mean(abundance), .groups = "drop") %>%
+  dplyr::group_by(study_id, group, Genus) %>%
+  dplyr::summarise(abundance = mean(abundance), .groups = "drop")
+
+mean_view <- ggplot2::ggplot(mean_plot_df,
+                             ggplot2::aes(group, abundance, fill = Genus)) +
+  ggplot2::geom_col(width = 0.85) +
+  ggplot2::facet_grid(~ study_id, scales = "free_x", space = "free_x") +
+  ggplot2::scale_fill_manual(values = genus_colors, drop = FALSE) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(),
+                              expand = ggplot2::expansion(mult = c(0, 0.01))) +
+  ggplot2::labs(x = NULL, y = "Mean relative abundance") +
+  ggplot2::theme_classic(base_size = 11, base_family = "sans") +
+  ggplot2::theme(strip.background = ggplot2::element_blank(),
+                 strip.text = ggplot2::element_text(face = "bold"),
+                 legend.position = "none")
+print(mean_view)
+ggplot2::ggsave(file.path(figure_dir, paste0("F_composition_all_genera_prevalence_gt10_", report_date, ".png")),
+                mean_view, width = 16, height = 7, dpi = 300, bg = "white", device = ragg::agg_png)
+ggplot2::ggsave(file.path(figure_dir, paste0("F_composition_all_genera_prevalence_gt10_", report_date, ".pdf")),
+                mean_view, width = 16, height = 7, bg = "white", device = grDevices::cairo_pdf)
+```
+
+## Lam에서 두드러진 genus의 검출 범위
+
+아래 표는 앞선 Lam 전용 그림에서 눈에 띈 두 genus가 전체 319개 시료 중 몇 개에서 검출되는지 확인한다. 통과 여부는 오염 판정이 아니다.
+
+```{r lam-genera}
+prevalence %>%
+  dplyr::filter(Genus %in% c("Bacteroides_H_857956", "Sphingomonas_L_486704")) %>%
+  dplyr::mutate(pass = prevalence > 0.10) %>%
+  dplyr::select(Genus, detected_samples, prevalence, pass) %>%
+  knitr::kable(digits = 3)
+
+genus_counts %>%
+  dplyr::filter(Genus %in% c("Bacteroides_H_857956", "Sphingomonas_L_486704")) %>%
+  dplyr::group_by(study_id, Genus) %>%
+  dplyr::summarise(detected_samples = dplyr::n(), .groups = "drop") %>%
+  knitr::kable()
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

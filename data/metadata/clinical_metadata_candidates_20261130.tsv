@@ -1,0 +1,35 @@
+study_id	subject_id	age	sex	BMI	smoking	Hurley_stage	source_table	linkage
+Schneider_2020	N001	39	F				Supplemental Table S1	Normal 1 to N001
+Schneider_2020	N002	25	M				Supplemental Table S1	Normal 2 to N002
+Schneider_2020	N003	27	M				Supplemental Table S1	Normal 3 to N003
+Schneider_2020	N004	29	F				Supplemental Table S1	Normal 4 to N004
+Schneider_2020	N005	61	M				Supplemental Table S1	Normal 5 to N005
+Schneider_2020	N006	58	F				Supplemental Table S1	Normal 6 to N006
+Schneider_2020	N007	47	F				Supplemental Table S1	Normal 7 to N007
+Schneider_2020	N008	44	F				Supplemental Table S1	Normal 8 to N008
+Schneider_2020	N009	21	F				Supplemental Table S1	Normal 9 to N009
+Schneider_2020	N010	19	M				Supplemental Table S1	Normal 10 to N010
+Schneider_2020	HS001	34	F		2	Supplemental Table S1	HS 1 to HS001
+Schneider_2020	HS002	34	F		3	Supplemental Table S1	HS 2 to HS002
+Schneider_2020	HS003	50	F		3	Supplemental Table S1	HS 3 to HS003
+Schneider_2020	HS004	34	F		1	Supplemental Table S1	HS 4 to HS004
+Schneider_2020	HS005	33	F		3	Supplemental Table S1	HS 5 to HS005
+Schneider_2020	HS006	33	F		2	Supplemental Table S1	HS 6 to HS006
+Schneider_2020	HS007	36	F		3	Supplemental Table S1	HS 7 to HS007
+Schneider_2020	HS008	47	F		2	Supplemental Table S1	HS 8 to HS008
+Schneider_2020	HS009	20	F		3	Supplemental Table S1	HS 9 to HS009
+Schneider_2020	HS010	55	M		3	Supplemental Table S1	HS 10 to HS010
+Schneider_2020	HS011	35	F		2	Supplemental Table S1	HS 11 to HS011
+Lam_2021	HS1	25	F	36.4	Y	1	Thesis Supplementary Table S1	HS 1 to HS1
+Lam_2021	HS2	41	F	25.9	Y	2	Thesis Supplementary Table S1	HS 2 to HS2
+Lam_2021	HS13	60	M	31.7	Y	2	Thesis Supplementary Table S1	HS 13 to HS13
+Lam_2021	HS14	53	F	26.0	N	2	Thesis Supplementary Table S1	HS 14 to HS14
+Lam_2021	HS15	32	M	22.7	Y	3	Thesis Supplementary Table S1	HS 15 to HS15
+Lam_2021	HS16	55	M	23.9	Y	2	Thesis Supplementary Table S1	HS 16 to HS16
+Lam_2021	H2	29	F	22.4	N		Thesis Supplementary Table S1	H2 to H2
+Lam_2021	H3	29	F	22.4	N		Thesis Supplementary Table S1	H3 to H3
+Lam_2021	H4	24	M	30.1	N		Thesis Supplementary Table S1	H4 to H4
+Lam_2021	H6	30	M	23.1	N		Thesis Supplementary Table S1	H6 to H6
+Lam_2021	H8	23	M	20.5	N		Thesis Supplementary Table S1	H8 to H8
+Lam_2021	H9	27	F	37.2	N		Thesis Supplementary Table S1	H9 to H9
+Lam_2021	H10	27	F	22.8	N		Thesis Supplementary Table S1	H10 to H10

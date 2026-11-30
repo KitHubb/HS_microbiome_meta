@@ -609,6 +609,52 @@ print(pooled_ellipse_plot)
 save_fig(pooled_ellipse_plot, "F_beta_pooled_aitchison_ellipse", 5.3, 5.3)
 ```
 
+포스터용으로 위 그림(2×2 타원판)을 작게 다시 그린다. 위 그림은 그대로 둔다.
+
+- 좌표·타원·표·배치(위 줄 보정 전, 아래 줄 보정 후 / 왼쪽 연구 색, 오른쪽 HS/HC 색)는 위와 같다.
+- 축 눈금과 눈금 숫자는 빼고 축 제목(축 이름과 설명 분산 %)만 둔다. 패널 글자(a–d)는 뺀다.
+- 패널 사이 간격을 좁히고 그림 자체를 3.4×3.7 in로 줄여 점이 상대적으로 크게 보이게 한다. 점 투명도는 0.7.
+- 저장 위치는 `result/04_basic_analysis/for_poster/`(PNG·PDF)이고, PNG는 `figures/`에도 같이 둔다.
+
+```{r pooled-aitchison-ellipse-poster, fig.width=3.4, fig.height=3.7}
+# 포스터용 패널: 타원은 유지, 글자·점 배율 0.75
+pooled_poster_panel <- function(p, colour, values) {
+  pooled_panel(p, colour, values, tag = NULL, ellipse = TRUE, table_side = "left", scale = 0.75)
+}
+pooled_ellipse_poster <- patchwork::wrap_plots(
+  pooled_poster_panel(pooled_before, "study_id", study_colors),
+  pooled_poster_panel(pooled_before, "comparison_group", group_colors),
+  pooled_poster_panel(pooled_after, "study_id", study_colors),
+  pooled_poster_panel(pooled_after, "comparison_group", group_colors),
+  ncol = 2, byrow = TRUE, guides = "collect") &
+  # 범례가 그림 폭을 넘지 않게 연구 범례는 2줄(3열), HS/HC는 1줄
+  guides(colour = guide_legend(ncol = 3, byrow = TRUE, override.aes = list(size = 2, alpha = 1))) &
+  # 전체 theme을 다시 씌우지 않고 필요한 요소만 바꾼다(표 inset의 투명 배경 유지)
+  theme(axis.text = element_blank(), axis.ticks = element_blank(), axis.ticks.length = unit(0, "pt"),
+        axis.title = element_text(size = 7, colour = "black"),
+        axis.title.x = element_text(margin = margin(t = 1.5)),
+        axis.title.y = element_text(margin = margin(r = 1.5)),
+        panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4), axis.line = element_blank(),
+        plot.margin = margin(1.5, 2, 1.5, 2),
+        legend.position = "bottom", legend.key.size = unit(0.25, "cm"), legend.text = element_text(size = 6.5, margin = margin(l = 1, r = 4)),
+        legend.box = "vertical", legend.spacing.y = unit(0, "cm"), legend.margin = margin(0, 0, 0, 0),
+        legend.box.spacing = unit(2, "pt"))
+print(pooled_ellipse_poster)
+
+if (save_outputs) {
+  poster_dir <- file.path(out, "for_poster")
+  dir.create(poster_dir, recursive = TRUE, showWarnings = FALSE)
+  dir.create(file.path(out, "figures"), recursive = TRUE, showWarnings = FALSE)
+  stem <- file.path(poster_dir, "poster_beta_pooled_aitchison_ellipse")
+  ggsave(paste0(stem, ".png"), pooled_ellipse_poster, width = 3.4, height = 3.7, dpi = 300, bg = "white",
+         device = ragg::agg_png)
+  ggsave(paste0(stem, ".pdf"), pooled_ellipse_poster, width = 3.4, height = 3.7, bg = "white",
+         device = grDevices::cairo_pdf)
+  file.copy(paste0(stem, ".png"), file.path(out, "figures", "poster_beta_pooled_aitchison_ellipse.png"),
+            overwrite = TRUE)
+}
+```
+
 ## 6. Genus 조성
 
 - 분모는 시료의 전체 read이다. 이름이 비어 상위 rank로 채워진 genus(예: `Bacteria_k`)도 그대로 하나의 항목으로 둔다.

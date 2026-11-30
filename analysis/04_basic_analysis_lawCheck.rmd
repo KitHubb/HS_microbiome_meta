@@ -1,0 +1,187 @@
+---
+title: "Lam 2021: decontam 전 genus 조성 확인"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+---
+
+## 범위
+
+`Lam_2021` 한 연구의 `02_preprocessing` filtered phyloseq을 사용한다. 이는 decontam 전 자료이며, chloroplast·mitochondria 제거까지 반영된 입력이다. 기존 04 분석과 같이 true swab 시료 중 read ≥ 1,000인 시료만 보인다. 시료별 조성 다음에 대상자 가중 군 평균을 보인다. 통계 검정은 하지 않는다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, dpi = 150, fig.retina = 1)
+
+library(phyloseq)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(ggplot2)
+
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "04_basic_analysis")
+figure_dir <- file.path(out, "figures")
+dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
+report_date <- format(Sys.Date(), "%Y%m%d")
+font_family <- "sans"
+set.seed(42)
+```
+
+## 입력과 시료
+
+```{r import}
+input_path <- file.path(project_root, "result", "02_preprocessing", "phyloseq",
+                        "phy_Lam_2021_filtered.rds")
+stopifnot(file.exists(input_path))
+phy_raw <- readRDS(input_path)
+meta_all <- data.frame(phyloseq::sample_data(phy_raw), check.names = FALSE) %>%
+  tibble::rownames_to_column("sample_id") %>%
+  dplyr::mutate(reads = phyloseq::sample_sums(phy_raw)[sample_id])
+
+sample_ids <- meta_all %>%
+  dplyr::filter(control_type == "true",
+                stringr::str_detect(stringr::str_to_lower(sampling_method), "swab"),
+                reads >= 1000) %>%
+  dplyr::pull(sample_id)
+phy <- phyloseq::prune_samples(phyloseq::sample_names(phy_raw) %in% sample_ids, phy_raw)
+phy <- phyloseq::prune_taxa(phyloseq::taxa_sums(phy) > 0, phy)
+stopifnot(phyloseq::nsamples(phy) > 0)
+
+sample_meta <- data.frame(phyloseq::sample_data(phy), check.names = FALSE) %>%
+  tibble::rownames_to_column("sample_id") %>%
+  dplyr::mutate(
+    reads = phyloseq::sample_sums(phy)[sample_id],
+    group = factor(group, levels = c("HC", "HSN", "HSL")))
+stopifnot(!anyNA(sample_meta$group), !anyNA(sample_meta$subject_uid))
+
+sample_meta %>%
+  dplyr::group_by(group) %>%
+  dplyr::summarise(samples = dplyr::n(), subjects = dplyr::n_distinct(subject_uid),
+                   min_reads = min(reads), median_reads = median(reads), max_reads = max(reads),
+                   .groups = "drop") %>%
+  knitr::kable()
+```
+
+## Genus 상대 조성
+
+각 시료의 전체 read를 분모로 한다. GG2의 genus 접미사와 상위 rank에서 채운 이름(`Bacteria_k` 등)은 그대로 표시한다. 상위 15개 genus만 색으로 구분하고 나머지는 `Other`로 합친다. 이 합치기는 그림 표시용이며 원자료의 ASV나 genus를 제거하지 않는다.
+
+```{r composition-data}
+genus_long <- phy %>%
+  phyloseq::tax_glom("Genus", NArm = FALSE) %>%
+  phyloseq::transform_sample_counts(function(x) x / sum(x)) %>%
+  phyloseq::psmelt() %>%
+  dplyr::transmute(sample_id = Sample, Genus = as.character(Genus), abundance = Abundance) %>%
+  dplyr::left_join(sample_meta %>% dplyr::select(sample_id, subject_uid, group), by = "sample_id")
+
+subject_mean <- genus_long %>%
+  dplyr::group_by(group, subject_uid, Genus) %>%
+  dplyr::summarise(abundance = mean(abundance), .groups = "drop")
+group_mean <- subject_mean %>%
+  dplyr::group_by(group, Genus) %>%
+  dplyr::summarise(abundance = mean(abundance), .groups = "drop")
+
+top_genera <- group_mean %>%
+  dplyr::group_by(Genus) %>%
+  dplyr::summarise(mean_abundance = mean(abundance), .groups = "drop") %>%
+  dplyr::slice_max(mean_abundance, n = 15, with_ties = FALSE) %>%
+  dplyr::pull(Genus)
+
+genus_fixed <- c(
+  Staphylococcus = "#4477AA", Corynebacterium = "#77AADD", Cutibacterium = "#228833",
+  Finegoldia = "#CC3311", Peptoniphilus = "#EE7733", Anaerococcus = "#EE3377",
+  Porphyromonas = "#AA3377", Prevotella = "#882255",
+  Bacteroides = "#DDCC77", Sphingomonas = "#44AA99", Bacteria = "#999933",
+  Phocaeicola = "#332288")
+genus_pool <- c("#BBCC33", "#997700", "#99DDFF", "#AAAA00", "#6699CC", "#EEDD88",
+                "#117733", "#BBBBBB", "#CC6677", "#88CCEE", "#AA4499", "#DDDD77")
+genus_colors <- stats::setNames(rep(NA_character_, length(top_genera)), top_genera)
+for (i in seq_along(top_genera)) {
+  hit <- genus_fixed[sub("_.*$", "", top_genera[i])]
+  if (!is.na(hit) && !hit %in% genus_colors) genus_colors[i] <- hit
+}
+genus_colors[is.na(genus_colors)] <- genus_pool[seq_len(sum(is.na(genus_colors)))]
+genus_colors <- c(genus_colors, Other = "#D9D9D9")
+
+sample_plot_df <- genus_long %>%
+  dplyr::mutate(Genus = dplyr::if_else(Genus %in% top_genera, Genus, "Other")) %>%
+  dplyr::group_by(group, sample_id, Genus) %>%
+  dplyr::summarise(abundance = sum(abundance), .groups = "drop") %>%
+  dplyr::mutate(Genus = factor(Genus, levels = c(top_genera, "Other")),
+                sample_id = factor(sample_id, levels = sample_meta %>%
+                                     dplyr::arrange(group, sample_id) %>% dplyr::pull(sample_id)))
+
+mean_plot_df <- group_mean %>%
+  dplyr::mutate(Genus = dplyr::if_else(Genus %in% top_genera, Genus, "Other")) %>%
+  dplyr::group_by(group, Genus) %>%
+  dplyr::summarise(abundance = sum(abundance), .groups = "drop") %>%
+  dplyr::mutate(Genus = factor(Genus, levels = c(top_genera, "Other")))
+```
+
+### 시료별 조성
+
+```{r sample-view, fig.width=16, fig.height=7}
+sample_view <- ggplot2::ggplot(sample_plot_df, ggplot2::aes(sample_id, abundance, fill = Genus)) +
+  ggplot2::geom_col(width = 0.92) +
+  ggplot2::facet_grid(~ group, scales = "free_x", space = "free_x") +
+  ggplot2::scale_fill_manual(values = genus_colors, drop = FALSE) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(),
+                              expand = ggplot2::expansion(mult = c(0, 0.01))) +
+  ggplot2::labs(x = NULL, y = "Relative abundance") +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+  ggplot2::theme_classic(base_size = 11, base_family = font_family) +
+  ggplot2::theme(strip.background = ggplot2::element_blank(),
+                 strip.text = ggplot2::element_text(face = "bold"),
+                 axis.text.x = ggplot2::element_text(angle = 55, hjust = 1, size = 8),
+                 legend.position = "bottom", legend.title = ggplot2::element_blank())
+print(sample_view)
+ggplot2::ggsave(file.path(figure_dir, paste0("04_lawCheck_Lam2021_samples_", report_date, ".png")),
+                sample_view, width = 16, height = 7, dpi = 300, bg = "white", device = ragg::agg_png)
+ggplot2::ggsave(file.path(figure_dir, paste0("04_lawCheck_Lam2021_samples_", report_date, ".pdf")),
+                sample_view, width = 16, height = 7, bg = "white", device = grDevices::cairo_pdf)
+```
+
+### 대상자 가중 군 평균
+
+한 대상자에게 같은 군의 시료가 여러 개 있으면 대상자 안에서 먼저 평균한다. 그다음 군 안의 대상자에게 같은 가중치를 준다.
+
+```{r mean-view, fig.width=13, fig.height=7}
+mean_view <- ggplot2::ggplot(mean_plot_df, ggplot2::aes(group, abundance, fill = Genus)) +
+  ggplot2::geom_col(width = 0.8, colour = "white", linewidth = 0.15) +
+  ggplot2::scale_fill_manual(values = genus_colors, drop = FALSE) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(),
+                              expand = ggplot2::expansion(mult = c(0, 0.01))) +
+  ggplot2::labs(x = NULL, y = "Mean relative abundance") +
+  ggplot2::guides(fill = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+  ggplot2::theme_classic(base_size = 11, base_family = font_family) +
+  ggplot2::theme(legend.position = "bottom", legend.title = ggplot2::element_blank())
+print(mean_view)
+ggplot2::ggsave(file.path(figure_dir, paste0("04_lawCheck_Lam2021_mean_", report_date, ".png")),
+                mean_view, width = 13, height = 7, dpi = 300, bg = "white", device = ragg::agg_png)
+ggplot2::ggsave(file.path(figure_dir, paste0("04_lawCheck_Lam2021_mean_", report_date, ".pdf")),
+                mean_view, width = 13, height = 7, bg = "white", device = grDevices::cairo_pdf)
+```
+
+## 시료별 상위 genus
+
+```{r sample-top}
+sample_top <- genus_long %>%
+  dplyr::group_by(sample_id) %>%
+  dplyr::slice_max(abundance, n = 3, with_ties = FALSE) %>%
+  dplyr::arrange(dplyr::desc(abundance), .by_group = TRUE) %>%
+  dplyr::summarise(top_three = paste0(Genus, " (", sprintf("%.1f%%", 100 * abundance), ")",
+                                     collapse = "; "), .groups = "drop")
+sample_meta %>%
+  dplyr::select(sample_id, group, subject_uid, reads) %>%
+  dplyr::left_join(sample_top, by = "sample_id") %>%
+  dplyr::arrange(group, sample_id) %>%
+  knitr::kable()
+```
+
+## 실행 환경
+
+```{r session-info}
+sessionInfo()
+```

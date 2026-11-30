@@ -1,0 +1,202 @@
+---
+title: "05 — Paired HS lesion versus nonlesion"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+## 범위
+
+Hsu에는 확인된 비병변 시료가 없으므로 이 비교에서 제외한다. Schneider, Lam, McCarthy의 **확인된** HSL·HSN 시료만 쓴다. 같은 대상자·같은 기록 부위에서 양쪽 상태가 모두 있는 쌍으로 제한한다. McCarthy의 두 쌍은 부위가 `Not-recovered`여서 부위 해석이 불가능하고 추정치가 불안정하다. Naik의 조성 그림 기반 추정 라벨은 이 주 분석에 쓰지 않는다.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(tibble)
+library(ggplot2)
+project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
+out <- file.path(project_root, "result", "05_meta_analysis_HSL_vs_HSN")
+dir.create(out, recursive = TRUE, showWarnings = FALSE)
+knitr::opts_chunk$set(cache.path = file.path(out, "cache", "paired-"))
+studies <- c("Schneider_2020", "Lam_2021", "McCarthy_2022")
+min_reads <- 1000
+min_prevalence <- 0.10
+min_total <- 10
+set.seed(42)
+```
+
+## 입력과 paired 시료
+
+```{r input, cache=TRUE}
+input_paths <- tibble::tibble(study_id = studies) %>%
+  dplyr::mutate(path_03 = file.path(project_root, "result", "03_decontamination", "phyloseq",
+                                      paste0("phy_", study_id, "_decontam.rds")),
+                path_02 = file.path(project_root, "result", "02_preprocessing", "phyloseq",
+                                      paste0("phy_", study_id, "_filtered.rds")),
+                path = dplyr::if_else(file.exists(path_03), path_03, path_02),
+                source = dplyr::if_else(file.exists(path_03), "03 decontam 0.5", "02 filtered"))
+stopifnot(all(file.exists(input_paths$path)))
+phy_list <- purrr::map(rlang::set_names(input_paths$path, input_paths$study_id), readRDS)
+sample_meta <- purrr::imap_dfr(phy_list, function(phy, study) {
+  m <- data.frame(phyloseq::sample_data(phy), check.names = FALSE) %>%
+    tibble::rownames_to_column("sample_id")
+  m$reads <- phyloseq::sample_sums(phy)[m$sample_id]
+  tibble::as_tibble(m) %>%
+    dplyr::filter(control_type == "true", group %in% c("HSL", "HSN"),
+                  stringr::str_detect(stringr::str_to_lower(sampling_method), "swab"),
+                  reads >= min_reads) %>%
+    dplyr::mutate(study_id = study)
+})
+paired_meta <- sample_meta %>%
+  dplyr::group_by(study_id, subject_uid, body_site_harmonized) %>%
+  dplyr::filter(dplyr::n_distinct(group) == 2) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(group = factor(group, levels = c("HSN", "HSL")),
+                study_id = factor(study_id, levels = studies),
+                pair_uid = paste(subject_uid, body_site_harmonized, sep = "::"))
+stopifnot(!anyDuplicated(paired_meta$sample_uid),
+          all(studies %in% as.character(paired_meta$study_id)))
+pair_counts <- paired_meta %>%
+  dplyr::group_by(study_id) %>%
+  dplyr::summarise(subjects = dplyr::n_distinct(subject_uid), pairs = dplyr::n_distinct(pair_uid),
+                   HSL_samples = sum(group == "HSL"), HSN_samples = sum(group == "HSN"),
+                   sites = paste(sort(unique(body_site_harmonized)), collapse = ", "), .groups = "drop")
+knitr::kable(pair_counts)
+knitr::kable(input_paths %>% dplyr::select(study_id, source))
+```
+
+## Genus 통합과 CLR
+
+연구별로 genus로 묶은 뒤 이름으로 합친다. 결측 genus는 0으로 채운다. CLR은 모든 genus count에 0.5를 더해 시료별로 계산하고, 검정할 genus만 core filter로 고른다.
+
+```{r genus, cache=TRUE}
+genus_tables <- purrr::imap(phy_list, function(phy, study) {
+  ids <- paired_meta$sample_id[paired_meta$study_id == study]
+  g <- speedyseq::tax_glom(phyloseq::prune_samples(ids, phy), "Genus", NArm = FALSE)
+  x <- as(phyloseq::otu_table(g), "matrix")
+  if (!phyloseq::taxa_are_rows(g)) x <- t(x)
+  tax <- data.frame(phyloseq::tax_table(g), check.names = FALSE)
+  stopifnot(!anyNA(tax$Genus))
+  x <- rowsum(x, group = tax[rownames(x), "Genus"], reorder = TRUE)
+  colnames(x) <- paired_meta$sample_uid[match(colnames(x), paired_meta$sample_id)]
+  x
+})
+all_genera <- sort(unique(unlist(purrr::map(genus_tables, rownames))))
+counts <- matrix(0, nrow = length(all_genera), ncol = nrow(paired_meta),
+                 dimnames = list(all_genera, paired_meta$sample_uid))
+for (x in genus_tables) counts[rownames(x), colnames(x)] <- x
+stopifnot(all(colSums(counts) > 0), identical(colnames(counts), paired_meta$sample_uid))
+eligibility <- purrr::map_dfr(studies, function(study) {
+  x <- counts[, paired_meta$sample_uid[paired_meta$study_id == study], drop = FALSE]
+  tibble::tibble(study_id = study, genus = rownames(x),
+                 prevalence = rowMeans(x > 0), total = rowSums(x),
+                 pass = prevalence >= min_prevalence & total >= min_total)
+})
+core <- eligibility %>% dplyr::group_by(genus) %>%
+  dplyr::summarise(n_pass = sum(pass), .groups = "drop") %>%
+  dplyr::filter(n_pass == length(studies)) %>% dplyr::pull(genus)
+stopifnot(length(core) > 0)
+clr_all <- log(counts + 0.5)
+clr <- sweep(clr_all, 2, colMeans(clr_all), "-")
+knitr::kable(tibble::tibble(all_genera = nrow(counts), core_genera = length(core),
+                            samples = ncol(counts)))
+```
+
+## One-stage: 같은 부위쌍 선택, 대상자 반복 반영
+
+부위가 같은 HSL·HSN 쌍만 남겨 부위 차이를 쌍 안에서 통제했다. `groupHSL` 계수는 HSL − HSN CLR 차이이다. BH 보정군은 core genus 전체이다.
+
+```{r one-stage, cache=TRUE}
+one_stage <- purrr::map_dfr(core, function(genus) {
+  d <- paired_meta %>% dplyr::mutate(value = clr[genus, sample_uid])
+  fit <- suppressWarnings(lmerTest::lmer(value ~ group + study_id +
+                                           (1 | subject_uid), data = d))
+  co <- summary(fit)$coefficients["groupHSL", ]
+  tibble::tibble(genus = genus, effect_clr = unname(co["Estimate"]),
+                 se = unname(co["Std. Error"]), p = unname(co["Pr(>|t|)"]),
+                 singular = lme4::isSingular(fit))
+}) %>% dplyr::mutate(q = stats::p.adjust(p, method = "BH")) %>%
+  dplyr::arrange(p)
+knitr::kable(one_stage %>% dplyr::slice_head(n = 25), digits = 4)
+```
+
+## Two-stage: 연구별 paired 효과
+
+같은 대상자 안에서 부위쌍별 HSL − HSN을 구한 다음 대상자 안에서 평균한다. McCarthy는 대상자 2명이므로 그 효과와 이질성 추정은 탐색 결과다.
+
+```{r two-stage, cache=TRUE}
+study_effects <- purrr::map_dfr(core, function(genus) {
+  paired_meta %>% dplyr::mutate(value = clr[genus, sample_uid]) %>%
+    dplyr::group_by(study_id, subject_uid, pair_uid, group) %>%
+    dplyr::summarise(value = mean(value), .groups = "drop") %>%
+    tidyr::pivot_wider(names_from = group, values_from = value) %>%
+    dplyr::mutate(delta = HSL - HSN) %>%
+    dplyr::group_by(study_id, subject_uid) %>%
+    dplyr::summarise(delta = mean(delta), .groups = "drop") %>%
+    dplyr::group_by(study_id) %>%
+    dplyr::summarise(n_subjects = dplyr::n(), effect_clr = mean(delta),
+                     se = stats::sd(delta) / sqrt(dplyr::n()),
+                     p = stats::t.test(delta)$p.value, .groups = "drop") %>%
+    dplyr::mutate(genus = genus)
+})
+meta_re <- study_effects %>% dplyr::group_by(genus) %>%
+  dplyr::group_modify(function(d, ...) {
+    fit <- tryCatch(metafor::rma(yi = effect_clr, sei = se, data = d,
+                                 method = "REML"), error = identity)
+    if (inherits(fit, "error")) return(tibble::tibble(pooled_effect = NA_real_,
+                                                      se = NA_real_, p = NA_real_,
+                                                      I2 = NA_real_, tau2 = NA_real_))
+    tibble::tibble(pooled_effect = as.numeric(fit$b), se = fit$se,
+                   p = fit$pval, I2 = fit$I2, tau2 = fit$tau2)
+  }) %>% dplyr::ungroup() %>%
+  dplyr::mutate(q = stats::p.adjust(p, method = "BH"))
+concordance <- one_stage %>% dplyr::select(genus, one_stage = effect_clr) %>%
+  dplyr::inner_join(meta_re %>% dplyr::select(genus, two_stage = pooled_effect), by = "genus") %>%
+  dplyr::filter(!is.na(two_stage)) %>%
+  dplyr::summarise(n = dplyr::n(), direction_match = sum(sign(one_stage) == sign(two_stage)),
+                   spearman_rho = stats::cor(one_stage, two_stage, method = "spearman"))
+knitr::kable(concordance, digits = 3)
+knitr::kable(meta_re %>% dplyr::arrange(p) %>% dplyr::slice_head(n = 25), digits = 4)
+```
+
+## Forest plot
+
+```{r forest, fig.width=9, fig.height=7}
+top_genera <- one_stage %>% dplyr::slice_max(abs(effect_clr), n = 15) %>% dplyr::pull(genus)
+forest_df <- study_effects %>% dplyr::filter(genus %in% top_genera) %>%
+  dplyr::mutate(source = as.character(study_id)) %>%
+  dplyr::bind_rows(meta_re %>% dplyr::filter(genus %in% top_genera) %>%
+                     dplyr::transmute(genus, source = "Pooled", effect_clr = pooled_effect, se)) %>%
+  dplyr::mutate(genus = factor(genus, levels = rev(top_genera)),
+                lower = effect_clr - 1.96 * se, upper = effect_clr + 1.96 * se)
+p_forest <- ggplot2::ggplot(forest_df, ggplot2::aes(effect_clr, genus, color = source)) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+  ggplot2::geom_errorbarh(ggplot2::aes(xmin = lower, xmax = upper),
+                          height = 0.15, position = ggplot2::position_dodge(width = 0.6)) +
+  ggplot2::geom_point(position = ggplot2::position_dodge(width = 0.6), size = 1.8) +
+  ggplot2::labs(x = "CLR difference (HSL − HSN)", y = NULL, color = NULL) +
+  ggplot2::theme_classic(base_size = 11) + ggplot2::theme(legend.position = "bottom")
+print(p_forest)
+```
+
+## 저장 및 환경
+
+```{r save}
+stamp <- format(Sys.Date(), "%Y%m%d")
+openxlsx::write.xlsx(list(pair_counts = pair_counts, one_stage = one_stage,
+                          study_effects = study_effects, two_stage = meta_re,
+                          core_eligibility = eligibility, concordance = concordance),
+                     file.path(out, paste0("05_HSL_vs_HSN_", stamp, ".xlsx")))
+saveRDS(list(counts = counts, metadata = paired_meta, core = core,
+             input_source = input_paths),
+        file.path(out, paste0("genus_paired_input_", stamp, ".rds")))
+ggplot2::ggsave(file.path(out, paste0("05_HSL_vs_HSN_forest_", stamp, ".png")),
+                p_forest, width = 9, height = 7, dpi = 400, units = "in")
+```
+
+```{r session}
+sessionInfo()
+```
