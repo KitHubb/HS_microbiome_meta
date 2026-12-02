@@ -1,0 +1,7 @@
+PASS: Schneider_2020: nine independently checked thresholds; fixed before profiles; read conservation; two nine-frame GIFs; embedded PNGs exact.
+PASS: Naik_2020: nine independently checked thresholds; fixed before profiles; read conservation; two nine-frame GIFs; embedded PNGs exact.
+PASS: McCarthy_2022: nine independently checked thresholds; fixed before profiles; read conservation; two nine-frame GIFs; embedded PNGs exact.
+PASS: Ring_2017: nine independently checked thresholds; fixed before profiles; read conservation; two nine-frame GIFs; embedded PNGs exact.
+PASS: all protected inputs and historical scripts remain unchanged.
+PASS: actual report JS initializes four studies; slider, view switch, play advance and stop verified offline.
+Browser UI inspection unavailable: file URL blocked by the browser tool URL policy; PNGs visually inspected and UI logic checked offline.

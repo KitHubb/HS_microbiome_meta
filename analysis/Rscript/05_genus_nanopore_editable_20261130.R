@@ -2,7 +2,8 @@
 Sys.setlocale("LC_ALL", "English_United States.utf8")
 suppressPackageStartupMessages({library(dplyr); library(tidyr); library(ggplot2); library(patchwork)})
 root <- normalizePath("04_Analysis", winslash = "/")
-out <- file.path(root, "result/05_meta_analysis/for_poster")
+analysis_out <- file.path(root, "result/05_meta_analysis/three_study_20261201")
+out <- file.path(analysis_out, "for_poster")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 source(file.path(root, "analysis/Rscript/plot_style.R"), encoding = "UTF-8")
 font_family <- "Arial"
@@ -19,13 +20,15 @@ for (expr in parse(text = chunk(file.path(root, "analysis/04_basic_analysis_by_s
       is.symbol(expr[[2]]) && as.character(expr[[2]]) %in% c("group_colors", "study_colors")) eval(expr)
 }
 group_colors <- group_colors[c("HC", "HSL")]
-book <- file.path(root, "result/05_meta_analysis/05_meta_analysis_261130.xlsx")
+book <- file.path(analysis_out, "05_meta_analysis_261201.xlsx")
 mixed <- readxl::read_xlsx(book, sheet = "mixed_model")
 meta_re <- readxl::read_xlsx(book, sheet = "random_effects")
 study_effects <- readxl::read_xlsx(book, sheet = "study_effects")
 studies_forest <- c("Schneider_2020", "Naik_2020", "McCarthy_2022")
-saved <- readRDS(file.path(root, "result/05_meta_analysis/genus_merged_decontam.rds"))
+saved <- readRDS(file.path(analysis_out, "genus_merged_decontam.rds"))
 primary_meta <- saved$metadata
+stopifnot(setequal(unique(primary_meta$study_id), studies_forest),
+          nrow(primary_meta) == 192L, dplyr::n_distinct(primary_meta$subject_uid) == 81L)
 stopifnot(all(primary_meta$group %in% c("HC", "HSL")))
 log_counts <- log(saved$counts + 0.5)
 clr <- list(Genus = sweep(log_counts, 2, colMeans(log_counts), "-"))
@@ -46,6 +49,10 @@ s <- gsub('low = "#01665E", mid = "#F7F7F7", high = "#8C510A"', 'low = unname(gr
 s <- gsub('guide_colourbar(title.position = "top", title.hjust = 0.5)',
           'guide_colourbar(title.position = "top", title.hjust = 0, direction = "horizontal", order = 4, barwidth = unit(30, "mm"), barheight = unit(3, "mm"), display = "rectangles", nbin = 64)', s, fixed = TRUE)
 eval(parse(text = s))
+# Preserve the original poster's 20 genera while replacing all statistics.
+original_display <- readr::read_tsv(file.path(root, "result/05_meta_analysis/for_poster/05_genus_HSL_vs_HC_nanopore_editable_20261130_displayed_genera.tsv"), show_col_types = FALSE)
+stopifnot(all(original_display$taxon %in% mixed$taxon[mixed$level == "Genus"]))
+pick_taxa <- function(level) original_display$taxon
 genus_display <- display_data("Genus")
 composition_genus <- composition_data(genus_display)
 stopifnot(nrow(genus_display$pooled) == 20L, nrow(composition_genus$meta) == 192L,
@@ -57,7 +64,7 @@ p <- plot_forest_composition(genus_display, composition_genus, base_size = 14, s
         legend.key.size = unit(3, "mm"), legend.spacing.x = unit(1, "mm"),
         legend.spacing.y = unit(3, "mm"), legend.box.spacing = unit(4, "mm"),
         plot.margin = margin(2, 2, 2, 2))
-stem <- file.path(out, "05_genus_HSL_vs_HC_nanopore_editable_20261130")
+stem <- file.path(out, "05_genus_HSL_vs_HC_three_study_editable_20261201")
 width <- 366 / 25.4; height <- 196 / 25.4
 ggsave(paste0(stem, ".png"), p, width = width, height = height, dpi = 300, device = ragg::agg_png, bg = "white")
 ggsave(paste0(stem, ".pdf"), p, width = width, height = height, device = cairo_pdf, bg = "white")
@@ -70,3 +77,5 @@ deck <- officer::ph_with(deck, rvg::dml(ggobj = p, editable = TRUE, fonts = list
 print(deck, target = paste0(stem, ".pptx"))
 readr::write_tsv(genus_display$pooled, paste0(stem, "_displayed_genera.tsv"))
 message("Saved editable Genus forest + heatmap: ", stem)
+
+readr::write_tsv(genus_display$pooled %>% select(taxon, new_effect = effect_one, new_q = q_one, new_stars = stars) %>% left_join(original_display %>% select(taxon, old_effect = effect_one, old_q = q_one, old_stars = stars), by = "taxon"), paste0(stem, "_star_changes.tsv"))

@@ -1,0 +1,45 @@
+study_id	site	index	comparison	n1	n2	n_pairs	paired	p	status	q
+Schneider_2020	Axilla	Observed	HC vs HSN	10	11	0	FALSE	0.915823971258653	tested	0.915823971258653
+Schneider_2020	Axilla	Observed	HC vs HSL	10	11	0	FALSE	0.915851221686395	tested	0.915851221686395
+Schneider_2020	Axilla	Observed	HSN vs HSL	11	11	11	TRUE	0.306556273379373	tested	0.613112546758746
+Schneider_2020	Axilla	Shannon	HC vs HSN	10	11	0	FALSE	0.217832229237272	tested	0.307434165927395
+Schneider_2020	Axilla	Shannon	HC vs HSL	10	11	0	FALSE	0.192666695998872	tested	0.385333391997744
+Schneider_2020	Axilla	Shannon	HSN vs HSL	11	11	11	TRUE	0.197326044882155	tested	0.394652089764309
+Schneider_2020	Groin	Observed	HC vs HSN	10	9	0	FALSE	0.191223618137682	tested	0.382447236275363
+Schneider_2020	Groin	Observed	HC vs HSL	10	11	0	FALSE	0.113102203867176	tested	0.226204407734351
+Schneider_2020	Groin	Observed	HSN vs HSL	9	11	9	TRUE	0.722282962716192	tested	0.722282962716192
+Schneider_2020	Groin	Shannon	HC vs HSN	10	9	0	FALSE	0.307434165927395	tested	0.307434165927395
+Schneider_2020	Groin	Shannon	HC vs HSL	10	11	0	FALSE	0.915878445665947	tested	0.915878445665947
+Schneider_2020	Groin	Shannon	HSN vs HSL	9	11	9	TRUE	1	tested	1
+Lam_2021	Axilla	Observed	HC vs HSN	7	3	0	FALSE	0.81916818175372	tested	0.81916818175372
+Lam_2021	Axilla	Observed	HC vs HSL	7	6	0	FALSE	0.251791073070378	tested	0.251791073070378
+Lam_2021	Axilla	Observed	HSN vs HSL	3	6	3	TRUE	0.789268026134281	tested	0.789268026134281
+Lam_2021	Axilla	Shannon	HC vs HSN	7	3	0	FALSE	1	tested	1
+Lam_2021	Axilla	Shannon	HC vs HSL	7	6	0	FALSE	0.520316800507367	tested	0.520316800507367
+Lam_2021	Axilla	Shannon	HSN vs HSL	3	6	3	TRUE	0.789268026134281	tested	0.789268026134281
+McCarthy_2022	Axilla	Observed	HC vs HSL	6	18	0	FALSE	0.920327061028392	tested	0.920327061028392
+McCarthy_2022	Axilla	Shannon	HC vs HSL	6	18	0	FALSE	0.570940671802888	tested	0.570940671802888
+McCarthy_2022	Groin	Observed	HC vs HSL	17	12	0	FALSE	0.425191864355187	tested	0.75438232907775
+McCarthy_2022	Groin	Shannon	HC vs HSL	17	12	0	FALSE	0.176835555882789	tested	0.32038811569396
+McCarthy_2022	Inframammary	Observed	HC vs HSL	13	2	0	FALSE	NA	fewer_than_3_subjects	NA
+McCarthy_2022	Inframammary	Shannon	HC vs HSL	13	2	0	FALSE	NA	fewer_than_3_subjects	NA
+McCarthy_2022	Back	Observed	HC vs HSL	19	3	0	FALSE	0.5029215527185	tested	0.75438232907775
+McCarthy_2022	Back	Shannon	HC vs HSL	19	3	0	FALSE	0.213592077129306	tested	0.32038811569396
+McCarthy_2022	Unknown (McCarthy)	Observed	HSN vs HSL	2	18	2	TRUE	NA	unknown_site	NA
+McCarthy_2022	Unknown (McCarthy)	Shannon	HSN vs HSL	2	18	2	TRUE	NA	unknown_site	NA
+Hsu_2022	Unknown (Hsu)	Observed	HC vs HSL	10	19	0	FALSE	0.280920441992334	tested	0.280920441992334
+Hsu_2022	Unknown (Hsu)	Shannon	HC vs HSL	10	19	0	FALSE	0.280920441992334	tested	0.280920441992334
+Ring_2017	Unknown (Ring: axilla/groin)	Observed	HSN vs HSL	29	30	29	TRUE	NA	unknown_site	NA
+Ring_2017	Unknown (Ring: axilla/groin)	Shannon	HSN vs HSL	29	30	29	TRUE	NA	unknown_site	NA
+Schneider_2020_Glue	Axilla	Observed	HC vs HSN	9	11	0	FALSE	0.0333317553555608	tested	0.0666635107111217
+Schneider_2020_Glue	Axilla	Observed	HC vs HSL	9	10	0	FALSE	0.055013832353979	tested	0.110027664707958
+Schneider_2020_Glue	Axilla	Observed	HSN vs HSL	11	10	10	TRUE	1	tested	1
+Schneider_2020_Glue	Axilla	Shannon	HC vs HSN	9	11	0	FALSE	0.0226544940800894	tested	0.0453089881601787
+Schneider_2020_Glue	Axilla	Shannon	HC vs HSL	9	10	0	FALSE	0.00623303496973378	tested	0.0124660699394676
+Schneider_2020_Glue	Axilla	Shannon	HSN vs HSL	11	10	10	TRUE	1	tested	1
+Schneider_2020_Glue	Groin	Observed	HC vs HSN	8	10	0	FALSE	0.100224105617738	tested	0.100224105617738
+Schneider_2020_Glue	Groin	Observed	HC vs HSL	8	11	0	FALSE	0.385102041475149	tested	0.385102041475149
+Schneider_2020_Glue	Groin	Observed	HSN vs HSL	10	11	10	TRUE	0.47524583213918	tested	0.950491664278361
+Schneider_2020_Glue	Groin	Shannon	HC vs HSN	8	10	0	FALSE	0.398615119725725	tested	0.398615119725725
+Schneider_2020_Glue	Groin	Shannon	HC vs HSL	8	11	0	FALSE	0.385937097639555	tested	0.385937097639555
+Schneider_2020_Glue	Groin	Shannon	HSN vs HSL	10	11	10	TRUE	0.838463781922464	tested	1

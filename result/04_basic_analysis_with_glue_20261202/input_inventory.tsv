@@ -1,0 +1,8 @@
+Study	Samples	Subjects	Min_reads	Decontam
+Schneider_2020	62	21	37368	prevalence 0.4
+Naik_2020	68	17	5253	prevalence 0.4
+Lam_2021	16	13	4226	not applied: no NC
+McCarthy_2022	130	47	8705	prevalence 0.4
+Hsu_2022	43	29	35835	not applied: no NC
+Ring_2017	83	54	7023	prevalence 0.4
+Schneider_2020_Glue	63	21	1120	prevalence 0.4

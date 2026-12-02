@@ -1,0 +1,1 @@
+study_id	sample_uid	subject_id	original_group	predicted_group	figure_site	figure_bar_index	bar_id	match_bray_curtis	match_l1_complete	nearest_rank	local_margin	alternative_assignment_gap	decontam_threshold	provenance	validation_status	old_predicted_group	label_changed

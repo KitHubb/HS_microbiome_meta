@@ -1,0 +1,19 @@
+{
+  "studies": [
+    "Schneider_2020",
+    "Naik_2020",
+    "McCarthy_2022"
+  ],
+  "samples": 192,
+  "subjects": 81,
+  "genus_tests": 47,
+  "genus_significant": 28,
+  "max_effect_difference": 1.3946e-08,
+  "max_q_difference": 9.4669e-09,
+  "model_warnings": [],
+  "singular_models": [],
+  "ppt_native_shapes": 4641,
+  "ppt_media_count": 0,
+  "ppt_dimensions_unchanged": true,
+  "powerpoint_render_visually_checked": true
+}

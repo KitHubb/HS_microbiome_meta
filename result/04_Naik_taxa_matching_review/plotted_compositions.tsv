@@ -1,0 +1,1837 @@
+bar_id	Source	Genus	Abundance	sample_uid	site
+Ic_01	Figure digitization (8 genera + Other)	Corynebacterium	0.922222222222222	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341170	Ic
+Ic_01	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341170	Ic
+Ic_02	Figure digitization (8 genera + Other)	Corynebacterium	0.855555555555556	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Cutibacterium	0.0888888888888889	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341159	Ic
+Ic_02	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341159	Ic
+Ic_03	Figure digitization (8 genera + Other)	Corynebacterium	0.755555555555556	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Staphylococcus	0.0222222222222222	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341154	Ic
+Ic_03	Figure digitization (8 genera + Other)	Other	0.166666666666667	Naik_2020::SRR10341154	Ic
+Ic_04	Figure digitization (8 genera + Other)	Corynebacterium	0.0888888888888889	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Cutibacterium	0.777777777777778	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Staphylococcus	0.0666666666666667	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341148	Ic
+Ic_04	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341148	Ic
+Ic_05	Figure digitization (8 genera + Other)	Corynebacterium	0.0666666666666667	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Staphylococcus	0.733333333333333	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341165	Ic
+Ic_05	Figure digitization (8 genera + Other)	Other	0.166666666666667	Naik_2020::SRR10341165	Ic
+Ic_06	Figure digitization (8 genera + Other)	Corynebacterium	0.811111111111111	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Staphylococcus	0.0777777777777778	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Prevotella	0.0444444444444444	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341180	Ic
+Ic_06	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341180	Ic
+Ic_07	Figure digitization (8 genera + Other)	Corynebacterium	0.8	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Staphylococcus	0.0777777777777778	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341149	Ic
+Ic_07	Figure digitization (8 genera + Other)	Other	0.0777777777777778	Naik_2020::SRR10341149	Ic
+Ic_08	Figure digitization (8 genera + Other)	Corynebacterium	0.744444444444444	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Staphylococcus	0.0888888888888889	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Prevotella	0.0333333333333333	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Porphyromonas	0.0222222222222222	Naik_2020::SRR10341136	Ic
+Ic_08	Figure digitization (8 genera + Other)	Other	0.0444444444444444	Naik_2020::SRR10341136	Ic
+Ic_09	Figure digitization (8 genera + Other)	Corynebacterium	0.555555555555556	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Anaerococcus	0.0555555555555556	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Finegoldia	0.0555555555555556	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Porphyromonas	0.0111111111111111	Naik_2020::SRR10341142	Ic
+Ic_09	Figure digitization (8 genera + Other)	Other	0.288888888888889	Naik_2020::SRR10341142	Ic
+Ic_10	Figure digitization (8 genera + Other)	Corynebacterium	0	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Peptoniphilus	0.144444444444444	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Porphyromonas	0.644444444444444	Naik_2020::SRR10341194	Ic
+Ic_10	Figure digitization (8 genera + Other)	Other	0.144444444444444	Naik_2020::SRR10341194	Ic
+Ic_11	Figure digitization (8 genera + Other)	Corynebacterium	0.688888888888889	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Anaerococcus	0.1	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Finegoldia	0.0555555555555556	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Peptoniphilus	0.0444444444444444	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Porphyromonas	0.0333333333333333	Naik_2020::SRR10341184	Ic
+Ic_11	Figure digitization (8 genera + Other)	Other	0.0666666666666667	Naik_2020::SRR10341184	Ic
+Ic_12	Figure digitization (8 genera + Other)	Corynebacterium	0.577777777777778	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Peptoniphilus	0.0666666666666667	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Porphyromonas	0.188888888888889	Naik_2020::SRR10341131	Ic
+Ic_12	Figure digitization (8 genera + Other)	Other	0.1	Naik_2020::SRR10341131	Ic
+Ic_13	Figure digitization (8 genera + Other)	Corynebacterium	0.566666666666667	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Staphylococcus	0.0222222222222222	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Anaerococcus	0.0888888888888889	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Finegoldia	0.0444444444444444	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Peptoniphilus	0.0777777777777778	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Prevotella	0.0222222222222222	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Porphyromonas	0.0555555555555556	Naik_2020::SRR10341121	Ic
+Ic_13	Figure digitization (8 genera + Other)	Other	0.122222222222222	Naik_2020::SRR10341121	Ic
+Ic_14	Figure digitization (8 genera + Other)	Corynebacterium	0.166666666666667	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Anaerococcus	0.122222222222222	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Finegoldia	0.144444444444444	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Peptoniphilus	0.155555555555556	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Prevotella	0.144444444444444	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Porphyromonas	0.0888888888888889	Naik_2020::SRR10341174	Ic
+Ic_14	Figure digitization (8 genera + Other)	Other	0.177777777777778	Naik_2020::SRR10341174	Ic
+Ic_15	Figure digitization (8 genera + Other)	Corynebacterium	0.0666666666666667	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Finegoldia	0.211111111111111	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Peptoniphilus	0.155555555555556	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Prevotella	0.288888888888889	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Porphyromonas	0.1	Naik_2020::SRR10341190	Ic
+Ic_15	Figure digitization (8 genera + Other)	Other	0.166666666666667	Naik_2020::SRR10341190	Ic
+Ic_16	Figure digitization (8 genera + Other)	Corynebacterium	0.0444444444444444	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Anaerococcus	0.0666666666666667	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Peptoniphilus	0.111111111111111	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Prevotella	0.0777777777777778	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Porphyromonas	0.0777777777777778	Naik_2020::SRR10341176	Ic
+Ic_16	Figure digitization (8 genera + Other)	Other	0.611111111111111	Naik_2020::SRR10341176	Ic
+Ic_17	Figure digitization (8 genera + Other)	Corynebacterium	0	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Prevotella	0.188888888888889	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Porphyromonas	0.0333333333333333	Naik_2020::SRR10341126	Ic
+Ic_17	Figure digitization (8 genera + Other)	Other	0.733333333333333	Naik_2020::SRR10341126	Ic
+Ic_01	Local before decontam	Corynebacterium	0.932163382594417	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Cutibacterium	0.00964696223316913	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Staphylococcus	0.00492610837438424	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Anaerococcus	0.0145217569786535	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Finegoldia	0.00892857142857143	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Peptoniphilus	0.00384852216748768	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Prevotella	0.00246305418719212	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Porphyromonas	0.00107758620689655	Naik_2020::SRR10341170	Ic
+Ic_01	Local before decontam	Other	0.0224240558292282	Naik_2020::SRR10341170	Ic
+Ic_02	Local before decontam	Corynebacterium	0.843951612903226	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Cutibacterium	0.122177419354839	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Staphylococcus	0.0122479838709677	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Anaerococcus	0.00735887096774194	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Finegoldia	0.00131048387096774	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Peptoniphilus	0.00408266129032258	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Prevotella	0.000100806451612903	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341159	Ic
+Ic_02	Local before decontam	Other	0.00877016129032258	Naik_2020::SRR10341159	Ic
+Ic_03	Local before decontam	Corynebacterium	0.742617779386668	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Cutibacterium	0.00533950457671821	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Staphylococcus	0.0264130940683663	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Anaerococcus	0.000814500698143456	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Finegoldia	0.00448621813104411	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Peptoniphilus	0.0119330816569271	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Prevotella	0.000982572270776232	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Porphyromonas	0.00948957956249677	Naik_2020::SRR10341154	Ic
+Ic_03	Local before decontam	Other	0.19792366964886	Naik_2020::SRR10341154	Ic
+Ic_04	Local before decontam	Corynebacterium	0.0768490618590636	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Cutibacterium	0.833426176790824	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Staphylococcus	0.0484896057529182	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Anaerococcus	0.0156230218013319	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Finegoldia	0.00572253310713291	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Peptoniphilus	0.00397538804345074	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Prevotella	0.00343098776998455	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Porphyromonas	0.00022788848656724	Naik_2020::SRR10341148	Ic
+Ic_04	Local before decontam	Other	0.0122553363887271	Naik_2020::SRR10341148	Ic
+Ic_05	Local before decontam	Corynebacterium	0.0527944396838998	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Cutibacterium	0.0059506807578787	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Staphylococcus	0.792868704179758	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Anaerococcus	0.0106636199181186	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Finegoldia	0.00299914310197087	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Peptoniphilus	0.00152337427401695	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Prevotella	0.00290393220984481	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341165	Ic
+Ic_05	Local before decontam	Other	0.130296105874512	Naik_2020::SRR10341165	Ic
+Ic_06	Local before decontam	Corynebacterium	0.864254195537755	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Cutibacterium	0.000212656612734587	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Staphylococcus	0.0643817895053962	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Anaerococcus	0.000762019528965603	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Finegoldia	0.00435946056105903	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Peptoniphilus	0.00419996810150809	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Prevotella	0.0374275638412873	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Porphyromonas	0.000141771075156391	Naik_2020::SRR10341180	Ic
+Ic_06	Local before decontam	Other	0.0242605752361374	Naik_2020::SRR10341180	Ic
+Ic_07	Local before decontam	Corynebacterium	0.808023627861186	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Staphylococcus	0.117811141192879	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Anaerococcus	0.0191155960292067	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Finegoldia	0.0116498482238084	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Peptoniphilus	0.00180490606284355	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Prevotella	0	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Porphyromonas	0.0012306177701206	Naik_2020::SRR10341149	Ic
+Ic_07	Local before decontam	Other	0.0403642628599557	Naik_2020::SRR10341149	Ic
+Ic_08	Local before decontam	Corynebacterium	0.773325861585878	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Cutibacterium	0.00513682637526852	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Staphylococcus	0.08321658727935	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Anaerococcus	0.0191463528532736	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Finegoldia	0.0132623517325114	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Peptoniphilus	0.0304473708788643	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Prevotella	0.0178387970486598	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Porphyromonas	0.0279256561128234	Naik_2020::SRR10341136	Ic
+Ic_08	Local before decontam	Other	0.0297001961333707	Naik_2020::SRR10341136	Ic
+Ic_09	Local before decontam	Corynebacterium	0.503004880409793	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Staphylococcus	0	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Anaerococcus	0.0504174565401525	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Finegoldia	0.0527568265236155	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Peptoniphilus	0.0477957488000645	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Prevotella	0.00108901706126729	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Porphyromonas	0.0224660186342919	Naik_2020::SRR10341142	Ic
+Ic_09	Local before decontam	Other	0.322470052030815	Naik_2020::SRR10341142	Ic
+Ic_10	Local before decontam	Corynebacterium	0.00885864680960329	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Cutibacterium	0.00126552097280047	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Staphylococcus	0	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Anaerococcus	0.0337288850576821	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Finegoldia	0.0189277919410157	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Peptoniphilus	0.0713460374520844	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Prevotella	0.00322799552482439	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Porphyromonas	0.66247271793555	Naik_2020::SRR10341194	Ic
+Ic_10	Local before decontam	Other	0.200172404306439	Naik_2020::SRR10341194	Ic
+Ic_11	Local before decontam	Corynebacterium	0.655228173256144	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Cutibacterium	0.00507325984718502	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Staphylococcus	0.00148124375100293	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Anaerococcus	0.129929764358807	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Finegoldia	0.0571019466011628	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Peptoniphilus	0.0322047078863886	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Prevotella	0.00708528260896399	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Porphyromonas	0.0574846012368385	Naik_2020::SRR10341184	Ic
+Ic_11	Local before decontam	Other	0.0544110204535075	Naik_2020::SRR10341184	Ic
+Ic_12	Local before decontam	Corynebacterium	0.57191372735939	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Cutibacterium	0.00321734985700667	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Staphylococcus	0.0213298379408961	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Anaerococcus	0.0107840800762631	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Finegoldia	0.0246067683508103	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Peptoniphilus	0.0434342230695901	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Prevotella	0.00434938036224976	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Porphyromonas	0.184997616777884	Naik_2020::SRR10341131	Ic
+Ic_12	Local before decontam	Other	0.13536701620591	Naik_2020::SRR10341131	Ic
+Ic_13	Local before decontam	Corynebacterium	0.531904956506509	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Cutibacterium	0.00776460972619534	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Staphylococcus	0.0325179520112091	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Anaerococcus	0.116235623795902	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Finegoldia	0.0239943954696713	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Peptoniphilus	0.101406970634596	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Prevotella	0.00729756553213848	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Porphyromonas	0.0945180687722576	Naik_2020::SRR10341121	Ic
+Ic_13	Local before decontam	Other	0.0843598575515208	Naik_2020::SRR10341121	Ic
+Ic_14	Local before decontam	Corynebacterium	0.159426987060998	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Staphylococcus	0.00125429099551096	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Anaerococcus	0.136981779772907	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Finegoldia	0.188803802482176	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Peptoniphilus	0.20431740163718	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Prevotella	0.117375231053604	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Porphyromonas	0.0827832057037233	Naik_2020::SRR10341174	Ic
+Ic_14	Local before decontam	Other	0.1090573012939	Naik_2020::SRR10341174	Ic
+Ic_15	Local before decontam	Corynebacterium	0.108934348966958	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Staphylococcus	0.00861080681731333	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Anaerococcus	0.00728606730695743	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Finegoldia	0.254502840547219	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Peptoniphilus	0.173489924336993	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Prevotella	0.236746235956487	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Porphyromonas	0.183705704022622	Naik_2020::SRR10341190	Ic
+Ic_15	Local before decontam	Other	0.0267240720454488	Naik_2020::SRR10341190	Ic
+Ic_16	Local before decontam	Corynebacterium	0.0220826194555492	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Staphylococcus	0	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Anaerococcus	0.0378831144108129	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Finegoldia	0.00266514372739387	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Peptoniphilus	0.0805254140491148	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Prevotella	0.0881401104130973	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Porphyromonas	0.16542927850752	Naik_2020::SRR10341176	Ic
+Ic_16	Local before decontam	Other	0.603274319436512	Naik_2020::SRR10341176	Ic
+Ic_17	Local before decontam	Corynebacterium	0.00401261106334193	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Staphylococcus	0	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Anaerococcus	0.00309544282029235	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Finegoldia	0.000745199197477787	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Peptoniphilus	0.00515907136715391	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Prevotella	0.107423330467183	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Porphyromonas	0.0501576382917741	Naik_2020::SRR10341126	Ic
+Ic_17	Local before decontam	Other	0.829406706792777	Naik_2020::SRR10341126	Ic
+Ic_01	Local decontam 0.4	Corynebacterium	0.932163382594417	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Cutibacterium	0.00964696223316913	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Staphylococcus	0.00492610837438424	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Anaerococcus	0.0145217569786535	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Finegoldia	0.00892857142857143	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Peptoniphilus	0.00384852216748768	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Prevotella	0.00246305418719212	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Porphyromonas	0.00107758620689655	Naik_2020::SRR10341170	Ic
+Ic_01	Local decontam 0.4	Other	0.0224240558292282	Naik_2020::SRR10341170	Ic
+Ic_02	Local decontam 0.4	Corynebacterium	0.843951612903226	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Cutibacterium	0.122177419354839	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Staphylococcus	0.0122479838709677	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Anaerococcus	0.00735887096774194	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Finegoldia	0.00131048387096774	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Peptoniphilus	0.00408266129032258	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Prevotella	0.000100806451612903	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341159	Ic
+Ic_02	Local decontam 0.4	Other	0.00877016129032258	Naik_2020::SRR10341159	Ic
+Ic_03	Local decontam 0.4	Corynebacterium	0.742617779386668	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Cutibacterium	0.00533950457671821	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Staphylococcus	0.0264130940683663	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Anaerococcus	0.000814500698143456	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Finegoldia	0.00448621813104411	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Peptoniphilus	0.0119330816569271	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Prevotella	0.000982572270776232	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Porphyromonas	0.00948957956249677	Naik_2020::SRR10341154	Ic
+Ic_03	Local decontam 0.4	Other	0.19792366964886	Naik_2020::SRR10341154	Ic
+Ic_04	Local decontam 0.4	Corynebacterium	0.0768490618590636	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Cutibacterium	0.833426176790824	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Staphylococcus	0.0484896057529182	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Anaerococcus	0.0156230218013319	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Finegoldia	0.00572253310713291	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Peptoniphilus	0.00397538804345074	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Prevotella	0.00343098776998455	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Porphyromonas	0.00022788848656724	Naik_2020::SRR10341148	Ic
+Ic_04	Local decontam 0.4	Other	0.0122553363887271	Naik_2020::SRR10341148	Ic
+Ic_05	Local decontam 0.4	Corynebacterium	0.0530393610407002	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Cutibacterium	0.00597828686211679	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Staphylococcus	0.796546941508441	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Anaerococcus	0.0107130900569133	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Finegoldia	0.00301305657850686	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Peptoniphilus	0.0015304414367019	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Prevotella	0.00291740398871299	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341165	Ic
+Ic_05	Local decontam 0.4	Other	0.126261418527907	Naik_2020::SRR10341165	Ic
+Ic_06	Local decontam 0.4	Corynebacterium	0.864254195537755	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Cutibacterium	0.000212656612734587	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Staphylococcus	0.0643817895053962	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Anaerococcus	0.000762019528965603	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Finegoldia	0.00435946056105903	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Peptoniphilus	0.00419996810150809	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Prevotella	0.0374275638412873	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Porphyromonas	0.000141771075156391	Naik_2020::SRR10341180	Ic
+Ic_06	Local decontam 0.4	Other	0.0242605752361374	Naik_2020::SRR10341180	Ic
+Ic_07	Local decontam 0.4	Corynebacterium	0.808023627861186	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Staphylococcus	0.117811141192879	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Anaerococcus	0.0191155960292067	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Finegoldia	0.0116498482238084	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Peptoniphilus	0.00180490606284355	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Porphyromonas	0.0012306177701206	Naik_2020::SRR10341149	Ic
+Ic_07	Local decontam 0.4	Other	0.0403642628599557	Naik_2020::SRR10341149	Ic
+Ic_08	Local decontam 0.4	Corynebacterium	0.773325861585878	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Cutibacterium	0.00513682637526852	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Staphylococcus	0.08321658727935	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Anaerococcus	0.0191463528532736	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Finegoldia	0.0132623517325114	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Peptoniphilus	0.0304473708788643	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Prevotella	0.0178387970486598	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Porphyromonas	0.0279256561128234	Naik_2020::SRR10341136	Ic
+Ic_08	Local decontam 0.4	Other	0.0297001961333707	Naik_2020::SRR10341136	Ic
+Ic_09	Local decontam 0.4	Corynebacterium	0.503004880409793	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Staphylococcus	0	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Anaerococcus	0.0504174565401525	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Finegoldia	0.0527568265236155	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Peptoniphilus	0.0477957488000645	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Prevotella	0.00108901706126729	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Porphyromonas	0.0224660186342919	Naik_2020::SRR10341142	Ic
+Ic_09	Local decontam 0.4	Other	0.322470052030815	Naik_2020::SRR10341142	Ic
+Ic_10	Local decontam 0.4	Corynebacterium	0.00885864680960329	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Cutibacterium	0.00126552097280047	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Staphylococcus	0	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Anaerococcus	0.0337288850576821	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Finegoldia	0.0189277919410157	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Peptoniphilus	0.0713460374520844	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Prevotella	0.00322799552482439	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Porphyromonas	0.66247271793555	Naik_2020::SRR10341194	Ic
+Ic_10	Local decontam 0.4	Other	0.200172404306439	Naik_2020::SRR10341194	Ic
+Ic_11	Local decontam 0.4	Corynebacterium	0.655228173256144	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Cutibacterium	0.00507325984718502	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Staphylococcus	0.00148124375100293	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Anaerococcus	0.129929764358807	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Finegoldia	0.0571019466011628	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Peptoniphilus	0.0322047078863886	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Prevotella	0.00708528260896399	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Porphyromonas	0.0574846012368385	Naik_2020::SRR10341184	Ic
+Ic_11	Local decontam 0.4	Other	0.0544110204535075	Naik_2020::SRR10341184	Ic
+Ic_12	Local decontam 0.4	Corynebacterium	0.575859379686844	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Cutibacterium	0.00323954646349511	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Staphylococcus	0.014577959085728	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Anaerococcus	0.0108584798128262	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Finegoldia	0.02477653128562	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Peptoniphilus	0.043733877257184	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Prevotella	0.00437938688583598	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Porphyromonas	0.186273921650969	Naik_2020::SRR10341131	Ic
+Ic_12	Local decontam 0.4	Other	0.136300917871498	Naik_2020::SRR10341131	Ic
+Ic_13	Local decontam 0.4	Corynebacterium	0.531904956506509	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Cutibacterium	0.00776460972619534	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Staphylococcus	0.0325179520112091	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Anaerococcus	0.116235623795902	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Finegoldia	0.0239943954696713	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Peptoniphilus	0.101406970634596	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Prevotella	0.00729756553213848	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Porphyromonas	0.0945180687722576	Naik_2020::SRR10341121	Ic
+Ic_13	Local decontam 0.4	Other	0.0843598575515208	Naik_2020::SRR10341121	Ic
+Ic_14	Local decontam 0.4	Corynebacterium	0.159426987060998	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Staphylococcus	0.00125429099551096	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Anaerococcus	0.136981779772907	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Finegoldia	0.188803802482176	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Peptoniphilus	0.20431740163718	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Prevotella	0.117375231053604	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Porphyromonas	0.0827832057037233	Naik_2020::SRR10341174	Ic
+Ic_14	Local decontam 0.4	Other	0.1090573012939	Naik_2020::SRR10341174	Ic
+Ic_15	Local decontam 0.4	Corynebacterium	0.115601935710617	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Staphylococcus	0.00913785179377653	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Anaerococcus	0.00335234799534997	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Finegoldia	0.269052961691314	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Peptoniphilus	0.184108789099462	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Prevotella	0.195436481116007	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Porphyromonas	0.194949849955392	Naik_2020::SRR10341190	Ic
+Ic_15	Local decontam 0.4	Other	0.0283597826380816	Naik_2020::SRR10341190	Ic
+Ic_16	Local decontam 0.4	Corynebacterium	0.0220826194555492	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Staphylococcus	0	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Anaerococcus	0.0378831144108129	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Finegoldia	0.00266514372739387	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Peptoniphilus	0.0805254140491148	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Prevotella	0.0881401104130973	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Porphyromonas	0.16542927850752	Naik_2020::SRR10341176	Ic
+Ic_16	Local decontam 0.4	Other	0.603274319436512	Naik_2020::SRR10341176	Ic
+Ic_17	Local decontam 0.4	Corynebacterium	0.00401261106334193	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Staphylococcus	0	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Anaerococcus	0.00309544282029235	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Finegoldia	0.000745199197477787	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Peptoniphilus	0.00515907136715391	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Prevotella	0.107423330467183	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Porphyromonas	0.0501576382917741	Naik_2020::SRR10341126	Ic
+Ic_17	Local decontam 0.4	Other	0.829406706792777	Naik_2020::SRR10341126	Ic
+Gc_01	Figure digitization (8 genera + Other)	Corynebacterium	0.788888888888889	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Finegoldia	0.0555555555555556	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Porphyromonas	0.0111111111111111	Naik_2020::SRR10341169	Gc
+Gc_01	Figure digitization (8 genera + Other)	Other	0.0666666666666667	Naik_2020::SRR10341169	Gc
+Gc_02	Figure digitization (8 genera + Other)	Corynebacterium	0.533333333333333	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Cutibacterium	0.0555555555555556	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Anaerococcus	0.0444444444444444	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Porphyromonas	0.0333333333333333	Naik_2020::SRR10341158	Gc
+Gc_02	Figure digitization (8 genera + Other)	Other	0.311111111111111	Naik_2020::SRR10341158	Gc
+Gc_03	Figure digitization (8 genera + Other)	Corynebacterium	0.833333333333333	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Staphylococcus	0.0333333333333333	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Finegoldia	0.0444444444444444	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341153	Gc
+Gc_03	Figure digitization (8 genera + Other)	Other	0.0555555555555556	Naik_2020::SRR10341153	Gc
+Gc_04	Figure digitization (8 genera + Other)	Corynebacterium	0.5	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Staphylococcus	0.0777777777777778	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Anaerococcus	0.0555555555555556	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Peptoniphilus	0.0444444444444444	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341147	Gc
+Gc_04	Figure digitization (8 genera + Other)	Other	0.288888888888889	Naik_2020::SRR10341147	Gc
+Gc_05	Figure digitization (8 genera + Other)	Corynebacterium	0.355555555555556	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Staphylococcus	0.433333333333333	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Anaerococcus	0.111111111111111	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341164	Gc
+Gc_05	Figure digitization (8 genera + Other)	Other	0.0666666666666667	Naik_2020::SRR10341164	Gc
+Gc_06	Figure digitization (8 genera + Other)	Corynebacterium	0.377777777777778	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Staphylococcus	0.211111111111111	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Finegoldia	0.166666666666667	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Peptoniphilus	0.0555555555555556	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Prevotella	0.0222222222222222	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341179	Gc
+Gc_06	Figure digitization (8 genera + Other)	Other	0.166666666666667	Naik_2020::SRR10341179	Gc
+Gc_07	Figure digitization (8 genera + Other)	Corynebacterium	0.388888888888889	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Staphylococcus	0.0555555555555556	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Anaerococcus	0.166666666666667	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Finegoldia	0.0666666666666667	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Prevotella	0.0444444444444444	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341160	Gc
+Gc_07	Figure digitization (8 genera + Other)	Other	0.266666666666667	Naik_2020::SRR10341160	Gc
+Gc_08	Figure digitization (8 genera + Other)	Corynebacterium	0.755555555555556	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Prevotella	0.0333333333333333	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Porphyromonas	0.0444444444444444	Naik_2020::SRR10341135	Gc
+Gc_08	Figure digitization (8 genera + Other)	Other	0.0777777777777778	Naik_2020::SRR10341135	Gc
+Gc_09	Figure digitization (8 genera + Other)	Corynebacterium	0.488888888888889	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Porphyromonas	0.0888888888888889	Naik_2020::SRR10341183	Gc
+Gc_09	Figure digitization (8 genera + Other)	Other	0.3	Naik_2020::SRR10341183	Gc
+Gc_10	Figure digitization (8 genera + Other)	Corynebacterium	0.733333333333333	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Staphylococcus	0.2	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341130	Gc
+Gc_10	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341130	Gc
+Gc_11	Figure digitization (8 genera + Other)	Corynebacterium	0.566666666666667	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Staphylococcus	0.0222222222222222	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Anaerococcus	0.2	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Finegoldia	0.1	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Peptoniphilus	0.0555555555555556	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341141	Gc
+Gc_11	Figure digitization (8 genera + Other)	Other	0.0444444444444444	Naik_2020::SRR10341141	Gc
+Gc_12	Figure digitization (8 genera + Other)	Corynebacterium	0.366666666666667	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Anaerococcus	0.111111111111111	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Finegoldia	0.0666666666666667	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Peptoniphilus	0.133333333333333	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Prevotella	0.0333333333333333	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Porphyromonas	0.1	Naik_2020::SRR10341120	Gc
+Gc_12	Figure digitization (8 genera + Other)	Other	0.188888888888889	Naik_2020::SRR10341120	Gc
+Gc_13	Figure digitization (8 genera + Other)	Corynebacterium	0.266666666666667	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Staphylococcus	0.2	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Anaerococcus	0.177777777777778	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Finegoldia	0.155555555555556	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Peptoniphilus	0.0777777777777778	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Porphyromonas	0.0111111111111111	Naik_2020::SRR10341173	Gc
+Gc_13	Figure digitization (8 genera + Other)	Other	0.111111111111111	Naik_2020::SRR10341173	Gc
+Gc_14	Figure digitization (8 genera + Other)	Corynebacterium	0.844444444444444	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Staphylococcus	0.0888888888888889	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341189	Gc
+Gc_14	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341189	Gc
+Gc_15	Figure digitization (8 genera + Other)	Corynebacterium	0.0333333333333333	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Cutibacterium	0.0333333333333333	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Staphylococcus	0.0888888888888889	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Anaerococcus	0.233333333333333	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Finegoldia	0.1	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Peptoniphilus	0.177777777777778	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Prevotella	0.0222222222222222	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Porphyromonas	0.0444444444444444	Naik_2020::SRR10341195	Gc
+Gc_15	Figure digitization (8 genera + Other)	Other	0.266666666666667	Naik_2020::SRR10341195	Gc
+Gc_16	Figure digitization (8 genera + Other)	Corynebacterium	0.111111111111111	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Staphylococcus	0.0333333333333333	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Anaerococcus	0.211111111111111	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Peptoniphilus	0.233333333333333	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Prevotella	0.177777777777778	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341187	Gc
+Gc_16	Figure digitization (8 genera + Other)	Other	0.211111111111111	Naik_2020::SRR10341187	Gc
+Gc_17	Figure digitization (8 genera + Other)	Corynebacterium	0.1	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Staphylococcus	0.0333333333333333	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Anaerococcus	0.0666666666666667	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Finegoldia	0.0777777777777778	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Peptoniphilus	0.111111111111111	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Prevotella	0.311111111111111	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Porphyromonas	0.0222222222222222	Naik_2020::SRR10341125	Gc
+Gc_17	Figure digitization (8 genera + Other)	Other	0.277777777777778	Naik_2020::SRR10341125	Gc
+Gc_01	Local before decontam	Corynebacterium	0.790073667795881	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Cutibacterium	0.0146797870624294	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Staphylococcus	0.0140345216970479	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Anaerococcus	0.0329085336344572	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Finegoldia	0.0816260687207614	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Peptoniphilus	0.0157014572242835	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Prevotella	0.00252728934774426	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Porphyromonas	0.010378017959886	Naik_2020::SRR10341169	Gc
+Gc_01	Local before decontam	Other	0.0380706565575093	Naik_2020::SRR10341169	Gc
+Gc_02	Local before decontam	Corynebacterium	0.529073189875074	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Cutibacterium	0.0654065014062398	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Staphylococcus	0.00366276407874943	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Anaerococcus	0.047746746026555	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Finegoldia	0.0133429262868729	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Peptoniphilus	0.00327032507031199	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Prevotella	0.00294329256328079	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Porphyromonas	0.0160245928445287	Naik_2020::SRR10341158	Gc
+Gc_02	Local before decontam	Other	0.318529661848388	Naik_2020::SRR10341158	Gc
+Gc_03	Local before decontam	Corynebacterium	0.824282923820294	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Cutibacterium	0.000267297213940578	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Staphylococcus	0.036085123881978	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Anaerococcus	0.0245502210342346	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Finegoldia	0.0502929988691272	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Peptoniphilus	0.0202323429628868	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Prevotella	0	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Porphyromonas	0.0101161714814434	Naik_2020::SRR10341153	Gc
+Gc_03	Local before decontam	Other	0.0341729207360954	Naik_2020::SRR10341153	Gc
+Gc_04	Local before decontam	Corynebacterium	0.523597737380716	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Cutibacterium	0.00367027937302992	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Staphylococcus	0.0716783971674079	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Anaerococcus	0.054665572779481	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Finegoldia	0.0301826503735049	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Peptoniphilus	0.0279804827496869	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Prevotella	0.00574290772485859	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Porphyromonas	0.00699512068742174	Naik_2020::SRR10341147	Gc
+Gc_04	Local before decontam	Other	0.275486851763893	Naik_2020::SRR10341147	Gc
+Gc_05	Local before decontam	Corynebacterium	0.335907570690179	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Cutibacterium	0.000912131346913956	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Staphylococcus	0.450836120401338	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Anaerococcus	0.140346609911827	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Finegoldia	0.0145332927941624	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Peptoniphilus	0.0145332927941624	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Prevotella	0.000364852538765582	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Porphyromonas	0.00334448160535117	Naik_2020::SRR10341164	Gc
+Gc_05	Local before decontam	Other	0.0392216479173001	Naik_2020::SRR10341164	Gc
+Gc_06	Local before decontam	Corynebacterium	0.409430353809025	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Cutibacterium	0.00159373434725195	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Staphylococcus	0.178680387960475	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Anaerococcus	0.00514548517827057	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Finegoldia	0.191544100906152	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Peptoniphilus	0.0499066527025181	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Prevotella	0.017872592322754	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Porphyromonas	9.10705341286827e-05	Naik_2020::SRR10341179	Gc
+Gc_06	Local before decontam	Other	0.145735622239424	Naik_2020::SRR10341179	Gc
+Gc_07	Local before decontam	Corynebacterium	0.415296415296415	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Cutibacterium	0.00264600264600265	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Staphylococcus	0.0570780570780571	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Anaerococcus	0.190953190953191	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Finegoldia	0.0853650853650854	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Peptoniphilus	0.00724500724500724	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Prevotella	0.0313110313110313	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Porphyromonas	0.0117180117180117	Naik_2020::SRR10341160	Gc
+Gc_07	Local before decontam	Other	0.198387198387198	Naik_2020::SRR10341160	Gc
+Gc_08	Local before decontam	Corynebacterium	0.812834578018637	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Cutibacterium	0.00541933778335867	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Staphylococcus	0.0105743176260657	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Anaerococcus	0.0352917850769943	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Finegoldia	0.0385962593351398	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Peptoniphilus	0.0139448813693741	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Prevotella	0.00588196417949904	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Porphyromonas	0.0185711453307779	Naik_2020::SRR10341135	Gc
+Gc_08	Local before decontam	Other	0.0588857312801533	Naik_2020::SRR10341135	Gc
+Gc_09	Local before decontam	Corynebacterium	0.433028539761707	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Cutibacterium	0.0115405929620393	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Staphylococcus	0.0165973954003879	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Anaerococcus	0.0535743973399834	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Finegoldia	0.0103629814353006	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Peptoniphilus	0.0751039068994181	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Prevotella	0.0028262676641729	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Porphyromonas	0.117996674979219	Naik_2020::SRR10341183	Gc
+Gc_09	Local before decontam	Other	0.278969243557772	Naik_2020::SRR10341183	Gc
+Gc_10	Local before decontam	Corynebacterium	0.705590600471903	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Cutibacterium	0.00250397264891414	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Staphylococcus	0.227379977849473	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Anaerococcus	0.0344777772427409	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Finegoldia	0.00770453122742813	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Peptoniphilus	0.00804160446862811	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Prevotella	0	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Porphyromonas	0.00346703905234266	Naik_2020::SRR10341130	Gc
+Gc_10	Local before decontam	Other	0.0108344970385708	Naik_2020::SRR10341130	Gc
+Gc_11	Local before decontam	Corynebacterium	0.523214129579435	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Staphylococcus	0.0346244644574626	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Anaerococcus	0.200795663198391	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Finegoldia	0.126694063128443	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Peptoniphilus	0.0751071085074757	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Prevotella	0.00319139634519542	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Porphyromonas	0.00712599457899799	Naik_2020::SRR10341141	Gc
+Gc_11	Local before decontam	Other	0.0292471802045991	Naik_2020::SRR10341141	Gc
+Gc_12	Local before decontam	Corynebacterium	0.380682193046117	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Cutibacterium	0.00151745068285281	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Staphylococcus	0.00699346836445207	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Anaerococcus	0.119812627828726	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Finegoldia	0.0436761892195025	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Peptoniphilus	0.0583888632315102	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Prevotella	0.0166919575113809	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Porphyromonas	0.107211189549383	Naik_2020::SRR10341120	Gc
+Gc_12	Local before decontam	Other	0.265026060566075	Naik_2020::SRR10341120	Gc
+Gc_13	Local before decontam	Corynebacterium	0.311390245793595	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Staphylococcus	0.178180972319144	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Anaerococcus	0.180584632084981	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Finegoldia	0.16686051019617	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Peptoniphilus	0.0869969760409398	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Prevotella	0.00480731953167403	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Porphyromonas	0.00767620376831821	Naik_2020::SRR10341173	Gc
+Gc_13	Local before decontam	Other	0.0635031402651779	Naik_2020::SRR10341173	Gc
+Gc_14	Local before decontam	Corynebacterium	0.877631694166802	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Staphylococcus	0.0679893418731783	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Anaerococcus	0.00521647756414266	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Finegoldia	0.0356897134064724	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Peptoniphilus	0.00131350154492801	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Prevotella	0.000325248001601221	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341189	Gc
+Gc_14	Local before decontam	Other	0.0118340234428752	Naik_2020::SRR10341189	Gc
+Gc_15	Local before decontam	Corynebacterium	0.0306198769709829	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Cutibacterium	0.0411368735976066	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Staphylococcus	0.0896158014439882	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Anaerococcus	0.250545693221193	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Finegoldia	0.0818005586677453	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Peptoniphilus	0.117503396272496	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Prevotella	0.0330010837543694	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Porphyromonas	0.0655747714194129	Naik_2020::SRR10341195	Gc
+Gc_15	Local before decontam	Other	0.290201944652206	Naik_2020::SRR10341195	Gc
+Gc_16	Local before decontam	Corynebacterium	0.0880429314103639	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Staphylococcus	0	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Anaerococcus	0.114120409190005	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Finegoldia	0.0160992788864665	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Peptoniphilus	0.237045111521046	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Prevotella	0.277796411202415	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Porphyromonas	0.0100620493040416	Naik_2020::SRR10341187	Gc
+Gc_16	Local before decontam	Other	0.256833808485662	Naik_2020::SRR10341187	Gc
+Gc_17	Local before decontam	Corynebacterium	0.114427860696517	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Staphylococcus	0.0313649145576465	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Anaerococcus	0.054185593770279	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Finegoldia	0.102098204629029	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Peptoniphilus	0.100584036340039	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Prevotella	0.187540558079169	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Porphyromonas	0.0317975340687865	Naik_2020::SRR10341125	Gc
+Gc_17	Local before decontam	Other	0.378001297858533	Naik_2020::SRR10341125	Gc
+Gc_01	Local decontam 0.4	Corynebacterium	0.797838835794961	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Cutibacterium	0.0148240660295395	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Staphylococcus	0.00434404865334492	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Anaerococcus	0.0332319721980886	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Finegoldia	0.0824283231972198	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Peptoniphilus	0.0158557775847089	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Prevotella	0.00255212858384014	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Porphyromonas	0.0104800173761946	Naik_2020::SRR10341169	Gc
+Gc_01	Local decontam 0.4	Other	0.0384448305821025	Naik_2020::SRR10341169	Gc
+Gc_02	Local decontam 0.4	Corynebacterium	0.529073189875074	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Cutibacterium	0.0654065014062398	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Staphylococcus	0.00366276407874943	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Anaerococcus	0.047746746026555	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Finegoldia	0.0133429262868729	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Peptoniphilus	0.00327032507031199	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Prevotella	0.00294329256328079	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Porphyromonas	0.0160245928445287	Naik_2020::SRR10341158	Gc
+Gc_02	Local decontam 0.4	Other	0.318529661848388	Naik_2020::SRR10341158	Gc
+Gc_03	Local decontam 0.4	Corynebacterium	0.824282923820294	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Cutibacterium	0.000267297213940578	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Staphylococcus	0.036085123881978	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Anaerococcus	0.0245502210342346	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Finegoldia	0.0502929988691272	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Peptoniphilus	0.0202323429628868	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Porphyromonas	0.0101161714814434	Naik_2020::SRR10341153	Gc
+Gc_03	Local decontam 0.4	Other	0.0341729207360954	Naik_2020::SRR10341153	Gc
+Gc_04	Local decontam 0.4	Corynebacterium	0.525503791982665	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Cutibacterium	0.00368364030335861	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Staphylococcus	0.0719393282773564	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Anaerococcus	0.0548645720476706	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Finegoldia	0.0302925243770314	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Peptoniphilus	0.0280823401950163	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Prevotella	0.00576381365113759	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Porphyromonas	0.00702058504875406	Naik_2020::SRR10341147	Gc
+Gc_04	Local decontam 0.4	Other	0.27284940411701	Naik_2020::SRR10341147	Gc
+Gc_05	Local decontam 0.4	Corynebacterium	0.338978890525282	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Cutibacterium	0.000920471281296024	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Staphylococcus	0.445814923907707	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Anaerococcus	0.141629847815415	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Finegoldia	0.01466617574865	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Peptoniphilus	0.01466617574865	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Prevotella	0.000368188512518409	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Porphyromonas	0.00337506136475209	Naik_2020::SRR10341164	Gc
+Gc_05	Local decontam 0.4	Other	0.039580265095729	Naik_2020::SRR10341164	Gc
+Gc_06	Local decontam 0.4	Corynebacterium	0.409430353809025	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Cutibacterium	0.00159373434725195	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Staphylococcus	0.178680387960475	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Anaerococcus	0.00514548517827057	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Finegoldia	0.191544100906152	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Peptoniphilus	0.0499066527025181	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Prevotella	0.017872592322754	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Porphyromonas	9.10705341286827e-05	Naik_2020::SRR10341179	Gc
+Gc_06	Local decontam 0.4	Other	0.145735622239424	Naik_2020::SRR10341179	Gc
+Gc_07	Local decontam 0.4	Corynebacterium	0.423405485259169	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Cutibacterium	0.00269766844370223	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Staphylococcus	0.0581925621427195	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Anaerococcus	0.194681739353844	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Finegoldia	0.0870319224099171	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Peptoniphilus	0.00738647311966086	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Prevotella	0.031922409917143	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Porphyromonas	0.0119468173935384	Naik_2020::SRR10341160	Gc
+Gc_07	Local decontam 0.4	Other	0.182734921960306	Naik_2020::SRR10341160	Gc
+Gc_08	Local decontam 0.4	Corynebacterium	0.812834578018637	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Cutibacterium	0.00541933778335867	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Staphylococcus	0.0105743176260657	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Anaerococcus	0.0352917850769943	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Finegoldia	0.0385962593351398	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Peptoniphilus	0.0139448813693741	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Prevotella	0.00588196417949904	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Porphyromonas	0.0185711453307779	Naik_2020::SRR10341135	Gc
+Gc_08	Local decontam 0.4	Other	0.0588857312801533	Naik_2020::SRR10341135	Gc
+Gc_09	Local decontam 0.4	Corynebacterium	0.433028539761707	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Cutibacterium	0.0115405929620393	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Staphylococcus	0.0165973954003879	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Anaerococcus	0.0535743973399834	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Finegoldia	0.0103629814353006	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Peptoniphilus	0.0751039068994181	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Prevotella	0.0028262676641729	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Porphyromonas	0.117996674979219	Naik_2020::SRR10341183	Gc
+Gc_09	Local decontam 0.4	Other	0.278969243557772	Naik_2020::SRR10341183	Gc
+Gc_10	Local decontam 0.4	Corynebacterium	0.714397152747306	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Cutibacterium	0.00253522500121886	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Staphylococcus	0.217736824143143	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Anaerococcus	0.0349080980937058	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Finegoldia	0.00780069231144264	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Peptoniphilus	0.00814197260006826	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Porphyromonas	0.00351031154014919	Naik_2020::SRR10341130	Gc
+Gc_10	Local decontam 0.4	Other	0.0109697235629662	Naik_2020::SRR10341130	Gc
+Gc_11	Local decontam 0.4	Corynebacterium	0.523214129579435	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Staphylococcus	0.0346244644574626	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Anaerococcus	0.200795663198391	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Finegoldia	0.126694063128443	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Peptoniphilus	0.0751071085074757	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Prevotella	0.00319139634519542	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Porphyromonas	0.00712599457899799	Naik_2020::SRR10341141	Gc
+Gc_11	Local decontam 0.4	Other	0.0292471802045991	Naik_2020::SRR10341141	Gc
+Gc_12	Local decontam 0.4	Corynebacterium	0.380682193046117	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Cutibacterium	0.00151745068285281	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Staphylococcus	0.00699346836445207	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Anaerococcus	0.119812627828726	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Finegoldia	0.0436761892195025	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Peptoniphilus	0.0583888632315102	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Prevotella	0.0166919575113809	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Porphyromonas	0.107211189549383	Naik_2020::SRR10341120	Gc
+Gc_12	Local decontam 0.4	Other	0.265026060566075	Naik_2020::SRR10341120	Gc
+Gc_13	Local decontam 0.4	Corynebacterium	0.31279694680271	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Staphylococcus	0.178985902328842	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Anaerococcus	0.176882934808007	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Finegoldia	0.167614300179142	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Peptoniphilus	0.087389983643586	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Prevotella	0.00482903652932471	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Porphyromonas	0.00771088090972817	Naik_2020::SRR10341173	Gc
+Gc_13	Local decontam 0.4	Other	0.0637900147986603	Naik_2020::SRR10341173	Gc
+Gc_14	Local decontam 0.4	Corynebacterium	0.88129184619443	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Staphylococcus	0.0682728905749494	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Anaerococcus	0.00429610461391586	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Finegoldia	0.0358385569108244	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Peptoniphilus	0.00131897948672855	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Prevotella	0.000326604444332785	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341189	Gc
+Gc_14	Local decontam 0.4	Other	0.0086550177748188	Naik_2020::SRR10341189	Gc
+Gc_15	Local decontam 0.4	Corynebacterium	0.0306268893706678	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Cutibacterium	0.0411462945433448	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Staphylococcus	0.0896363247732755	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Anaerococcus	0.250603071849522	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Finegoldia	0.081819292192128	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Peptoniphilus	0.117530306268894	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Prevotella	0.0330086414852362	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Porphyromonas	0.0655897890011909	Naik_2020::SRR10341195	Gc
+Gc_15	Local decontam 0.4	Other	0.290039390515741	Naik_2020::SRR10341195	Gc
+Gc_16	Local decontam 0.4	Corynebacterium	0.0880429314103639	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Staphylococcus	0	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Anaerococcus	0.114120409190005	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Finegoldia	0.0160992788864665	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Peptoniphilus	0.237045111521046	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Prevotella	0.277796411202415	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Porphyromonas	0.0100620493040416	Naik_2020::SRR10341187	Gc
+Gc_16	Local decontam 0.4	Other	0.256833808485662	Naik_2020::SRR10341187	Gc
+Gc_17	Local decontam 0.4	Corynebacterium	0.114427860696517	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Staphylococcus	0.0313649145576465	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Anaerococcus	0.054185593770279	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Finegoldia	0.102098204629029	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Peptoniphilus	0.100584036340039	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Prevotella	0.187540558079169	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Porphyromonas	0.0317975340687865	Naik_2020::SRR10341125	Gc
+Gc_17	Local decontam 0.4	Other	0.378001297858533	Naik_2020::SRR10341125	Gc
+Ax_01	Figure digitization (8 genera + Other)	Corynebacterium	0.522222222222222	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Cutibacterium	0.155555555555556	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Staphylococcus	0.133333333333333	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341118	Ax
+Ax_01	Figure digitization (8 genera + Other)	Other	0.111111111111111	Naik_2020::SRR10341118	Ax
+Ax_02	Figure digitization (8 genera + Other)	Corynebacterium	0.388888888888889	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Anaerococcus	0.133333333333333	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Peptoniphilus	0.0555555555555556	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Prevotella	0.0444444444444444	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341162	Ax
+Ax_02	Figure digitization (8 genera + Other)	Other	0.366666666666667	Naik_2020::SRR10341162	Ax
+Ax_03	Figure digitization (8 genera + Other)	Corynebacterium	0.0777777777777778	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Cutibacterium	0.0888888888888889	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Staphylococcus	0.0333333333333333	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341156	Ax
+Ax_03	Figure digitization (8 genera + Other)	Other	0.766666666666667	Naik_2020::SRR10341156	Ax
+Ax_04	Figure digitization (8 genera + Other)	Corynebacterium	0.344444444444444	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Cutibacterium	0.0777777777777778	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Staphylococcus	0.555555555555556	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341151	Ax
+Ax_04	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341151	Ax
+Ax_05	Figure digitization (8 genera + Other)	Corynebacterium	0.0777777777777778	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Staphylococcus	0.766666666666667	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Anaerococcus	0.111111111111111	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341167	Ax
+Ax_05	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341167	Ax
+Ax_06	Figure digitization (8 genera + Other)	Corynebacterium	0	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Staphylococcus	0.977777777777778	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341182	Ax
+Ax_06	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341182	Ax
+Ax_07	Figure digitization (8 genera + Other)	Corynebacterium	0.0555555555555556	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Staphylococcus	0.922222222222222	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341129	Ax
+Ax_07	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341129	Ax
+Ax_08	Figure digitization (8 genera + Other)	Corynebacterium	0.244444444444444	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Staphylococcus	0.611111111111111	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Anaerococcus	0.0888888888888889	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341127	Ax
+Ax_08	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341127	Ax
+Ax_09	Figure digitization (8 genera + Other)	Corynebacterium	0.4	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Staphylococcus	0.455555555555556	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Anaerococcus	0.122222222222222	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341139	Ax
+Ax_09	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341139	Ax
+Ax_10	Figure digitization (8 genera + Other)	Corynebacterium	0.455555555555556	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Anaerococcus	0.333333333333333	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Peptoniphilus	0.0777777777777778	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Porphyromonas	0.0111111111111111	Naik_2020::SRR10341186	Ax
+Ax_10	Figure digitization (8 genera + Other)	Other	0.0777777777777778	Naik_2020::SRR10341186	Ax
+Ax_11	Figure digitization (8 genera + Other)	Corynebacterium	0.433333333333333	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Staphylococcus	0.477777777777778	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Anaerococcus	0.0777777777777778	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341133	Ax
+Ax_11	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341133	Ax
+Ax_12	Figure digitization (8 genera + Other)	Corynebacterium	0.644444444444444	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Staphylococcus	0.188888888888889	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Porphyromonas	0.0555555555555556	Naik_2020::SRR10341144	Ax
+Ax_12	Figure digitization (8 genera + Other)	Other	0.0555555555555556	Naik_2020::SRR10341144	Ax
+Ax_13	Figure digitization (8 genera + Other)	Corynebacterium	0.244444444444444	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Staphylococcus	0.711111111111111	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341123	Ax
+Ax_13	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341123	Ax
+Ax_14	Figure digitization (8 genera + Other)	Corynebacterium	0.588888888888889	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Staphylococcus	0.3	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Finegoldia	0.0333333333333333	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341177	Ax
+Ax_14	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341177	Ax
+Ax_15	Figure digitization (8 genera + Other)	Corynebacterium	0.855555555555556	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Staphylococcus	0.1	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341192	Ax
+Ax_15	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341192	Ax
+Ax_16	Figure digitization (8 genera + Other)	Corynebacterium	0.0111111111111111	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341199	Ax
+Ax_16	Figure digitization (8 genera + Other)	Other	0.988888888888889	Naik_2020::SRR10341199	Ax
+Ax_17	Figure digitization (8 genera + Other)	Corynebacterium	0.0888888888888889	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Anaerococcus	0.266666666666667	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Finegoldia	0.1	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Peptoniphilus	0.111111111111111	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Porphyromonas	0.211111111111111	Naik_2020::SRR10341197	Ax
+Ax_17	Figure digitization (8 genera + Other)	Other	0.222222222222222	Naik_2020::SRR10341197	Ax
+Ax_01	Local before decontam	Corynebacterium	0.556242126102346	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Cutibacterium	0.18351430799688	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Staphylococcus	0.130961665366849	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Anaerococcus	0.0383946247525346	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Finegoldia	0.015297858299838	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Peptoniphilus	0.0213570100185974	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Prevotella	0	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341118	Ax
+Ax_01	Local before decontam	Other	0.0542324074629552	Naik_2020::SRR10341118	Ax
+Ax_02	Local before decontam	Corynebacterium	0.365712298597427	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Cutibacterium	0.024226266373015	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Staphylococcus	0.00197055755187203	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Anaerococcus	0.163556276805378	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Finegoldia	0.00625941810594645	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Peptoniphilus	0.0658398052625478	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Prevotella	0.0142575634635447	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Porphyromonas	0.00788223020748812	Naik_2020::SRR10341162	Ax
+Ax_02	Local before decontam	Other	0.350295583632781	Naik_2020::SRR10341162	Ax
+Ax_03	Local before decontam	Corynebacterium	0.0892217950417606	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Cutibacterium	0.102280259843564	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Staphylococcus	0.0492509611560387	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Finegoldia	0.00364576428476733	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Peptoniphilus	0.000861726103672279	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Prevotella	0.000596579610234655	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Porphyromonas	0.00271775155773565	Naik_2020::SRR10341156	Ax
+Ax_03	Local before decontam	Other	0.751425162402227	Naik_2020::SRR10341156	Ax
+Ax_04	Local before decontam	Corynebacterium	0.34512624408033	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Cutibacterium	0.0635398992073341	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Staphylococcus	0.591333856712336	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Finegoldia	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Prevotella	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local before decontam	Other	0	Naik_2020::SRR10341151	Ax
+Ax_05	Local before decontam	Corynebacterium	0.0949259803367612	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Cutibacterium	0.00173277583154405	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Staphylococcus	0.750329604098392	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Anaerococcus	0.133762760387238	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Finegoldia	0.0176291106339699	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Prevotella	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local before decontam	Other	0.00161976871209553	Naik_2020::SRR10341167	Ax
+Ax_06	Local before decontam	Corynebacterium	0.0194246999158002	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Staphylococcus	0.980477393330592	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Finegoldia	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Prevotella	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local before decontam	Other	9.79067536078639e-05	Naik_2020::SRR10341182	Ax
+Ax_07	Local before decontam	Corynebacterium	0.0836376282385672	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Cutibacterium	0.000782472613458529	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Staphylococcus	0.915579899147974	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Finegoldia	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Prevotella	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local before decontam	Other	0	Naik_2020::SRR10341129	Ax
+Ax_08	Local before decontam	Corynebacterium	0.216103330876417	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Cutibacterium	0.00294829946298831	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Staphylococcus	0.642904776947106	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Anaerococcus	0.0916078761714225	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Finegoldia	0.0297988838580604	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Peptoniphilus	0.012775964339616	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Prevotella	0	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341127	Ax
+Ax_08	Local before decontam	Other	0.00386086834438946	Naik_2020::SRR10341127	Ax
+Ax_09	Local before decontam	Corynebacterium	0.470282697547684	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Cutibacterium	0.000681198910081744	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Staphylococcus	0.37900204359673	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Anaerococcus	0.138964577656676	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Finegoldia	0.00289509536784741	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Peptoniphilus	0.00553474114441417	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Prevotella	0.00221389645776567	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341139	Ax
+Ax_09	Local before decontam	Other	0.00042574931880109	Naik_2020::SRR10341139	Ax
+Ax_10	Local before decontam	Corynebacterium	0.441728283285549	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Cutibacterium	0.000628741009003571	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Staphylococcus	0.026759217343192	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Anaerococcus	0.347718927619335	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Finegoldia	0.0151275086766259	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Peptoniphilus	0.0702177958855188	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Prevotella	0.00100598561440571	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Porphyromonas	0.0372717670137317	Naik_2020::SRR10341186	Ax
+Ax_10	Local before decontam	Other	0.0595417735526382	Naik_2020::SRR10341186	Ax
+Ax_11	Local before decontam	Corynebacterium	0.347472734899329	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Staphylococcus	0.565960570469799	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Anaerococcus	0.0857277684563758	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Finegoldia	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Peptoniphilus	0.000629194630872483	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Prevotella	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local before decontam	Other	0.000209731543624161	Naik_2020::SRR10341133	Ax
+Ax_12	Local before decontam	Corynebacterium	0.618059920385502	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Staphylococcus	0.197569662685942	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Anaerococcus	0.0454042081949059	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Finegoldia	0.00514800514800515	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Peptoniphilus	0.0140372931070605	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Prevotella	0.00428002753584149	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Porphyromonas	0.0724611654844213	Naik_2020::SRR10341144	Ax
+Ax_12	Local before decontam	Other	0.0430397174583221	Naik_2020::SRR10341144	Ax
+Ax_13	Local before decontam	Corynebacterium	0.248750715239367	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Cutibacterium	0.00816326530612245	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Staphylococcus	0.710242227732214	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Anaerococcus	0.0156399008201411	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Finegoldia	0.00797253480831585	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Peptoniphilus	0.00900247949647149	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Prevotella	0	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341123	Ax
+Ax_13	Local before decontam	Other	0.000228876597367919	Naik_2020::SRR10341123	Ax
+Ax_14	Local before decontam	Corynebacterium	0.611846093499269	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Cutibacterium	0.000356595228755839	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Staphylococcus	0.295367827978462	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Anaerococcus	0.012766109189459	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Finegoldia	0.0326997824769105	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Peptoniphilus	0.0233569874835075	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Prevotella	0.00381556894768748	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Porphyromonas	0.00292408087579788	Naik_2020::SRR10341177	Ax
+Ax_14	Local before decontam	Other	0.0168669543201512	Naik_2020::SRR10341177	Ax
+Ax_15	Local before decontam	Corynebacterium	0.905079689094763	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Staphylococcus	0.0736885788310771	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Finegoldia	0.00531634495676264	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Peptoniphilus	0.000347693446539329	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Prevotella	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local before decontam	Other	0.0155676936708577	Naik_2020::SRR10341192	Ax
+Ax_16	Local before decontam	Corynebacterium	0.0270051106040319	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Staphylococcus	0.000358308031757407	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Finegoldia	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Prevotella	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local before decontam	Other	0.972636581364211	Naik_2020::SRR10341199	Ax
+Ax_17	Local before decontam	Corynebacterium	0.0964130003963535	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Cutibacterium	0.000382198063529811	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Staphylococcus	0.00217994451050337	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Anaerococcus	0.252420587735689	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Finegoldia	0.0977436158767907	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Peptoniphilus	0.117660381631844	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Prevotella	0.00564803804994055	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Porphyromonas	0.236481512938112	Naik_2020::SRR10341197	Ax
+Ax_17	Local before decontam	Other	0.191070720797237	Naik_2020::SRR10341197	Ax
+Ax_01	Local decontam 0.4	Corynebacterium	0.556242126102346	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Cutibacterium	0.18351430799688	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Staphylococcus	0.130961665366849	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Anaerococcus	0.0383946247525346	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Finegoldia	0.015297858299838	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Peptoniphilus	0.0213570100185974	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341118	Ax
+Ax_01	Local decontam 0.4	Other	0.0542324074629552	Naik_2020::SRR10341118	Ax
+Ax_02	Local decontam 0.4	Corynebacterium	0.366391824410638	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Cutibacterium	0.0242712809197538	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Staphylococcus	0.00197421902218093	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Anaerococcus	0.163860178841017	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Finegoldia	0.00627104865869237	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Peptoniphilus	0.0659621414469864	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Prevotella	0.0142840552781326	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Porphyromonas	0.00789687608872373	Naik_2020::SRR10341162	Ax
+Ax_02	Local decontam 0.4	Other	0.349088375333875	Naik_2020::SRR10341162	Ax
+Ax_03	Local decontam 0.4	Corynebacterium	0.0892868988391377	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Cutibacterium	0.102354892205638	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Staphylococcus	0.0492868988391376	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Finegoldia	0.00364842454394693	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Peptoniphilus	0.000862354892205638	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Prevotella	0.000597014925373134	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Porphyromonas	0.00271973466003317	Naik_2020::SRR10341156	Ax
+Ax_03	Local decontam 0.4	Other	0.751243781094527	Naik_2020::SRR10341156	Ax
+Ax_04	Local decontam 0.4	Corynebacterium	0.34512624408033	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Cutibacterium	0.0635398992073341	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Staphylococcus	0.591333856712336	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341151	Ax
+Ax_04	Local decontam 0.4	Other	0	Naik_2020::SRR10341151	Ax
+Ax_05	Local decontam 0.4	Corynebacterium	0.0949259803367612	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Cutibacterium	0.00173277583154405	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Staphylococcus	0.750329604098392	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Anaerococcus	0.133762760387238	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Finegoldia	0.0176291106339699	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341167	Ax
+Ax_05	Local decontam 0.4	Other	0.00161976871209553	Naik_2020::SRR10341167	Ax
+Ax_06	Local decontam 0.4	Corynebacterium	0.0194246999158002	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Staphylococcus	0.980477393330592	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341182	Ax
+Ax_06	Local decontam 0.4	Other	9.79067536078639e-05	Naik_2020::SRR10341182	Ax
+Ax_07	Local decontam 0.4	Corynebacterium	0.0836376282385672	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Cutibacterium	0.000782472613458529	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Staphylococcus	0.915579899147974	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341129	Ax
+Ax_07	Local decontam 0.4	Other	0	Naik_2020::SRR10341129	Ax
+Ax_08	Local decontam 0.4	Corynebacterium	0.216103330876417	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Cutibacterium	0.00294829946298831	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Staphylococcus	0.642904776947106	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Anaerococcus	0.0916078761714225	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Finegoldia	0.0297988838580604	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Peptoniphilus	0.012775964339616	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341127	Ax
+Ax_08	Local decontam 0.4	Other	0.00386086834438946	Naik_2020::SRR10341127	Ax
+Ax_09	Local decontam 0.4	Corynebacterium	0.470282697547684	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Cutibacterium	0.000681198910081744	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Staphylococcus	0.37900204359673	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Anaerococcus	0.138964577656676	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Finegoldia	0.00289509536784741	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Peptoniphilus	0.00553474114441417	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Prevotella	0.00221389645776567	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341139	Ax
+Ax_09	Local decontam 0.4	Other	0.00042574931880109	Naik_2020::SRR10341139	Ax
+Ax_10	Local decontam 0.4	Corynebacterium	0.441728283285549	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Cutibacterium	0.000628741009003571	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Staphylococcus	0.026759217343192	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Anaerococcus	0.347718927619335	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Finegoldia	0.0151275086766259	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Peptoniphilus	0.0702177958855188	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Prevotella	0.00100598561440571	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Porphyromonas	0.0372717670137317	Naik_2020::SRR10341186	Ax
+Ax_10	Local decontam 0.4	Other	0.0595417735526382	Naik_2020::SRR10341186	Ax
+Ax_11	Local decontam 0.4	Corynebacterium	0.347472734899329	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Staphylococcus	0.565960570469799	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Anaerococcus	0.0857277684563758	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Peptoniphilus	0.000629194630872483	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341133	Ax
+Ax_11	Local decontam 0.4	Other	0.000209731543624161	Naik_2020::SRR10341133	Ax
+Ax_12	Local decontam 0.4	Corynebacterium	0.618059920385502	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Staphylococcus	0.197569662685942	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Anaerococcus	0.0454042081949059	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Finegoldia	0.00514800514800515	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Peptoniphilus	0.0140372931070605	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Prevotella	0.00428002753584149	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Porphyromonas	0.0724611654844213	Naik_2020::SRR10341144	Ax
+Ax_12	Local decontam 0.4	Other	0.0430397174583221	Naik_2020::SRR10341144	Ax
+Ax_13	Local decontam 0.4	Corynebacterium	0.248750715239367	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Cutibacterium	0.00816326530612245	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Staphylococcus	0.710242227732214	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Anaerococcus	0.0156399008201411	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Finegoldia	0.00797253480831585	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Peptoniphilus	0.00900247949647149	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341123	Ax
+Ax_13	Local decontam 0.4	Other	0.000228876597367919	Naik_2020::SRR10341123	Ax
+Ax_14	Local decontam 0.4	Corynebacterium	0.611846093499269	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Cutibacterium	0.000356595228755839	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Staphylococcus	0.295367827978462	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Anaerococcus	0.012766109189459	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Finegoldia	0.0326997824769105	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Peptoniphilus	0.0233569874835075	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Prevotella	0.00381556894768748	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Porphyromonas	0.00292408087579788	Naik_2020::SRR10341177	Ax
+Ax_14	Local decontam 0.4	Other	0.0168669543201512	Naik_2020::SRR10341177	Ax
+Ax_15	Local decontam 0.4	Corynebacterium	0.905079689094763	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Staphylococcus	0.0736885788310771	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Finegoldia	0.00531634495676264	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Peptoniphilus	0.000347693446539329	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341192	Ax
+Ax_15	Local decontam 0.4	Other	0.0155676936708577	Naik_2020::SRR10341192	Ax
+Ax_16	Local decontam 0.4	Corynebacterium	0.0270051106040319	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Staphylococcus	0.000358308031757407	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341199	Ax
+Ax_16	Local decontam 0.4	Other	0.972636581364211	Naik_2020::SRR10341199	Ax
+Ax_17	Local decontam 0.4	Corynebacterium	0.0964130003963535	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Cutibacterium	0.000382198063529811	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Staphylococcus	0.00217994451050337	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Anaerococcus	0.252420587735689	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Finegoldia	0.0977436158767907	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Peptoniphilus	0.117660381631844	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Prevotella	0.00564803804994055	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Porphyromonas	0.236481512938112	Naik_2020::SRR10341197	Ax
+Ax_17	Local decontam 0.4	Other	0.191070720797237	Naik_2020::SRR10341197	Ax
+Im_01	Figure digitization (8 genera + Other)	Corynebacterium	0.166666666666667	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Cutibacterium	0.677777777777778	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Staphylococcus	0.0777777777777778	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341117	Im
+Im_01	Figure digitization (8 genera + Other)	Other	0.0333333333333333	Naik_2020::SRR10341117	Im
+Im_02	Figure digitization (8 genera + Other)	Corynebacterium	0.122222222222222	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Cutibacterium	0.644444444444444	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Staphylococcus	0.0333333333333333	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341161	Im
+Im_02	Figure digitization (8 genera + Other)	Other	0.133333333333333	Naik_2020::SRR10341161	Im
+Im_03	Figure digitization (8 genera + Other)	Corynebacterium	0.455555555555556	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Staphylococcus	0.522222222222222	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Anaerococcus	0	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341155	Im
+Im_03	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341155	Im
+Im_04	Figure digitization (8 genera + Other)	Corynebacterium	0	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Cutibacterium	0.977777777777778	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Staphylococcus	0.0111111111111111	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341150	Im
+Im_04	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341150	Im
+Im_05	Figure digitization (8 genera + Other)	Corynebacterium	0.0666666666666667	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Staphylococcus	0.822222222222222	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Anaerococcus	0.0888888888888889	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341166	Im
+Im_05	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341166	Im
+Im_06	Figure digitization (8 genera + Other)	Corynebacterium	0.377777777777778	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Staphylococcus	0.311111111111111	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Prevotella	0.0222222222222222	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341145	Im
+Im_06	Figure digitization (8 genera + Other)	Other	0.233333333333333	Naik_2020::SRR10341145	Im
+Im_07	Figure digitization (8 genera + Other)	Corynebacterium	0.322222222222222	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Cutibacterium	0.0444444444444444	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Staphylococcus	0.2	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Anaerococcus	0.0444444444444444	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341132	Im
+Im_07	Figure digitization (8 genera + Other)	Other	0.366666666666667	Naik_2020::SRR10341132	Im
+Im_08	Figure digitization (8 genera + Other)	Corynebacterium	0.277777777777778	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Staphylococcus	0.666666666666667	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341191	Im
+Im_08	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341191	Im
+Im_09	Figure digitization (8 genera + Other)	Corynebacterium	0.255555555555556	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Cutibacterium	0.0666666666666667	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Staphylococcus	0.266666666666667	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Anaerococcus	0.0555555555555556	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Finegoldia	0.0444444444444444	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Prevotella	0.0333333333333333	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341128	Im
+Im_09	Figure digitization (8 genera + Other)	Other	0.244444444444444	Naik_2020::SRR10341128	Im
+Im_10	Figure digitization (8 genera + Other)	Corynebacterium	0.377777777777778	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Staphylococcus	0.577777777777778	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341181	Im
+Im_10	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341181	Im
+Im_11	Figure digitization (8 genera + Other)	Corynebacterium	0.944444444444444	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Peptoniphilus	0	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341137	Im
+Im_11	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341137	Im
+Im_12	Figure digitization (8 genera + Other)	Corynebacterium	0.588888888888889	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Anaerococcus	0.155555555555556	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Peptoniphilus	0.0666666666666667	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Prevotella	0.0111111111111111	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Porphyromonas	0.0777777777777778	Naik_2020::SRR10341185	Im
+Im_12	Figure digitization (8 genera + Other)	Other	0.0888888888888889	Naik_2020::SRR10341185	Im
+Im_13	Figure digitization (8 genera + Other)	Corynebacterium	0.833333333333333	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Staphylococcus	0.1	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Peptoniphilus	0.0111111111111111	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341143	Im
+Im_13	Figure digitization (8 genera + Other)	Other	0	Naik_2020::SRR10341143	Im
+Im_14	Figure digitization (8 genera + Other)	Corynebacterium	0.9	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Staphylococcus	0	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Anaerococcus	0.0333333333333333	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Finegoldia	0.0111111111111111	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341122	Im
+Im_14	Figure digitization (8 genera + Other)	Other	0.0222222222222222	Naik_2020::SRR10341122	Im
+Im_15	Figure digitization (8 genera + Other)	Corynebacterium	0.133333333333333	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Cutibacterium	0.0111111111111111	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Staphylococcus	0.0555555555555556	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Anaerococcus	0.588888888888889	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Finegoldia	0.133333333333333	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Peptoniphilus	0.0666666666666667	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341175	Im
+Im_15	Figure digitization (8 genera + Other)	Other	0.0111111111111111	Naik_2020::SRR10341175	Im
+Im_16	Figure digitization (8 genera + Other)	Corynebacterium	0.577777777777778	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Staphylococcus	0.333333333333333	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Anaerococcus	0.0222222222222222	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Finegoldia	0	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Peptoniphilus	0.0222222222222222	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Prevotella	0	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Porphyromonas	0	Naik_2020::SRR10341138	Im
+Im_16	Figure digitization (8 genera + Other)	Other	0.0444444444444444	Naik_2020::SRR10341138	Im
+Im_17	Figure digitization (8 genera + Other)	Corynebacterium	0.333333333333333	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Cutibacterium	0	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Staphylococcus	0.433333333333333	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Anaerococcus	0.0111111111111111	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Finegoldia	0.0222222222222222	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Peptoniphilus	0.0333333333333333	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Prevotella	0.0333333333333333	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Porphyromonas	0.0555555555555556	Naik_2020::SRR10341193	Im
+Im_17	Figure digitization (8 genera + Other)	Other	0.0777777777777778	Naik_2020::SRR10341193	Im
+Im_01	Local before decontam	Corynebacterium	0.202010596386361	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Cutibacterium	0.680070642575737	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Staphylococcus	0.0610650726803423	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Anaerococcus	0.00910202418149708	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Finegoldia	0.00903409862790382	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Peptoniphilus	0.00074718108952588	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Prevotella	0	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341117	Im
+Im_01	Local before decontam	Other	0.0379703844586333	Naik_2020::SRR10341117	Im
+Im_02	Local before decontam	Corynebacterium	0.111058320465613	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Cutibacterium	0.708813398265827	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Staphylococcus	0.0367026962822188	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Anaerococcus	0.0111652215227462	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Finegoldia	0.0127093479035515	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Peptoniphilus	0.00273191590450172	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Prevotella	0.00801757928495071	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341161	Im
+Im_02	Local before decontam	Other	0.10880152037059	Naik_2020::SRR10341161	Im
+Im_03	Local before decontam	Corynebacterium	0.504938487123182	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Cutibacterium	0.000698279109510378	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Staphylococcus	0.49277373000487	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Finegoldia	0	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Prevotella	0	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341155	Im
+Im_03	Local before decontam	Other	0.0015895037624381	Naik_2020::SRR10341155	Im
+Im_04	Local before decontam	Corynebacterium	0.00152112987683457	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Cutibacterium	0.989637878899624	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Staphylococcus	0.00551294343240652	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Finegoldia	0	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Prevotella	0	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341150	Im
+Im_04	Local before decontam	Other	0.00332804779113504	Naik_2020::SRR10341150	Im
+Im_05	Local before decontam	Corynebacterium	0.0868087621439917	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Cutibacterium	0.0027704924088508	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Staphylococcus	0.791806730449559	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Anaerococcus	0.103948875180082	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Finegoldia	0.0120793469025895	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Peptoniphilus	0	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Prevotella	0	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341166	Im
+Im_05	Local before decontam	Other	0.00258579291492741	Naik_2020::SRR10341166	Im
+Im_06	Local before decontam	Corynebacterium	0.415695310382217	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Cutibacterium	0	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Staphylococcus	0.372187584711304	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Anaerococcus	0.0117918134995934	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Finegoldia	0.0262943887232312	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Peptoniphilus	0.00555706153429114	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Prevotella	0.00718351856871781	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341145	Im
+Im_06	Local before decontam	Other	0.161290322580645	Naik_2020::SRR10341145	Im
+Im_07	Local before decontam	Corynebacterium	0.398072087175189	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Cutibacterium	0.0422464375523889	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Staphylococcus	0.253562447611065	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Anaerococcus	0.020452640402347	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Finegoldia	0.00653813914501257	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Peptoniphilus	0.00234702430846605	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Prevotella	0	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341132	Im
+Im_07	Local before decontam	Other	0.276781223805532	Naik_2020::SRR10341132	Im
+Im_08	Local before decontam	Corynebacterium	0.334306823456599	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Cutibacterium	0.000116045180256847	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Staphylococcus	0.638441900046418	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Anaerococcus	0.00158595079684357	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Finegoldia	0.0103667027696116	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Peptoniphilus	0.000734952808293362	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Prevotella	1.93408633761411e-05	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Porphyromonas	0.000232090360513693	Naik_2020::SRR10341191	Im
+Im_08	Local before decontam	Other	0.0141961937180876	Naik_2020::SRR10341191	Im
+Im_09	Local before decontam	Corynebacterium	0.297596741344196	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Cutibacterium	0.0473319755600815	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Staphylococcus	0.214501018329939	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Anaerococcus	0.0474134419551935	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Finegoldia	0.0415478615071283	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Peptoniphilus	0.0343788187372709	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Prevotella	0.01979633401222	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Porphyromonas	0.0109979633401222	Naik_2020::SRR10341128	Im
+Im_09	Local before decontam	Other	0.286435845213849	Naik_2020::SRR10341128	Im
+Im_10	Local before decontam	Corynebacterium	0.394849907122499	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Cutibacterium	0.0101668959063001	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Staphylococcus	0.582675155622988	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Anaerococcus	0	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Finegoldia	0.00350240347120797	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Peptoniphilus	9.92583979694568e-05	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Prevotella	0.00409795385902472	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341181	Im
+Im_10	Local before decontam	Other	0.00460842562001049	Naik_2020::SRR10341181	Im
+Im_11	Local before decontam	Corynebacterium	0.943929096252755	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Cutibacterium	0.0227314474650992	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Staphylococcus	0.0028930933137399	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Anaerococcus	0.0119856722997796	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Finegoldia	0.00422483468038207	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Peptoniphilus	0.00220426157237326	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Prevotella	0	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341137	Im
+Im_11	Local before decontam	Other	0.0120315944158707	Naik_2020::SRR10341137	Im
+Im_12	Local before decontam	Corynebacterium	0.58493467525161	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Cutibacterium	0.00392573607551416	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Staphylococcus	0.00318809776833156	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Anaerococcus	0.158517221979121	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Finegoldia	0.0125773582546728	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Peptoniphilus	0.0797774582734263	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Prevotella	0.00250046883790711	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Porphyromonas	0.0905669813089954	Naik_2020::SRR10341185	Im
+Im_12	Local before decontam	Other	0.064012002250422	Naik_2020::SRR10341185	Im
+Im_13	Local before decontam	Corynebacterium	0.848978926344108	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Cutibacterium	0.000305710675416786	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Staphylococcus	0.110708025924265	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Anaerococcus	0.0377858394815147	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Finegoldia	0.000570659927444666	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Peptoniphilus	0.000122284270166714	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Prevotella	0	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341143	Im
+Im_13	Local before decontam	Other	0.00152855337708393	Naik_2020::SRR10341143	Im
+Im_14	Local before decontam	Corynebacterium	0.900645268034414	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Cutibacterium	0.0149459519082285	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Staphylococcus	0.010175380542687	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Anaerococcus	0.0648852856827708	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Finegoldia	0.000441208912420031	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Peptoniphilus	0.000882417824840062	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Prevotella	0	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341122	Im
+Im_14	Local before decontam	Other	0.00802448709463931	Naik_2020::SRR10341122	Im
+Im_15	Local before decontam	Corynebacterium	0.113507290867229	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Cutibacterium	0.00725249424405219	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Staphylococcus	0.0404067536454336	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Anaerococcus	0.625326170376055	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Finegoldia	0.128741366078281	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Peptoniphilus	0.0788181120491174	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Prevotella	0	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Porphyromonas	0.000575594781273983	Naik_2020::SRR10341175	Im
+Im_15	Local before decontam	Other	0.00537221795855718	Naik_2020::SRR10341175	Im
+Im_16	Local before decontam	Corynebacterium	0.64257873751176	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Cutibacterium	0.000537610322118185	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Staphylococcus	0.295327270283589	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Anaerococcus	0.00591371354330003	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Finegoldia	0.00515209892029927	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Peptoniphilus	0.0273733255678509	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Prevotella	0	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Porphyromonas	0	Naik_2020::SRR10341138	Im
+Im_16	Local before decontam	Other	0.0231172438510819	Naik_2020::SRR10341138	Im
+Im_17	Local before decontam	Corynebacterium	0.365673856341856	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Cutibacterium	0.00476361534977431	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Staphylococcus	0.410030143533197	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Anaerococcus	0.0163837131210271	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Finegoldia	0.00988645415215456	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Peptoniphilus	0.0251924969153638	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Prevotella	0.0212410389366986	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Porphyromonas	0.0677682852546582	Naik_2020::SRR10341193	Im
+Im_17	Local before decontam	Other	0.0790603963952708	Naik_2020::SRR10341193	Im
+Im_01	Local decontam 0.4	Corynebacterium	0.202010596386361	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Cutibacterium	0.680070642575737	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Staphylococcus	0.0610650726803423	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Anaerococcus	0.00910202418149708	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Finegoldia	0.00903409862790382	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Peptoniphilus	0.00074718108952588	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341117	Im
+Im_01	Local decontam 0.4	Other	0.0379703844586333	Naik_2020::SRR10341117	Im
+Im_02	Local decontam 0.4	Corynebacterium	0.112847746062398	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Cutibacterium	0.711906342405407	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Staphylococcus	0.0301128477460624	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Anaerococcus	0.0113451209945085	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Finegoldia	0.0129141270894937	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Peptoniphilus	0.00277593386035846	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Prevotella	0.00814676241626939	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341161	Im
+Im_02	Local decontam 0.4	Other	0.109951119425502	Naik_2020::SRR10341161	Im
+Im_03	Local decontam 0.4	Corynebacterium	0.504938487123182	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Cutibacterium	0.000698279109510378	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Staphylococcus	0.49277373000487	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341155	Im
+Im_03	Local decontam 0.4	Other	0.0015895037624381	Naik_2020::SRR10341155	Im
+Im_04	Local decontam 0.4	Corynebacterium	0.00152112987683457	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Cutibacterium	0.989637878899624	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Staphylococcus	0.00551294343240652	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Finegoldia	0	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341150	Im
+Im_04	Local decontam 0.4	Other	0.00332804779113504	Naik_2020::SRR10341150	Im
+Im_05	Local decontam 0.4	Corynebacterium	0.0868087621439917	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Cutibacterium	0.0027704924088508	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Staphylococcus	0.791806730449559	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Anaerococcus	0.103948875180082	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Finegoldia	0.0120793469025895	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Peptoniphilus	0	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341166	Im
+Im_05	Local decontam 0.4	Other	0.00258579291492741	Naik_2020::SRR10341166	Im
+Im_06	Local decontam 0.4	Corynebacterium	0.426920935412027	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Cutibacterium	0	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Staphylococcus	0.382238307349666	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Anaerococcus	0.0121102449888641	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Finegoldia	0.0270044543429844	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Peptoniphilus	0.00570712694877506	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Prevotella	0.00737750556792873	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341145	Im
+Im_06	Local decontam 0.4	Other	0.138641425389755	Naik_2020::SRR10341145	Im
+Im_07	Local decontam 0.4	Corynebacterium	0.432750136686714	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Cutibacterium	0.0459267359212685	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Staphylococcus	0.21140878439949	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Anaerococcus	0.0222343721523601	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Finegoldia	0.0071077091306725	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Peptoniphilus	0.00255148532895936	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341132	Im
+Im_07	Local decontam 0.4	Other	0.278020776380536	Naik_2020::SRR10341132	Im
+Im_08	Local decontam 0.4	Corynebacterium	0.334630425523677	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Cutibacterium	0.000116157509582995	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Staphylococcus	0.639059898555775	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Anaerococcus	0.000619506717775971	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Finegoldia	0.0103767375227475	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Peptoniphilus	0.000735664227358965	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Prevotella	1.93595849304991e-05	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Porphyromonas	0.000232315019165989	Naik_2020::SRR10341191	Im
+Im_08	Local decontam 0.4	Other	0.0142099353389863	Naik_2020::SRR10341191	Im
+Im_09	Local decontam 0.4	Corynebacterium	0.298789465074432	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Cutibacterium	0.0475216751185997	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Staphylococcus	0.215360706690659	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Anaerococcus	0.047603468018976	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Finegoldia	0.0417143791918861	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Peptoniphilus	0.0345166039587764	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Prevotella	0.0198756747914281	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Porphyromonas	0.0110420415507934	Naik_2020::SRR10341128	Im
+Im_09	Local decontam 0.4	Other	0.28357598560445	Naik_2020::SRR10341128	Im
+Im_10	Local decontam 0.4	Corynebacterium	0.394849907122499	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Cutibacterium	0.0101668959063001	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Staphylococcus	0.582675155622988	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Anaerococcus	0	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Finegoldia	0.00350240347120797	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Peptoniphilus	9.92583979694568e-05	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Prevotella	0.00409795385902472	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341181	Im
+Im_10	Local decontam 0.4	Other	0.00460842562001049	Naik_2020::SRR10341181	Im
+Im_11	Local decontam 0.4	Corynebacterium	0.943929096252755	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Cutibacterium	0.0227314474650992	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Staphylococcus	0.0028930933137399	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Anaerococcus	0.0119856722997796	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Finegoldia	0.00422483468038207	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Peptoniphilus	0.00220426157237326	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341137	Im
+Im_11	Local decontam 0.4	Other	0.0120315944158707	Naik_2020::SRR10341137	Im
+Im_12	Local decontam 0.4	Corynebacterium	0.58493467525161	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Cutibacterium	0.00392573607551416	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Staphylococcus	0.00318809776833156	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Anaerococcus	0.158517221979121	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Finegoldia	0.0125773582546728	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Peptoniphilus	0.0797774582734263	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Prevotella	0.00250046883790711	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Porphyromonas	0.0905669813089954	Naik_2020::SRR10341185	Im
+Im_12	Local decontam 0.4	Other	0.064012002250422	Naik_2020::SRR10341185	Im
+Im_13	Local decontam 0.4	Corynebacterium	0.848978926344108	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Cutibacterium	0.000305710675416786	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Staphylococcus	0.110708025924265	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Anaerococcus	0.0377858394815147	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Finegoldia	0.000570659927444666	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Peptoniphilus	0.000122284270166714	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341143	Im
+Im_13	Local decontam 0.4	Other	0.00152855337708393	Naik_2020::SRR10341143	Im
+Im_14	Local decontam 0.4	Corynebacterium	0.900645268034414	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Cutibacterium	0.0149459519082285	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Staphylococcus	0.010175380542687	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Anaerococcus	0.0648852856827708	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Finegoldia	0.000441208912420031	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Peptoniphilus	0.000882417824840062	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341122	Im
+Im_14	Local decontam 0.4	Other	0.00802448709463931	Naik_2020::SRR10341122	Im
+Im_15	Local decontam 0.4	Corynebacterium	0.113507290867229	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Cutibacterium	0.00725249424405219	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Staphylococcus	0.0404067536454336	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Anaerococcus	0.625326170376055	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Finegoldia	0.128741366078281	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Peptoniphilus	0.0788181120491174	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Porphyromonas	0.000575594781273983	Naik_2020::SRR10341175	Im
+Im_15	Local decontam 0.4	Other	0.00537221795855718	Naik_2020::SRR10341175	Im
+Im_16	Local decontam 0.4	Corynebacterium	0.64257873751176	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Cutibacterium	0.000537610322118185	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Staphylococcus	0.295327270283589	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Anaerococcus	0.00591371354330003	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Finegoldia	0.00515209892029927	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Peptoniphilus	0.0273733255678509	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Prevotella	0	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Porphyromonas	0	Naik_2020::SRR10341138	Im
+Im_16	Local decontam 0.4	Other	0.0231172438510819	Naik_2020::SRR10341138	Im
+Im_17	Local decontam 0.4	Corynebacterium	0.365673856341856	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Cutibacterium	0.00476361534977431	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Staphylococcus	0.410030143533197	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Anaerococcus	0.0163837131210271	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Finegoldia	0.00988645415215456	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Peptoniphilus	0.0251924969153638	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Prevotella	0.0212410389366986	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Porphyromonas	0.0677682852546582	Naik_2020::SRR10341193	Im
+Im_17	Local decontam 0.4	Other	0.0790603963952708	Naik_2020::SRR10341193	Im

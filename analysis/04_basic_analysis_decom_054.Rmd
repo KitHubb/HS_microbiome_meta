@@ -1,0 +1,1240 @@
+---
+title: "04 기초 분석: decontam 0.4 · Alpha 2,000 reads"
+date: "2026-12-02"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+## 저장된 두 버전
+
+현재 보고서는 **모든 연구 2,000 reads** 버전임.
+[연구별 depth 버전](../04_basic_analysis_decom_054_study_depth/04_basic_analysis_decom_054_study_depth.html)을 별도로 저장함.
+두 버전의 차이는 alpha rarefaction depth와 이에 따른 alpha 값·검정·그림임.
+Beta·taxa의 입력과 계산 기준은 동일함. 연구별 depth의 alpha 절대값을 연구 간 직접 비교하지 않음.
+
+## 확정한 분석과 그림 구성
+
+기존 04 by-site 보고서의 Nanopore 색상과 beta 배치를 유지함. 파일명 `054`는
+threshold가 아니며 Schneider·Naik·McCarthy는 공용 폴더의 decontam 0.4 입력 사용.
+Lam은 이번 alpha·beta·taxa에서 제외함. 공개 입력에 NC가 없는 Hsu·Guenin-Macé는 02 입력을 사용함.
+4개 swab 연구와 **Schneider glue·Ring 2017·Guenin-Macé 2020 biopsy**를 표시함.
+Ring은 공용 03 decontam 0.4 입력이며 모든 연구의 true 시료, reads ≥1,000 유지.
+원본 보고서·phyloseq·05·06·08은 변경하지 않음.
+
+- 공통 taxa: Lam을 제외한 4개 swab 연구의 대상자 동일 가중 평균 ≥1%를 다시 선정함.
+  연구별 교집합 기준은 사용하지 않음. 전체 분모를 유지하여 합 100%로 표시함.
+- Alpha: 모든 연구 2,000 reads, Observed·Shannon. x축 군, y축 다양성의 세로형.
+  연구별 요약 다음 부위별 그림을 표시함. 점은 대상자 안 평균값임.
+- Beta: 기존 연구별 그림과 통합 2×2 배치, 왼쪽 제목 있는 범례,
+  보정 전·후 통계표와 흰색 50% 배경 유지. 부위 shape 유무 두 판의 크기 동일.
+- Taxa: ggplot 세로 누적 막대, 막대 폭 0.8, 모든 x축 이름·눈금 표시.
+  시료별 그림은 가로 20인치, 연구·부위·군을 한 줄로 구분함.
+  군 평균은 가로 12인치, 대상자 안에서 먼저 평균한 뒤 대상자 동일 가중 적용.
+- 연구별 추가 taxa 그림은 해당 연구의 대상자 동일 가중 평균 ≥1% 목록 사용.
+  시료별 그림 다음 군 평균 그림을 표시하며 SampleID를 생략하지 않음.
+- Naik: 사용자 조성 검토 후 기존 추정 라벨 사용을 승인함.
+  decontam 0.4 재매칭표의 HC 20/HSL 27/HSN 21시료를 alpha·beta·taxa에 반영함.
+  원본 group과 추정 출처를 보존하며 임상 원자료로 확정된 라벨로 표현하지 않음.
+  군 보존 study 보정 beta는 Schneider·Naik·McCarthy·Hsu 4개 swab 연구 사용.
+- Hsu는 사용자 확인한 baseline HSL 17명·HC 10명만 사용함.
+  F./T. 접두사 후속 시료 16개는 제외하며 개별 해부학적 부위는 미상으로 유지함.
+- Ring·Guenin-Macé는 alpha·공통 taxa 그림·연구별 자체 1% taxa 그림·연구별 beta에 포함함.
+  Swab 통합 beta 및 공통 taxa의 선정 모집단에는 합치지 않음.
+  Ring HC의 부위는 Axilla, HS의 `axilla_or_groin`은 구별 불가로 표시함.
+  이를 Axilla 또는 Groin으로 임의 배정하지 않음. 포스터의 대상자 평균 paired 비교는
+  논문의 병변 인근 약 5 cm 비병변 채취 설계와 subject ID에 근거하여 수행함.
+- Schneider glue는 biopsy 계열의 별도 채취법 패널로 alpha·beta·taxa에 추가함.
+  `Schneider 2020 (glue biopsy)`로 표시하며 원래 sampling_method=glue를 보존함.
+  Swab과 대상자가 겹치므로 신규 연구나 신규 대상자로 중복 집계하지 않음.
+  Swab 통합 beta 및 공통 taxa 선정 모집단에는 추가하지 않음.
+- Guenin-Macé는 낮은 read retention을 기록한 탐색용 biopsy 연구임.
+  HC의 저장소 부위(복부·허벅지·종아리 등)는 본문 armpit 설명과 다름.
+  BioSample tissue 값을 유지하고 부위가 겹치지 않는 HC–HS 부위별 검정은 수행하지 않음.
+  플랫폼(MiSeq/HiSeq 2000) 및 HC 수(논문 9/공개 10) 불일치도 미해결 상태임.
+  [원논문](https://insight.jci.org/articles/view/140598),
+  [HC1 BioSample](https://www.ncbi.nlm.nih.gov/biosample/SAMN16047533),
+  [HC10 BioSample](https://www.ncbi.nlm.nih.gov/biosample/SAMN16047542) 참조.
+- 기존 taxa 색은 유지하고 새 표시 taxa만 이름별 색을 추가함.
+  모든 그림에서 동일 taxon은 동일 색을 사용하며 색상표를 저장함.
+
+군 평균 그림은 최초 요청의 부위 구분을 유지하여 연구·부위별 패널 안에 군을 표시함.
+모든 alpha·taxa facet은 `ggh4x::facet_nested()`로 구성함. 연구·부위·군 strip에
+단계별 회색 배경과 테두리를 표시하고 패널 경계를 그려 영역을 구분함.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=TRUE,message=FALSE,warning=FALSE)
+suppressPackageStartupMessages({library(phyloseq); library(dplyr); library(tidyr)})
+project_root <- rprojroot::find_root(rprojroot::has_file('04_Analysis.Rproj'))
+out <- file.path(project_root,'result/04_basic_analysis_decom_054')
+dir.create(out,recursive=TRUE,showWarnings=FALSE)
+studies <- c('Schneider_2020','Naik_2020','McCarthy_2022','Hsu_2022','Schneider_2020_Glue','Ring_2017','GueninMace_2020')
+biopsy_studies <- c('Schneider_2020_Glue','Ring_2017','GueninMace_2020')
+swab_studies <- setdiff(studies,biopsy_studies)
+alpha_depth <- 2000
+study_labels <- setNames(gsub('_',' ',studies),studies)
+study_labels['Ring_2017'] <- 'Ring 2017 (biopsy)'
+study_labels['GueninMace_2020'] <- 'Guenin-Macé 2020 (biopsy)'
+study_labels['Schneider_2020_Glue'] <- 'Schneider 2020 (glue biopsy)'
+cutoff <- 0.01
+inputs <- setNames(vapply(studies,function(st) {
+  if(st=='Schneider_2020_Glue') st <- 'Schneider_2020'
+  if(st %in% c('Schneider_2020','Naik_2020','McCarthy_2022','Ring_2017'))
+    file.path(project_root,'result/03_decontamination/phyloseq',paste0('phy_',st,'_decontam.rds'))
+  else file.path(project_root,'result/02_preprocessing/phyloseq',paste0('phy_',st,'_filtered.rds'))
+},character(1)),studies)
+hash_before <- tools::md5sum(inputs)
+manifest <- read.delim(file.path(project_root,'result/03_decontamination_final_20261202/tables/final_phyloseq_manifest.tsv'))
+for(st in c('Schneider_2020','Naik_2020','McCarthy_2022','Ring_2017')) {
+  r <- manifest[manifest$Study==st & manifest$Rank=='ASV' &
+    normalizePath(manifest$File,winslash='/')==normalizePath(inputs[st],winslash='/'),]
+  stopifnot(nrow(r)==1,r$Threshold==0.4,unname(tools::md5sum(inputs[st]))==r$MD5)
+}
+means <- list(); inventory <- list(); phy_list <- list(); rel_list <- list(); input_depth <- list()
+hsu_alias <- read.delim(file.path(project_root,
+  'data/metadata/Hsu2022_PRJNA724864_sample_metadata.tsv'))
+stopifnot(nrow(hsu_alias)==43,!anyDuplicated(hsu_alias$run_accession))
+hsu_baseline_audit <- hsu_alias %>% transmute(SampleID=run_accession,Alias=sample_alias,
+  Subject=subject_id,Original_timepoint=timepoint,
+  Included_baseline=grepl('^(HS|NC)[[:space:]]*[0-9]+$',trimws(sample_alias)),
+  Group=if_else(grepl('^NC',sample_alias),'HC','HSL'),
+  Decision='User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases')
+stopifnot(sum(hsu_baseline_audit$Included_baseline & hsu_baseline_audit$Group=='HSL')==17,
+  sum(hsu_baseline_audit$Included_baseline & hsu_baseline_audit$Group=='HC')==10,
+  n_distinct(hsu_baseline_audit$Subject[hsu_baseline_audit$Included_baseline])==27)
+```
+
+## 연구별 계산
+
+```{r calculate}
+for(st in studies) {
+  p <- readRDS(inputs[st])
+  m <- data.frame(sample_data(p),check.names=FALSE)
+  timepoint_keep <- rep(TRUE,nrow(m))
+  if(st=='Hsu_2022') {
+    z <- match(rownames(m),hsu_baseline_audit$SampleID)
+    stopifnot(!anyNA(z))
+    timepoint_keep <- hsu_baseline_audit$Included_baseline[z]
+    stopifnot(identical(timepoint_keep,m$timepoint %in% c('baseline','baseline_control')))
+  }
+  method <- if(st=='Schneider_2020_Glue') 'glue' else if(st %in% biopsy_studies) 'biopsy' else 'swab'
+  input_depth[[st]] <- data.frame(Study=st,SampleID=rownames(m),Group=m$group,
+    Reads=unname(sample_sums(p)),Eligible=timepoint_keep & m$control_type=='true' & grepl(method,m$sampling_method,ignore.case=TRUE))
+  keep <- timepoint_keep & m$control_type=='true' & grepl(method,m$sampling_method,ignore.case=TRUE) & sample_sums(p)>=1000
+  p <- prune_samples(keep,p)
+  sample_data(p)$source_study_id <- as.character(sample_data(p)$study_id)
+  sample_data(p)$study_id <- st
+  m <- data.frame(sample_data(p),check.names=FALSE)
+  stopifnot(!anyNA(m$subject_uid),!anyDuplicated(m$sample_uid))
+  x <- as(otu_table(p),'matrix'); if(!taxa_are_rows(p)) x <- t(x)
+  genus <- as.character(tax_table(p)[rownames(x),'Genus'])
+  stopifnot(!anyNA(genus),all(nzchar(genus)),all(colSums(x)>0))
+  g <- rowsum(x,genus,reorder=TRUE)
+  stopifnot(identical(unname(colSums(g)),unname(colSums(x))))
+  rel <- sweep(g,2,colSums(g),'/')
+  phy_list[[st]] <- prune_taxa(taxa_sums(p)>0,p)
+  rel_list[[st]] <- t(rel)
+  subject <- m[colnames(rel),'subject_uid']
+  by_subject <- rowsum(t(rel),subject,reorder=TRUE)
+  by_subject <- by_subject/as.numeric(table(subject)[rownames(by_subject)])
+  stopifnot(all(abs(colSums(rel)-1)<1e-10),all(abs(rowSums(by_subject)-1)<1e-10))
+  means[[st]] <- data.frame(Study=st,Genus=rownames(rel),
+    Sample_mean=rowMeans(rel),Subject_mean=colMeans(by_subject),check.names=FALSE)
+  inventory[[st]] <- data.frame(Study=st,Samples=ncol(rel),Subjects=nrow(by_subject),
+    Source_study=if(st=='Schneider_2020_Glue') 'Schneider_2020' else st,
+    Min_reads=min(colSums(g)),Decontam=if(st %in% c('GueninMace_2020','Hsu_2022')) 'not applied: no NC in available input' else 'prevalence 0.4')
+}
+inventory <- bind_rows(inventory)
+input_depth <- bind_rows(input_depth) %>% filter(Eligible) %>%
+  mutate(In_beta_taxa=Reads>=1000,In_alpha=Reads>=alpha_depth)
+means <- bind_rows(means) %>% complete(Study=studies,Genus,fill=list(Sample_mean=0,Subject_mean=0)) %>%
+  mutate(Sample_pass=Sample_mean>=cutoff,Subject_pass=Subject_mean>=cutoff)
+stopifnot(all(abs((means %>% group_by(Study) %>% summarise(total=sum(Subject_mean)))$total-1)<1e-10))
+counts <- means %>% group_by(Study) %>% summarise(Sample_N=sum(Sample_pass),Subject_N=sum(Subject_pass),.groups='drop')
+common <- means %>% group_by(Genus) %>% summarise(Sample_common=all(Sample_pass),Subject_common=all(Subject_pass),.groups='drop')
+common_values <- means %>% filter(Genus %in% common$Genus[common$Subject_common]) %>%
+  select(Genus,Study,Subject_mean) %>% mutate(Percent=100*Subject_mean) %>% select(-Subject_mean) %>%
+  pivot_wider(names_from=Study,values_from=Percent)
+knitr::kable(inventory)
+knitr::kable(counts)
+```
+
+## 전체 평균 1% 이상 genus — 최신 요청
+
+시료별 상대조성의 전체 평균, 대상자별 평균을 합친 전체 평균,
+연구별 대상자 평균에 연구 동일 가중치를 준 평균을 비교함.
+각각 시료 수, 대상자 수, 연구 수를 분모로 사용하며 raw read를 합산하지 않음.
+연구 내 미검출 taxa도 0으로 포함함. 이 기준은 그림의 표시 항목 선정용임.
+군별 평균 그림은 기존 대상자 동일 가중 원칙을 유지함.
+
+```{r pooled}
+pooled <- means %>% filter(Study %in% swab_studies) %>%
+  left_join(inventory %>% select(Study,Samples,Subjects),by='Study') %>%
+  group_by(Genus) %>% summarise(
+    Pooled_sample=sum(Sample_mean*Samples)/sum(Samples),
+    Pooled_subject=sum(Subject_mean*Subjects)/sum(Subjects),
+    Equal_study=mean(Subject_mean),.groups='drop') %>%
+  mutate(across(c(Pooled_sample,Pooled_subject,Equal_study),~.x>=cutoff,.names='{.col}_pass')) %>%
+  arrange(desc(Pooled_subject))
+stopifnot(all(abs(colSums(as.matrix(pooled[c('Pooled_sample','Pooled_subject','Equal_study')]))-1)<1e-10))
+pooled_display <- pooled %>% filter(Pooled_sample_pass | Pooled_subject_pass | Equal_study_pass) %>%
+  mutate(across(c(Pooled_sample,Pooled_subject,Equal_study),~100*.x))
+knitr::kable(pooled_display,digits=3)
+write.table(pooled,file.path(out,'genus_pooled_means.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+```
+
+## 확정 표시 목록: 전체 대상자 평균 1% 이상
+
+```{r approved-selection}
+selected_taxa <- pooled$Genus[pooled$Pooled_subject_pass]
+stopifnot(length(selected_taxa)>0)
+cat('선정 taxa:',length(selected_taxa),'개 + Other; swab 대상자:',
+    sum(inventory$Subjects[inventory$Study %in% swab_studies]),'명\n')
+knitr::kable(pooled %>% filter(Pooled_subject_pass) %>%
+  transmute(Genus,Mean_percent=100*Pooled_subject),digits=3)
+```
+
+## 연구별 평균 1% 이상 목록
+
+```{r lists, results='asis'}
+for(st in studies) {
+  cat('\n\n### ',gsub('_',' ',st),'\n\n',sep='')
+  d <- means %>% filter(Study==st,Subject_pass | Sample_pass) %>% arrange(desc(Subject_mean)) %>%
+    transmute(Genus,Subject_percent=100*Subject_mean,Sample_percent=100*Sample_mean,Subject_pass,Sample_pass)
+  print(knitr::kable(d,digits=3))
+}
+```
+
+## 결과 저장 및 입력 검증
+
+```{r save}
+write.table(inventory,file.path(out,'input_inventory.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(means,file.path(out,'genus_study_means.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(counts,file.path(out,'genus_1pct_counts.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(common,file.path(out,'genus_1pct_intersection.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(common_values,file.path(out,'common_genus_subject_mean_percent.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(data.frame(Study=names(inputs),File=unname(inputs),MD5=unname(hash_before)),
+  file.path(out,'input_manifest.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+stopifnot(identical(hash_before,tools::md5sum(inputs)))
+sessionInfo()
+```
+
+
+## 그림 설정과 메타데이터
+
+```{r plot-setup, include=FALSE}
+library(tibble); library(purrr); library(ggplot2); library(patchwork); library(vegan)
+set.seed(42)
+mean_by_site <- TRUE  # 최초 요청의 부위 구분 유지; FALSE이면 부위 통합
+studies_keep <- studies
+rarefy_depth <- setNames(rep(alpha_depth,length(studies)),studies)
+dir.create(file.path(out,'figures'),showWarnings=FALSE)
+group_colors <- c(HC = "#007CAA", HSN = "#F1B3D4", HSL = "#E6007D")
+# Beta uses the same three-group palette as alpha; Hsu has HC/HSL only.
+poster_group_colors <- group_colors
+study_colors <- c(Schneider_2020 = "#007CAA", Naik_2020 = "#9FD6E5",
+                  McCarthy_2022 = "#494999", Hsu_2022 = "#F7A400")
+site_shapes <- c(Axilla = 16, Groin = 17, Gluteal = 15, Inframammary = 18, Back = 8,
+                 `Unknown (McCarthy)` = 4, `Unknown (Hsu)` = 3,
+                 `Unknown (Ring: axilla/groin)` = 12,
+                 Abdomen=0,Thigh=1,Calf=2,`Mammoplasty (repository)`=5)
+font_family <- "Arial"
+if (.Platform$OS.type == "windows") grDevices::windowsFonts(Arial = grDevices::windowsFont("Arial"))
+theme_pub <- function(base_size = 10) {
+  theme_classic(base_size = base_size, base_family = font_family) +
+    theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
+          strip.background = element_blank(), strip.text = element_text(face = "bold"),
+          legend.position = "bottom", legend.title = element_blank(),
+          plot.margin = margin(7, 7, 7, 7))
+}
+fmt_p <- function(p) ifelse(is.na(p), "NA", ifelse(p < 0.0001, "<0.0001", formatC(p, digits = 4, format = "f")))
+otu_matrix <- function(p) {
+  x <- as(otu_table(p), "matrix")
+  if (taxa_are_rows(p)) x <- t(x)
+  x
+}
+mean_rows <- function(x, key) {
+  z <- rowsum(x, key, reorder = TRUE)
+  z / as.vector(table(key)[rownames(z)])
+}
+clr_counts <- function(x) {
+  z <- log(x + 0.5)
+  z - rowMeans(z)
+}
+
+figure_registry <- list()
+nested_strip <- function(sample_view=FALSE,vertical_site=FALSE) {
+  text_x <- list(element_text(face='bold',size=8,margin=margin(3,1,3,1)),
+    element_text(face='bold',size=7,margin=margin(3,1,3,1)))
+  if(vertical_site) text_x[[2]] <- element_text(face='bold',size=6,angle=90,
+    margin=margin(3,1,3,1))
+  if(sample_view) text_x <- c(text_x,list(
+    element_text(face='bold',size=6,angle=90,margin=margin(2,0,2,0))))
+  ggh4x::strip_nested(clip='on',by_layer_x=TRUE,text_x=text_x,
+    background_x=list(
+      element_rect(fill='#E4E8EC',colour='#737A80',linewidth=.35),
+      element_rect(fill='#F1F3F5',colour='#737A80',linewidth=.35),
+      element_rect(fill='#FFFFFF',colour='#737A80',linewidth=.35)),
+    background_y=element_rect(fill='#E4E8EC',colour='#737A80',linewidth=.35))
+}
+save_plot <- function(p,name,width,height) {
+  figure_registry[[name]] <<- data.frame(Figure=name,Width_in=width,Height_in=height)
+  ggsave(file.path(out,'figures',paste0(name,'.png')),p,width=width,height=height,
+    dpi=300,device=ragg::agg_png,bg='white',limitsize=FALSE)
+  ggsave(file.path(out,'figures',paste0(name,'.pdf')),p,width=width,height=height,
+    device=cairo_pdf,bg='white',limitsize=FALSE)
+}
+hsu_adjudication <- read.delim(file.path(project_root,'data/metadata/hsu_hsl_adjudication_20261130.tsv'))
+stopifnot(nrow(hsu_adjudication)==33,all(hsu_adjudication$adjudicated_group=='HSL'))
+naik_labels <- read.delim(file.path(project_root,
+  'result/99_Naik_metadata_matching/99_naik_figure_status_candidates_t04.tsv'))
+stopifnot(nrow(naik_labels)==68,!anyDuplicated(naik_labels$sample_uid),
+  all(!naik_labels$label_changed),all(naik_labels$decontam_threshold==0.4),
+  identical(as.integer(table(factor(naik_labels$predicted_group,levels=c('HC','HSL','HSN')))),c(20L,27L,21L)))
+sample_df <- imap_dfr(phy_list,function(p,st) {
+  m <- data.frame(sample_data(p),check.names=FALSE) %>% rownames_to_column('sample_id')
+  m$reads <- sample_sums(p)[m$sample_id]
+  m
+}) %>% mutate(group_original=group) %>%
+  left_join(hsu_adjudication %>% select(sample_uid,adjudicated_group),by='sample_uid') %>%
+  left_join(naik_labels %>% select(sample_uid,naik_inferred_group=predicted_group),by='sample_uid') %>%
+  mutate(group=case_when(!is.na(adjudicated_group) ~ adjudicated_group,
+                        study_id=='Naik_2020' ~ naik_inferred_group,TRUE ~ as.character(group_original)),
+    label_source=case_when(study_id=='Naik_2020' & group_original=='HC' ~ 'original_HC',
+      study_id=='Naik_2020' ~ 'figure_inferred_user_accepted_20261202',
+      !is.na(adjudicated_group) ~ 'study_literature_user_confirmed',TRUE ~ 'original_metadata'),
+    display_group=factor(group,levels=names(group_colors)),
+    group_label=as.character(display_group),
+    site=case_when(study_id=='Ring_2017' & body_site_harmonized=='axilla_or_groin' ~ 'Unknown (Ring: axilla/groin)',
+      study_id=='GueninMace_2020' & body_site=='buttock' ~ 'Gluteal',
+      study_id=='GueninMace_2020' & body_site=='abdomen' ~ 'Abdomen',
+      study_id=='GueninMace_2020' & body_site=='thigh' ~ 'Thigh',
+      study_id=='GueninMace_2020' & body_site=='calf' ~ 'Calf',
+      study_id=='GueninMace_2020' & body_site=='mammoplasty' ~ 'Mammoplasty (repository)',
+      body_site_harmonized=='NR' ~ 'Unknown (Hsu)',
+      body_site_harmonized=='Not-recovered' ~ 'Unknown (McCarthy)',TRUE ~ body_site_harmonized),
+    site=factor(site,levels=names(site_shapes)),study_id=factor(study_id,levels=studies),
+    study_label=factor(unname(study_labels[as.character(study_id)]),levels=unname(study_labels)))
+stopifnot(!anyNA(sample_df$site),!anyDuplicated(sample_df$sample_id),
+  !anyNA(sample_df$display_group),
+  sum(sample_df$group=='HSL' & sample_df$study_id=='Hsu_2022',na.rm=TRUE)==17,
+  sum(sample_df$group=='HC' & sample_df$study_id=='Hsu_2022',na.rm=TRUE)==10)
+all_sample_df <- sample_df
+stopifnot(all(all_sample_df$subject_uid[all_sample_df$study_id=='Schneider_2020_Glue'] %in%
+  all_sample_df$subject_uid[all_sample_df$study_id=='Schneider_2020']))
+all_phy_list <- phy_list
+sample_df <- sample_df %>% filter(study_id %in% swab_studies) %>% droplevels()
+phy_list <- phy_list[swab_studies]
+studies_keep <- names(phy_list)
+```
+
+```{r metadata-inventory}
+knitr::kable(tibble(Studies=n_distinct(all_sample_df$source_study_id),
+  Sampling_strata=n_distinct(all_sample_df$study_id),Samples=nrow(all_sample_df),
+  Subjects=n_distinct(all_sample_df$subject_uid)))
+knitr::kable(all_sample_df %>% group_by(study_id,site,group_label) %>%
+  summarise(Samples=n(),Subjects=n_distinct(subject_uid),.groups='drop'))
+```
+
+## Alpha: 2,000 reads
+
+시료별 비복원 rarefaction 후 Observed ASV 수와 Shannon 지수를 계산함.
+동일 대상자의 같은 군·부위 내 시료를 평균하여 표시함. 연구 요약은 대상자×군 평균임.
+Naik는 사용자 승인한 추정 HSL/HSN을 적용함. 모든 연구의 시료별 alpha 수치를
+별도 표에 저장함. 부위별 Wilcoxon 검정은 기존 04 규칙을 유지함.
+군마다 3명 이상, paired 비교는 완전한 쌍 3쌍 이상일 때 수행함.
+BH 보정은 연구×지수×비교 안에서 부위별 검정을 묶음.
+
+```{r depth-audit}
+depth_audit <- input_depth %>% mutate(Group=if_else(Study=='Naik_2020',
+  naik_labels$predicted_group[match(paste0('Naik_2020::',SampleID),naik_labels$sample_uid)],as.character(Group)),
+  Group=if_else(Study=='Hsu_2022' & Group!='HC','HSL',Group),Depth=alpha_depth) %>%
+  group_by(Study,Group,Depth) %>%
+  summarise(Input=n(),Beta_taxa=sum(In_beta_taxa),Alpha=sum(In_alpha),.groups='drop')
+knitr::kable(depth_audit)
+```
+
+```{r alpha-data}
+alpha_samples <- imap_dfr(all_phy_list, function(p, st) {
+  z <- rarefy_even_depth(p, sample.size = rarefy_depth[[st]], rngseed = 42, replace = FALSE, verbose = FALSE)
+  a <- estimate_richness(z, measures = c("Observed", "Shannon"))
+  a$sample_id <- sample_names(z)
+  as_tibble(a)
+}) %>% pivot_longer(c(Observed, Shannon), names_to = "index", values_to = "value") %>%
+  inner_join(all_sample_df, by = "sample_id")
+alpha_subject <- alpha_samples %>% group_by(study_id, site, display_group, subject_uid, index) %>%
+  summarise(value = mean(value), samples = n(), .groups = "drop")
+alpha_tests <- alpha_subject %>% group_by(study_id, site, index) %>% group_modify(function(d, key) {
+  gr <- intersect(names(group_colors), unique(as.character(d$display_group)))
+  if (length(gr) < 2) return(tibble())
+  map_dfr(combn(gr, 2, simplify = FALSE), function(g) {
+    a <- d[d$display_group == g[1], ]; b <- d[d$display_group == g[2], ]
+    common <- intersect(a$subject_uid, b$subject_uid)
+    paired <- length(common) > 0
+    reason <- "tested"
+    p <- NA_real_
+    if (all(c("HSL", "HSN") %in% g) && grepl("Unknown", key$site)) reason <- "unknown_site"
+    else if (paired && length(common) < 3) reason <- "fewer_than_3_pairs"
+    else if (!paired && min(nrow(a), nrow(b)) < 3) reason <- "fewer_than_3_subjects"
+    else if (paired) p <- wilcox.test(a$value[match(common, a$subject_uid)], b$value[match(common, b$subject_uid)], paired = TRUE, exact = FALSE)$p.value
+    else p <- wilcox.test(a$value, b$value, exact = FALSE)$p.value
+    tibble(comparison = paste(g, collapse = " vs "), n1 = nrow(a), n2 = nrow(b), n_pairs = length(common), paired = paired, p = p, status = reason)
+  })
+}) %>% ungroup() %>% group_by(study_id, index, comparison) %>% mutate(q = p.adjust(p, "BH")) %>% ungroup()
+knitr::kable(alpha_tests %>% mutate(across(c(p,q), fmt_p)))
+```
+
+```{r alpha-plots, fig.width=12, fig.height=4.5, dpi=120}
+alpha_poster <- alpha_samples %>%
+  group_by(study_id,study_label,display_group,subject_uid,index) %>%
+  summarise(value=mean(value),.groups='drop')
+alpha_vertical <- function(d) {
+  d <- d %>% group_by(study_id,display_group,index,across(any_of('site'))) %>%
+    mutate(n_subjects=n()) %>% ungroup()
+  ggplot(d,aes(display_group,value,fill=display_group)) +
+    geom_violin(data=d %>% filter(n_subjects>=3),width=.8,scale='width',trim=TRUE,
+      alpha=.75,colour=NA) +
+    geom_boxplot(width=.22,outlier.shape=NA,fill='white',linewidth=.3) +
+    geom_point(aes(colour=display_group),position=position_jitter(width=.06,height=0,seed=42),
+      size=1.2,alpha=.8,show.legend=FALSE) +
+    scale_fill_manual(values=group_colors,name='Group') +
+    scale_colour_manual(values=group_colors,name='Group') +
+    scale_x_discrete(limits=function(x) intersect(names(group_colors),x)) +
+    labs(x=NULL,y=NULL) + theme_pub(10) +
+    theme(axis.line=element_line(linewidth=.4),axis.ticks=element_line(linewidth=.4),
+      panel.border=element_rect(fill=NA,colour='#737A80',linewidth=.35),
+      panel.spacing.x=unit(1.5,'mm'),panel.spacing.y=unit(2,'mm'),
+      legend.title=element_text(face='bold'),legend.position='bottom')
+}
+poster_alpha <- alpha_vertical(alpha_poster) +
+  ggh4x::facet_nested(rows=vars(index),cols=vars(study_label),scales='free',drop=TRUE,
+    strip=nested_strip(),nest_line=element_line(colour='#737A80',linewidth=.35))
+print(poster_alpha)
+save_plot(poster_alpha,'F_alpha_vertical_by_study',12,4.5)
+```
+
+### 포스터 Alpha: 전체 검정과 군 간 비교
+
+전체 검정은 연구·채취법·지수별 대상자×군 평균에
+`alpha ~ group + (1 | subject)` 혼합모형을 적용함. Satterthwaite F 검정 사용.
+Hsu baseline은 27명 모두 단일 시료이므로 random intercept를 식별할 수 없어
+`alpha ~ group` 일반 선형모형의 F 검정으로 구분함.
+이 모형은 부위 보정 모형이 아니며 부위·군의 차이가 겹친 결과임.
+[혼합모형 검정 방법](https://search.r-project.org/CRAN/refmans/lmerTest/html/anova.lmerModLmerTest.html).
+
+HSL–HSN은 대상자×군 평균의 완전한 쌍만 paired Wilcoxon으로 비교함.
+짝이 없는 대상자는 이 비교에서만 제외하며 전체 모형과 HC 비교에는 유지함.
+HC–HSL, HC–HSN은 대상자 평균의 Wilcoxon rank-sum 검정임.
+각 군 또는 완전한 쌍이 3명 미만이면 검정하지 않음.
+프로젝트의 기존 Wilcoxon `exact=FALSE`를 유지하며 소수 쌍 결과는 탐색적으로 해석함.
+포스터의 수행된 모든 군 간 검정(두 지수·모든 채취 층)을 하나의 BH family로,
+전체 모형 검정은 별도 BH family로 보정함. 기존 부위별 검정 표와 구별함.
+
+Naik는 병변·비병변의 채취 부위가 일치하지 않으므로 대상자 평균 paired 검정에도
+해부학적 부위 차이가 포함됨. Schneider는 각 군에서 확보된 부위들을 평균하며
+누락 부위가 있는 대상자에서는 두 군의 부위 구성이 다를 수 있음.
+Ring은 개별 부위명이 복원되지 않았지만 원논문의 병변 인근 비병변 채취 설계에 따라
+대상자 ID로 연결함([Ring 원논문](https://pmc.ncbi.nlm.nih.gov/articles/PMC5710430/)).
+
+```{r alpha-poster-statistics}
+poster_pair_audit <- alpha_poster %>% filter(display_group %in% c('HSL','HSN')) %>%
+  select(study_id,index,subject_uid,display_group,value) %>%
+  pivot_wider(names_from=display_group,values_from=value) %>%
+  mutate(Complete_pair=!is.na(HSL) & !is.na(HSN))
+poster_pairwise <- alpha_poster %>% group_by(study_id,index) %>%
+  group_modify(function(d,key) {
+    map_dfr(list(c('HC','HSL'),c('HC','HSN'),c('HSN','HSL')),function(g) {
+      a <- d[d$display_group==g[1],]; b <- d[d$display_group==g[2],]
+      paired <- identical(g,c('HSN','HSL'))
+      common <- intersect(a$subject_uid,b$subject_uid)
+      stopifnot(!anyDuplicated(a$subject_uid),!anyDuplicated(b$subject_uid))
+      if(!paired) stopifnot(length(common)==0)
+      status <- if(min(nrow(a),nrow(b))==0) 'group_absent' else
+        if(paired && length(common)<3) 'fewer_than_3_pairs' else
+        if(!paired && min(nrow(a),nrow(b))<3) 'fewer_than_3_subjects' else 'tested'
+      pv <- if(status!='tested') NA_real_ else if(paired)
+        wilcox.test(a$value[match(common,a$subject_uid)],b$value[match(common,b$subject_uid)],
+          paired=TRUE,exact=FALSE)$p.value else wilcox.test(a$value,b$value,exact=FALSE)$p.value
+      tibble(group1=g[1],group2=g[2],n1=nrow(a),n2=nrow(b),n_pairs=length(common),
+        method=if(paired) 'Wilcoxon signed-rank' else 'Wilcoxon rank-sum',p=pv,status=status)
+    })
+  }) %>% ungroup() %>% mutate(q=p.adjust(p,'BH'),
+    BH_family='All tested poster pairwise contrasts across studies/materials and both indices',
+    stars=case_when(is.na(q)~NA_character_,q<.001~'***',q<.01~'**',q<.05~'*',TRUE~'ns'))
+poster_model_residuals <- list()
+poster_overall <- alpha_poster %>% group_by(study_id,index) %>%
+  group_modify(function(d,key) {
+    d <- droplevels(d); d$subject_uid <- factor(d$subject_uid)
+    repeated <- anyDuplicated(d$subject_uid)>0
+    notes <- character()
+    fit <- withCallingHandlers({
+      if(repeated) lmerTest::lmer(value ~ display_group + (1|subject_uid),data=d,REML=TRUE)
+      else lm(value ~ display_group,data=d)
+    },warning=function(w) {notes <<- c(notes,conditionMessage(w));invokeRestart('muffleWarning')},
+      message=function(m) {notes <<- c(notes,conditionMessage(m));invokeRestart('muffleMessage')})
+    a <- if(repeated) anova(fit,type=2,ddf='Satterthwaite') else anova(fit)
+    r <- residuals(fit)
+    poster_model_residuals[[paste(key$study_id,key$index,sep='::')]] <<-
+      tibble(study_id=key$study_id,index=key$index,subject_uid=d$subject_uid,
+        display_group=d$display_group,value=d$value,fitted=fitted(fit),residual=r)
+    tibble(method=if(repeated) 'LMM: Satterthwaite F' else 'LM: F (no repeated subjects)',
+      formula=if(repeated) 'value ~ group + (1|subject)' else 'value ~ group',
+      observations=nrow(d),subjects=n_distinct(d$subject_uid),repeated_subjects=sum(table(d$subject_uid)>1),
+      F=as.numeric(a[1,'F value']),df1=if(repeated) a[1,'NumDF'] else a[1,'Df'],
+      df2=if(repeated) a[1,'DenDF'] else df.residual(fit),p=as.numeric(a[1,'Pr(>F)']),
+      singular=if(repeated) lme4::isSingular(fit,tol=1e-4) else FALSE,
+      convergence=if(repeated) paste(fit@optinfo$conv$lme4$messages,collapse='; ') else '',
+      residual_shapiro_p=shapiro.test(r)$p.value,
+      residual_max_abs_standardized=max(abs(r/sigma(fit))),warnings=paste(unique(notes),collapse='; '))
+  }) %>% ungroup() %>% mutate(q=p.adjust(p,'BH'),
+    BH_family='All 14 poster overall tests: seven sampling strata x two indices')
+poster_model_residuals <- bind_rows(poster_model_residuals)
+stopifnot(nrow(poster_overall)==14,all(is.finite(poster_overall$p)),
+  all(is.finite(poster_pairwise$p[poster_pairwise$status=='tested'])))
+knitr::kable(poster_overall %>% select(study_id,index,method,subjects,p,q,singular) %>%
+  mutate(across(c(p,q),fmt_p)))
+knitr::kable(poster_overall %>% select(study_id,index,repeated_subjects,df2,residual_shapiro_p,convergence,singular),digits=4)
+knitr::kable(poster_pairwise %>% select(study_id,index,group1,group2,n1,n2,n_pairs,p,q,status) %>%
+  mutate(across(c(p,q),fmt_p)))
+```
+
+모형 잔차·수렴·특이적합을 TSV로 저장함. 정규성 검정은 진단용이며 그 결과로
+검정 방법을 자동 선택하지 않음. 소수 대상자 및 잔차 분포의 한계 때문에
+전체 모형 검정과 비모수 군 간 검정을 함께 제시함.
+이번 적합에서 수렴 오류·특이적합은 없었음. Hsu·Schneider glue·Ring의 Shannon은
+잔차 정규성 검정 p<0.05였으며, 특히 McCarthy는 반복 대상자 2명으로 random intercept
+및 자유도 추정이 불안정할 수 있음. McCarthy와 Guenin-Macé의 소수 반복 대상자 모형,
+부위 차이가 포함된 Naik 비교는 탐색 결과로 해석함.
+
+```{r alpha-site-plots, fig.width=20, fig.height=4, results='asis', dpi=120}
+for(idx in c('Observed','Shannon')) {
+  a <- alpha_subject %>% filter(index==idx) %>%
+    mutate(study_label=factor(unname(study_labels[as.character(study_id)]),levels=unname(study_labels)))
+  p <- alpha_vertical(a) + ggh4x::facet_nested(cols=vars(study_label,site),
+    scales='free_x',space='free_x',labeller=label_wrap_gen(14),strip=nested_strip(),
+    nest_line=element_line(colour='#737A80',linewidth=.35)) + labs(y=idx)
+  cat('\n\n### ',idx,': 연구·부위별\n\n',sep='')
+  print(p); save_plot(p,paste0('F_alpha_vertical_by_site_',idx),20,4)
+}
+```
+
+## 연구별 rarefaction 곡선
+
+점선은 2,000 reads임. Naik도 승인한 추정 군별 색으로 표시함.
+
+```{r rarefaction-plots, fig.width=10, fig.height=3.5, results='asis', dpi=120}
+for(st in studies) {
+  m <- otu_matrix(all_phy_list[[st]])
+  steps <- unique(round(c(seq(100,max(rowSums(m)),length.out=30),alpha_depth)))
+  curves <- map_dfr(rownames(m),function(id) {
+    ss <- steps[steps<=sum(m[id,])]
+    tibble(sample_id=id,reads=ss,ASVs=as.numeric(vegan::rarefy(m[id,,drop=FALSE],ss)))
+  }) %>% left_join(all_sample_df %>% select(sample_id,display_group),by='sample_id')
+  p <- ggplot(curves,aes(reads,ASVs,group=sample_id)) +
+    geom_vline(xintercept=alpha_depth,linetype=2) + labs(x='Reads',y='Expected ASVs') + theme_pub()
+  p <- p + geom_line(aes(colour=display_group),alpha=.4,linewidth=.3) +
+    scale_colour_manual(values=group_colors,name='Group')
+  cat('\n\n### ',gsub('_',' ',st),'\n\n',sep='')
+  print(p); save_plot(p,paste0('S_rarefaction_',st),10,3.5)
+}
+```
+
+## Beta: 기존 by-site 형식
+
+Naik의 승인된 추정 군 라벨을 포함한 4개 swab 연구에서 기존 04 통합 계산을 적용함.
+연구별 Aitchison은 전체 ASV,
+통합은 기존 species union과 pseudocount 0.5의 CLR 사용.
+이는 genus 표시 필터와 독립적이며 taxa 그림의 표시 목록으로 beta를 제한하지 않음.
+Naik를 포함한 4개 swab 연구는 마지막 보정 전 연구 색 그림에서 별도로 확인함.
+Schneider glue와 두 biopsy 연구는 각각 독립적으로 계산한 채취법·연구별 beta에 표시함.
+기존 04의 species-union 시각화를 유지하므로 서로 다른 16S 영역 간 species 대응의
+불확실성이 있는 보조 시각화임.
+
+```{r beta-functions}
+ordinate_matrix <- function(x, m) {
+  stopifnot(nrow(x) == nrow(m))
+  pc <- prcomp(x, center = TRUE, scale. = FALSE)
+  list(coords = m %>% mutate(Axis1 = pc$x[,1], Axis2 = pc$x[,2]),
+       pct = 100 * pc$sdev[1:2]^2 / sum(pc$sdev^2))
+}
+point_means <- function(x, m) {
+  key <- paste(m$subject_uid, m$site, m$display_group, sep = "::")
+  z <- mean_rows(x, key)
+  meta <- m %>% mutate(point_id = key,
+                       beta_group = factor(as.character(display_group), levels = names(group_colors))) %>%
+    distinct(point_id, .keep_all = TRUE)
+  meta <- meta[match(rownames(z), meta$point_id), ]
+  stopifnot(identical(rownames(z), meta$point_id))
+  list(x = z, meta = meta)
+}
+beta_panel <- function(ord, colour, colors, adjusted = FALSE, stats = NULL, show_site = TRUE) {
+  d <- ord$coords
+  ell <- d %>% group_by(.data[[colour]]) %>% filter(n_distinct(subject_uid) >= 4) %>% ungroup()
+  points <- if (show_site) geom_point(aes(shape = site), size = 1.275, alpha = 0.7, stroke = 0.3) else
+    geom_point(shape = 16, size = 1.275, alpha = 0.7, stroke = 0.3)
+  p <- ggplot(d, aes(Axis1, Axis2, colour = .data[[colour]])) +
+    stat_ellipse(data = ell, aes(group = .data[[colour]]), type = "norm", level = 0.95, linewidth = 0.375, show.legend = FALSE) +
+    points +
+    scale_colour_manual(values = colors, name = if (colour == "study_id") "Study" else "Group") +
+    scale_shape_manual(values = site_shapes, name = "Body site") +
+    labs(x = sprintf("%s1 (%.1f%%)", if (adjusted) "PC" else "PCoA", ord$pct[1]),
+         y = sprintf("%s2 (%.1f%%)", if (adjusted) "PC" else "PCoA", ord$pct[2])) +
+    guides(colour = guide_legend(order = if (colour == "study_id") 1 else 2,
+                                 ncol = 1, byrow = TRUE,
+                                 override.aes = list(shape = 16, size = 2, alpha = 1)),
+           shape = guide_legend(order = 3, ncol = 1, byrow = TRUE, override.aes = list(colour = "grey25", size = 1.8, alpha = 1))) +
+    theme_classic(base_size = 8, base_family = font_family) +
+    theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.4),
+                       axis.line = element_blank(), axis.ticks = element_blank(), axis.text = element_blank(),
+          axis.ticks.length = unit(0, "pt"), axis.title = element_text(size = 7, colour = "black"),
+          axis.title.x = element_text(margin = margin(t = 1.5)),
+          axis.title.y = element_text(margin = margin(r = 1.5)),
+          plot.margin = margin(1.5, 2, 1.5, 2),
+          legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+          legend.position = "left", legend.key.size = unit(0.25, "cm"),
+          legend.text = element_text(size = 6.5, margin = margin(l = 1, r = 4)),
+          legend.box = "vertical", legend.box.just = "left", legend.spacing.y = unit(3, "pt"),
+          legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(2, "pt"))
+  if (!show_site) p <- p + guides(shape = "none")
+  if (adjusted) p <- p + annotate("text", x = -Inf, y = Inf, label = "Study-adjusted", hjust = -0.05, vjust = 1.4, fontface = "bold", family = font_family, size = 2.55)
+  if (!is.null(stats)) {
+    tab <- data.frame(` ` = stats$term, `R²` = sprintf("%.3f", stats$R2),
+                      `p-value` = fmt_p(stats$p), check.names = FALSE)
+    tg <- gridExtra::tableGrob(tab, rows = NULL, theme = gridExtra::ttheme_minimal(
+      base_size = 6.375, base_family = font_family, padding = grid::unit(c(2.125, 1.0625), "mm"),
+      core = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA)),
+      colhead = list(fg_params = list(hjust = 1, x = 0.95), bg_params = list(fill = NA, col = NA))))
+    # One translucent rectangle behind the complete table; text remains fully opaque.
+    tg <- gtable::gtable_add_grob(tg,
+      grid::rectGrob(gp = grid::gpar(fill = "white", col = NA, alpha = 0.5)),
+      t = 1, l = 1, b = nrow(tg), r = ncol(tg), z = -Inf, name = "statistics_background")
+    table_plot <- patchwork::wrap_elements(full = tg) &
+      theme(plot.background = element_rect(fill = NA, colour = NA), panel.background = element_rect(fill = NA, colour = NA))
+    p <- p + patchwork::inset_element(table_plot,
+      left = 0.02, bottom = 0.04, right = 0.98, top = 0.30,
+      align_to = "panel", clip = FALSE)
+  }
+  p
+}
+```
+
+```{r beta-study, fig.width=4.8, fig.height=3.4, dpi=300, results='asis'}
+beta_coordinates <- list()
+for (st in c(studies_keep,biopsy_studies)) {
+  m <- all_sample_df %>% filter(study_id == st)
+  x <- otu_matrix(all_phy_list[[st]])[m$sample_id, , drop = FALSE]
+  z <- point_means(clr_counts(x), m)
+  ord <- ordinate_matrix(z$x, z$meta)
+  beta_coordinates[[st]] <- ord$coords
+  p <- beta_panel(ord, "beta_group", poster_group_colors)
+  cat("\n\n### ", gsub("_", " ", st), "\n\n", sep = "")
+  print(p)
+  save_plot(p, paste0("F_beta_aitchison_site_shapes_", st), 4.8, 3.4)
+}
+```
+
+### 통합 그림의 검정 단위
+
+통합 그림의 점과 검정 단위는 다르다. 왼쪽 위·아래 통계는 HSL 대 HC 부분집합을 대상자 평균으로 계산한 값이며, 그림의 HSL·HSN·HC 세 군 전체에 대한 검정이 아니다. 검정에서는 HSN을 제외하고 연구 안에서 두 군이 모두 있는 부위 범주를 사용한다. Hsu는 부위 미상 범주로 유지하므로 실제 해부학적 부위가 일치함을 뜻하지 않는다. Study 항은 자유 permutation, HS/HC 항은 연구 내 permutation을 각각 9,999회 수행한다.
+
+위 표는 보정 전 전체 CLR 거리, 아래 표는 그림에 사용한 동일한 study 보정량을 적용한 전체 CLR 거리로 계산한다. 2차원에 투영된 점 좌표만으로 검정하지 않는다. 보정 후 검정은 추정된 보정량을 고정한 탐색적 참고값이며 주 분석이나 연구 효과 제거의 독립적인 검증으로 해석하지 않는다. 같은 대상자·모형·permutation 설정을 유지하고, BH q는 보정 전·후 각각 Study·HS 두 검정을 묶어 표와 workbook에 제공한다.
+
+```{r beta-pooled-data}
+taxon_tables <- imap(phy_list, function(p, st) {
+  x <- otu_matrix(p)
+  colnames(x) <- as.character(tax_table(p)[colnames(x), "Species"])
+  stopifnot(!anyNA(colnames(x)), all(nzchar(colnames(x))))
+  t(rowsum(t(x), colnames(x)))
+})
+taxa_union <- sort(unique(unlist(lapply(taxon_tables, colnames))))
+pooled_counts <- matrix(0, nrow(sample_df), length(taxa_union), dimnames = list(sample_df$sample_id, taxa_union))
+for (x in taxon_tables) pooled_counts[rownames(x), colnames(x)] <- x
+stopifnot(all(rowSums(pooled_counts) == sample_df$reads))
+all_clr <- clr_counts(pooled_counts)
+z <- point_means(all_clr, sample_df)
+before <- ordinate_matrix(z$x, z$meta)
+model_meta <- z$meta %>% mutate(study_id = factor(study_id, levels = studies_keep), display_group = droplevels(display_group))
+design <- model.matrix(~ display_group, model_meta)
+batch <- model.matrix(~ study_id, model_meta, contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+X <- cbind(design, batch)
+weights <- 1 / as.numeric(table(model_meta$subject_uid)[model_meta$subject_uid])
+fit <- lm.wfit(X, z$x, w = weights)
+stopifnot(fit$rank == ncol(X), !anyNA(fit$coefficients))
+adjusted <- z$x - batch %*% fit$coefficients[colnames(batch), , drop = FALSE]
+after <- ordinate_matrix(adjusted, model_meta)
+primary <- sample_df %>% filter(group %in% c("HC", "HSL")) %>%
+  mutate(comparison_group = if_else(group == "HC", "HC", "HS")) %>%
+  group_by(study_id, site) %>% filter(n_distinct(comparison_group) == 2) %>% ungroup()
+sub_clr <- mean_rows(all_clr[primary$sample_id, , drop = FALSE], primary$subject_uid)
+sub_meta <- primary %>% distinct(subject_uid, study_id, comparison_group)
+sub_meta <- sub_meta[match(rownames(sub_clr), sub_meta$subject_uid),]
+stopifnot(!anyDuplicated(sub_meta$subject_uid), identical(rownames(sub_clr), sub_meta$subject_uid))
+d <- dist(sub_clr)
+set.seed(42)
+free <- adonis2(d ~ study_id + comparison_group, data = sub_meta, by = "margin", permutations = 9999)
+set.seed(42)
+blocked <- adonis2(d ~ study_id + comparison_group, data = sub_meta, by = "margin",
+                   permutations = permute::how(nperm = 9999, blocks = sub_meta$study_id))
+pooled_stats <- tibble(term = c("Study", "HS vs HC"), R2 = c(free["study_id","R2"], blocked["comparison_group","R2"]),
+                       p = c(free["study_id","Pr(>F)"], blocked["comparison_group","Pr(>F)"]),
+                       unit = "subject mean; HSL vs HC shared site-category subset (Hsu anatomy unknown)", subjects = nrow(sub_meta))
+pooled_stats$q <- p.adjust(pooled_stats$p, "BH")
+knitr::kable(pooled_stats)
+
+# Apply exactly the plotted study shift to the same subject-mean test subset.
+# The shift is constant within study, so subtracting it commutes with subject averaging.
+subject_batch <- model.matrix(~ study_id, sub_meta,
+                              contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+stopifnot(identical(colnames(subject_batch), colnames(batch)))
+sub_clr_adjusted <- sub_clr - subject_batch %*% fit$coefficients[colnames(batch), , drop = FALSE]
+stopifnot(identical(dimnames(sub_clr_adjusted), dimnames(sub_clr)), all(is.finite(sub_clr_adjusted)))
+d_adjusted <- dist(sub_clr_adjusted)
+set.seed(42)
+free_adjusted <- adonis2(d_adjusted ~ study_id + comparison_group, data = sub_meta,
+                          by = "margin", permutations = 9999)
+set.seed(42)
+blocked_adjusted <- adonis2(d_adjusted ~ study_id + comparison_group, data = sub_meta, by = "margin",
+                             permutations = permute::how(nperm = 9999, blocks = sub_meta$study_id))
+pooled_stats_adjusted <- tibble(term = c("Study", "HS vs HC"),
+  R2 = c(free_adjusted["study_id", "R2"], blocked_adjusted["comparison_group", "R2"]),
+  p = c(free_adjusted["study_id", "Pr(>F)"], blocked_adjusted["comparison_group", "Pr(>F)"]),
+  unit = "subject mean; same HSL vs HC subset; fitted study shift fixed; exploratory",
+  subjects = nrow(sub_meta))
+pooled_stats_adjusted$q <- p.adjust(pooled_stats_adjusted$p, "BH")
+knitr::kable(pooled_stats_adjusted)
+```
+
+```{r beta-pooled-plot, fig.width=4.9, fig.height=3.5, dpi=300}
+pooled_plot <- (beta_panel(before, "study_id", study_colors, stats = pooled_stats %>% mutate(term = c("Study", "HSL vs HC"))) +
+                 beta_panel(before, "beta_group", poster_group_colors)) /
+              (beta_panel(after, "study_id", study_colors, adjusted = TRUE,
+                          stats = pooled_stats_adjusted %>% mutate(term = c("Study", "HSL vs HC"))) +
+                 beta_panel(after, "beta_group", poster_group_colors, adjusted = TRUE)) +
+  plot_layout(guides = "collect") & theme(legend.position = "left", legend.box = "vertical", legend.box.just = "left",
+    legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+    legend.spacing.y = unit(3, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(4, "pt"))
+print(pooled_plot)
+save_plot(pooled_plot, "F_beta_pooled_aitchison_site_shapes", 4.9, 3.5)
+```
+
+### 포스터용 추가 그림: 부위 표시 생략
+
+위 통합 Beta와 같은 점·좌표·타원·통계를 사용하되 모든 점을 원으로 표시하고 Body site 범례만 생략한다. 부위나 시료를 분석에서 제외하거나 점을 다시 평균한 것이 아니다. 왼쪽 Study·Group 범례와 HSL·HSN·HC 세 군 색을 유지한다.
+
+포스터판과 위의 site shape판은 모두 4.9×3.5 in로 저장하고 HTML에서도 같은 폭으로 표시한다. 통합 PPT에서도 두 그림에 같은 배율을 적용한다. 범례의 글자·기호 크기는 유지하며, 위·아래 통계표 뒤에는 투명도 50%의 흰색 배경을 둔다.
+
+```{r beta-pooled-poster-no-site, fig.width=4.9, fig.height=3.5, dpi=300}
+pooled_poster_no_site <-
+  (beta_panel(before, "study_id", study_colors, stats = pooled_stats %>% mutate(term = c("Study", "HSL vs HC")), show_site = FALSE) +
+     beta_panel(before, "beta_group", poster_group_colors, show_site = FALSE)) /
+  (beta_panel(after, "study_id", study_colors, adjusted = TRUE,
+              stats = pooled_stats_adjusted %>% mutate(term = c("Study", "HSL vs HC")), show_site = FALSE) +
+     beta_panel(after, "beta_group", poster_group_colors, adjusted = TRUE, show_site = FALSE)) +
+  plot_layout(guides = "collect") & theme(legend.position = "left", legend.box = "vertical", legend.box.just = "left",
+    legend.title = element_text(size = 7.5, face = "bold", hjust = 0), legend.title.position = "top",
+    legend.spacing.y = unit(3, "pt"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(4, "pt"))
+print(pooled_poster_no_site)
+save_plot(pooled_poster_no_site, "poster_beta_pooled_aitchison_no_site", 4.9, 3.5)
+```
+
+
+### Biopsy 통합 PCoA: Schneider glue·Ring·Guenin-Macé
+
+세 연구의 biopsy 계열 시료를 genus 수준으로 합쳐 보정 전·후 PCoA를 표시함.
+연구별 genus collapse → 전체 union → 미검출 0 → count+0.5 CLR 순서이며,
+표시용 공통 genus로 제한하거나 rarefaction을 적용하지 않음.
+대상자×부위×군의 평균 CLR을 사용하며, 왼쪽 연구 색과 오른쪽 HC·HSN·HSL 색은
+같은 점과 좌표를 사용함. 부위는 모양으로 구분함.
+
+Glue와 조직 biopsy의 채취법 차이 및 연구별 부위 구성이 겹치므로
+관찰된 분리를 질환 효과만으로 해석하지 않음. Guenin-Macé의 저장소 부위와
+본문 불일치도 유지됨. 군 효과를 보존한 대상자 가중 선형모형으로 연구 항만 제거함.
+통계는 HC 대 HSL 대상자 평균의 전체 CLR 거리에서 계산하며, 질환 항은 연구 안에서
+9,999회 permutation함. Biopsy는 군 간 공통 부위가 부족하므로 부위를 제한하지 않음.
+따라서 부위·채취법 교락을 해소한 질환 효과가 아닌 탐색적 연관성임.
+보정 후 검정은 동일 연구 보정량을 고정한 참고값이며 BH q는 각 행의 두 검정에 적용함.
+Swab 그림과는 별도의 좌표계이며 축의 분산 비율도 별도로 계산함.
+
+```{r beta-biopsy-pooled-data}
+biopsy_meta <- all_sample_df %>% filter(study_id %in% biopsy_studies) %>% droplevels()
+biopsy_tables <- lapply(all_phy_list[biopsy_studies],function(p) {
+  x <- otu_matrix(p)
+  tx <- as.character(tax_table(p)[colnames(x),'Genus'])
+  stopifnot(!anyNA(tx),all(nzchar(tx)))
+  t(rowsum(t(x),tx))
+})
+biopsy_union <- sort(unique(unlist(lapply(biopsy_tables,colnames))))
+biopsy_counts <- matrix(0,nrow(biopsy_meta),length(biopsy_union),
+  dimnames=list(biopsy_meta$sample_id,biopsy_union))
+for(x in biopsy_tables) biopsy_counts[rownames(x),colnames(x)] <- x
+stopifnot(all(rowSums(biopsy_counts)==biopsy_meta$reads),
+  nrow(biopsy_counts)==166,n_distinct(biopsy_meta$subject_uid)==91)
+biopsy_clr <- clr_counts(biopsy_counts)
+biopsy_points <- point_means(biopsy_clr,biopsy_meta)
+biopsy_ord <- ordinate_matrix(biopsy_points$x,biopsy_points$meta)
+biopsy_model_meta <- biopsy_points$meta %>% mutate(study_id = factor(study_id, levels = biopsy_studies), display_group = droplevels(display_group))
+biopsy_design <- model.matrix(~ display_group, biopsy_model_meta)
+biopsy_batch <- model.matrix(~ study_id, biopsy_model_meta, contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+biopsy_X <- cbind(biopsy_design, biopsy_batch)
+biopsy_weights <- 1 / as.numeric(table(biopsy_model_meta$subject_uid)[biopsy_model_meta$subject_uid])
+biopsy_fit <- lm.wfit(biopsy_X, biopsy_points$x, w = biopsy_weights)
+stopifnot(biopsy_fit$rank == ncol(biopsy_X), !anyNA(biopsy_fit$coefficients))
+biopsy_adjusted <- biopsy_points$x - biopsy_batch %*% biopsy_fit$coefficients[colnames(biopsy_batch), , drop = FALSE]
+biopsy_after <- ordinate_matrix(biopsy_adjusted, biopsy_model_meta)
+biopsy_primary <- biopsy_meta %>% filter(group %in% c("HC", "HSL")) %>%
+  mutate(comparison_group = if_else(group == "HC", "HC", "HS"))
+biopsy_sub_clr <- mean_rows(biopsy_clr[biopsy_primary$sample_id, , drop = FALSE], biopsy_primary$subject_uid)
+biopsy_sub_meta <- biopsy_primary %>% distinct(subject_uid, study_id, comparison_group)
+biopsy_sub_meta <- biopsy_sub_meta[match(rownames(biopsy_sub_clr), biopsy_sub_meta$subject_uid),]
+stopifnot(!anyDuplicated(biopsy_sub_meta$subject_uid), identical(rownames(biopsy_sub_clr), biopsy_sub_meta$subject_uid))
+biopsy_d <- dist(biopsy_sub_clr)
+set.seed(42)
+biopsy_free <- adonis2(biopsy_d ~ study_id + comparison_group, data = biopsy_sub_meta, by = "margin", permutations = 9999)
+set.seed(42)
+biopsy_blocked <- adonis2(biopsy_d ~ study_id + comparison_group, data = biopsy_sub_meta, by = "margin",
+                   permutations = permute::how(nperm = 9999, blocks = biopsy_sub_meta$study_id))
+biopsy_stats <- tibble(term = c("Study", "HS vs HC"), R2 = c(biopsy_free["study_id","R2"], biopsy_blocked["comparison_group","R2"]),
+                       p = c(biopsy_free["study_id","Pr(>F)"], biopsy_blocked["comparison_group","Pr(>F)"]),
+                       unit = "subject mean; HSL vs HC; all biopsy sites; study-blocked; site and method confounded; exploratory", subjects = nrow(biopsy_sub_meta))
+biopsy_stats$q <- p.adjust(biopsy_stats$p, "BH")
+knitr::kable(biopsy_stats)
+
+# Apply exactly the plotted study shift to the same subject-mean test subset.
+# The shift is constant within study, so subtracting it commutes with subject averaging.
+biopsy_subject_batch <- model.matrix(~ study_id, biopsy_sub_meta,
+                              contrasts.arg = list(study_id = "contr.sum"))[, -1, drop = FALSE]
+stopifnot(identical(colnames(biopsy_subject_batch), colnames(biopsy_batch)))
+biopsy_sub_clr_adjusted <- biopsy_sub_clr - biopsy_subject_batch %*% biopsy_fit$coefficients[colnames(biopsy_batch), , drop = FALSE]
+stopifnot(identical(dimnames(biopsy_sub_clr_adjusted), dimnames(biopsy_sub_clr)), all(is.finite(biopsy_sub_clr_adjusted)))
+biopsy_d_adjusted <- dist(biopsy_sub_clr_adjusted)
+set.seed(42)
+biopsy_free_adjusted <- adonis2(biopsy_d_adjusted ~ study_id + comparison_group, data = biopsy_sub_meta,
+                          by = "margin", permutations = 9999)
+set.seed(42)
+biopsy_blocked_adjusted <- adonis2(biopsy_d_adjusted ~ study_id + comparison_group, data = biopsy_sub_meta, by = "margin",
+                             permutations = permute::how(nperm = 9999, blocks = biopsy_sub_meta$study_id))
+biopsy_stats_adjusted <- tibble(term = c("Study", "HS vs HC"),
+  R2 = c(biopsy_free_adjusted["study_id", "R2"], biopsy_blocked_adjusted["comparison_group", "R2"]),
+  p = c(biopsy_free_adjusted["study_id", "Pr(>F)"], biopsy_blocked_adjusted["comparison_group", "Pr(>F)"]),
+  unit = "subject mean; same HSL vs HC subset; fitted study shift fixed; exploratory",
+  subjects = nrow(biopsy_sub_meta))
+biopsy_stats_adjusted$q <- p.adjust(biopsy_stats_adjusted$p, "BH")
+knitr::kable(biopsy_stats_adjusted)
+biopsy_plot_ord <- biopsy_ord
+biopsy_plot_ord$coords$study_id <- factor(
+  unname(study_labels[as.character(biopsy_plot_ord$coords$study_id)]),
+  levels=unname(study_labels[biopsy_studies]))
+biopsy_plot_after <- biopsy_after
+biopsy_plot_after$coords$study_id <- factor(
+  unname(study_labels[as.character(biopsy_plot_after$coords$study_id)]),
+  levels=unname(study_labels[biopsy_studies]))
+biopsy_colors <- setNames(c('#007CAA','#494999','#00826C'),
+  unname(study_labels[biopsy_studies]))
+knitr::kable(biopsy_meta %>% group_by(study_label,group_label) %>%
+  summarise(Samples=n(),Subjects=n_distinct(subject_uid),.groups='drop'))
+```
+
+```{r beta-biopsy-pooled-plot, fig.width=4.9, fig.height=3.5, dpi=300}
+biopsy_poster <- function(show_site=TRUE) {
+  (beta_panel(biopsy_plot_ord,'study_id',biopsy_colors,
+      stats=biopsy_stats %>% mutate(term=c('Study','HSL vs HC')),show_site=show_site) +
+    beta_panel(biopsy_plot_ord,'beta_group',poster_group_colors,show_site=show_site)) /
+  (beta_panel(biopsy_plot_after,'study_id',biopsy_colors,adjusted=TRUE,
+      stats=biopsy_stats_adjusted %>% mutate(term=c('Study','HSL vs HC')),show_site=show_site) +
+    beta_panel(biopsy_plot_after,'beta_group',poster_group_colors,adjusted=TRUE,show_site=show_site)) +
+  plot_layout(guides='collect') & theme(legend.position='left',legend.box='vertical',
+    legend.box.just='left',legend.title=element_text(size=7.5,face='bold',hjust=0),
+    legend.title.position='top',legend.spacing.y=unit(3,'pt'),
+    legend.margin=margin(0,0,0,0),legend.box.spacing=unit(4,'pt'))
+}
+biopsy_beta <- biopsy_poster(TRUE)
+print(biopsy_beta)
+save_plot(biopsy_beta,'F_beta_biopsy_pooled_aitchison_site_shapes',4.9,3.5)
+```
+
+```{r beta-biopsy-poster-no-site, fig.width=4.9, fig.height=3.5, dpi=300}
+biopsy_no_site <- biopsy_poster(FALSE)
+print(biopsy_no_site)
+save_plot(biopsy_no_site,'poster_beta_biopsy_pooled_aitchison_no_site',4.9,3.5)
+```
+
+### Swab·biopsy 통합 PCoA 함께 보기
+
+Swab과 biopsy 모두 위 줄은 보정 전, 아래 줄은 연구 보정 후임.
+각 줄의 왼쪽은 연구 색, 오른쪽은 군 색이며 두 자료의 좌표계는 별도임.
+개별 포스터판은 각각 4.9×3.5인치이며 합본은 4.9×7.4인치임.
+
+```{r beta-swab-biopsy-combined, fig.width=4.9, fig.height=7.4, dpi=150}
+swab_biopsy_combined <- wrap_plots(
+  wrap_elements(full=patchwork::patchworkGrob(pooled_plot +
+    plot_annotation(title='Swab',theme=theme(plot.title=element_text(size=9,face='bold'))))),
+  wrap_elements(full=patchwork::patchworkGrob(biopsy_beta +
+    plot_annotation(title='Biopsy / glue',theme=theme(plot.title=element_text(size=9,face='bold'))))),
+  ncol=1,heights=c(1,1))
+print(swab_biopsy_combined)
+save_plot(swab_biopsy_combined,'F_beta_swab_above_biopsy_pooled',4.9,7.4)
+```
+
+### 4개 swab 연구 전체: 보정 전 연구별 분포
+
+Naik를 포함하며 색은 연구, 모양은 부위임. 군별 타원·검정·study 보정은 적용하지 않음.
+점은 대상자×부위 단위의 평균 CLR임.
+
+```{r beta-all-swab-study, fig.width=6, fig.height=4.5, dpi=120}
+swab_sample_df <- all_sample_df %>% filter(study_id %in% swab_studies) %>% droplevels()
+swab_tables <- lapply(all_phy_list[swab_studies],function(p) {
+  x <- otu_matrix(p); tx <- as.character(tax_table(p)[colnames(x),'Species'])
+  stopifnot(!anyNA(tx),all(nzchar(tx)))
+  t(rowsum(t(x),tx))
+})
+swab_union <- sort(unique(unlist(lapply(swab_tables,colnames))))
+swab_counts <- matrix(0,nrow(swab_sample_df),length(swab_union),
+  dimnames=list(swab_sample_df$sample_id,swab_union))
+for(x in swab_tables) swab_counts[rownames(x),colnames(x)] <- x
+swab_key <- paste(swab_sample_df$subject_uid,swab_sample_df$site,sep='::')
+swab_clr <- mean_rows(clr_counts(swab_counts),swab_key)
+swab_meta <- swab_sample_df %>% mutate(point_id=swab_key) %>% distinct(point_id,.keep_all=TRUE)
+swab_meta <- swab_meta[match(rownames(swab_clr),swab_meta$point_id),]
+swab_ord <- ordinate_matrix(swab_clr,swab_meta)
+swab_plot <- beta_panel(swab_ord,'study_id',study_colors)
+print(swab_plot); save_plot(swab_plot,'F_beta_all_swab_studies_unadjusted_study_only',6,4.5)
+```
+
+## Taxa: swab 대상자 평균 1% 이상
+
+Lam을 제외한 4개 swab 연구의 대상자 동일 가중 평균 ≥1% 목록을 모든 연구에 동일하게 사용함.
+나머지는 Other로 합산하며 각 막대의 합은 100%임.
+Naik도 승인한 추정 군을 반영하여 부위·군·시료 ID 순서로 표시함.
+
+```{r taxa-data}
+genus_colors <- c(Corynebacterium='#00826C',Cutibacterium='#9ECCC0',
+  Staphylococcus='#00506B',Anaerococcus='#007CAA',Finegoldia='#78BAD7',Peptoniphilus_A='#AFDEF6',
+  Sphingomonas_L_486704='#494999',Prevotella='#A41A68',Bacteroides_H_857956='#CA4E97',
+  Porphyromonas_A='#E895BF',Phocaeicola_A='#F5D3E6',Bacteria_k='#585756',Other='#D9DDE0')
+original_colors <- genus_colors
+genus_colors <- c(genus_colors,Moraxella_A='#7864B0',Ezakiella='#2698A8',Streptococcus='#35618F')
+study_taxa <- setNames(lapply(studies,function(st) means$Genus[means$Study==st & means$Subject_pass]),studies)
+genus_colors <- c(genus_colors,
+  'Acidaminococcus'='#E16A86',
+  'Acinetobacter'='#DB7269',
+  'Anaerobutyricum'='#D27A47',
+  'Bacteroidales_o'='#C58310',
+  'Bifidobacterium_388775'='#B58B00',
+  'Blautia_A_141781'='#A19300',
+  'Campylobacter_B'='#8A9A00',
+  'Dermacoccus'='#6BA000',
+  'Dialister_37762'='#3EA52B',
+  'Dorea_A'='#00A954',
+  'Escherichia'='#00AC72',
+  'Faecalibacterium'='#00AD8D',
+  'Fenollaria'='#00ACA6',
+  'Fusobacterium_C'='#00AABB',
+  'Gemmiger_A_73129'='#00A4CD',
+  'Lachnospiraceae_f'='#009DDB',
+  'Lactobacillus'='#5293E4',
+  'Lawsonella'='#8787E6',
+  'Parabacteroides_B_862066'='#AB7AE3',
+  'Paracoccus'='#C46FDA',
+  'Peptoniphilus_B_226159'='#D567CB',
+  'Pseudomonas_B_650326'='#DF63B7',
+  'Xanthobacteraceae_f'='#E365A0')
+genus_colors <- c(genus_colors,Cloacibacterium='#8C285B',Unassigned_k='#9A9A9A')
+genus_colors <- c(genus_colors,Deinococcus_B='#E16A86',`GWA2-37-10`='#C18500',
+  Methylobacterium='#799D00',Pseudomonas_B_650453='#00AB6E',Pseudomonas_E_647464='#00A9BE',
+  Telluria_573210='#6C8EE6',UBA7173='#D169D0',Kocuria='#E16A86')
+new_taxa <- sort(setdiff(unique(unlist(study_taxa)),names(genus_colors)))
+extra_colors <- if(length(new_taxa)) setNames(grDevices::hcl.colors(length(new_taxa),'Dark 3'),new_taxa) else character()
+genus_colors <- c(genus_colors,extra_colors)
+stopifnot(identical(unname(genus_colors[names(original_colors)]),unname(original_colors)))
+taxon_order <- c(setdiff(names(genus_colors),'Other'),'Other')
+
+composition_samples <- function(selection) {
+  imap_dfr(rel_list,function(x,st) {
+    chosen <- if(is.list(selection)) selection[[st]] else selection
+    labels <- ifelse(colnames(x) %in% chosen,colnames(x),'Other')
+    y <- t(rowsum(t(x),labels,reorder=FALSE))
+    stopifnot(all(abs(rowSums(y)-1)<1e-10))
+    # Explicit zero rows keep absent taxa in mean denominators.
+    z <- matrix(0,nrow(y),length(chosen)+1,dimnames=list(rownames(y),c(chosen,'Other')))
+    z[,colnames(y)] <- y
+    as_tibble(z,rownames='sample_id') %>% pivot_longer(-sample_id,names_to='Genus',values_to='abundance')
+  }) %>% left_join(all_sample_df %>%
+    select(sample_id,study_id,study_label,subject_uid,site,display_group,group_label),by='sample_id') %>%
+    mutate(Genus=factor(Genus,levels=taxon_order),
+      group_label=factor(group_label,levels=c('HC','HSN','HSL')))
+}
+composition_means <- function(d,by_site) {
+  cells <- c('study_id','study_label',if(by_site) 'site','display_group')
+  d %>%
+    group_by(across(all_of(c(cells,'subject_uid','Genus')))) %>%
+    summarise(abundance=mean(abundance),.groups='drop') %>%
+    group_by(across(all_of(c(cells,'Genus')))) %>%
+    summarise(abundance=mean(abundance),Subjects=n(),.groups='drop')
+}
+taxa_theme <- function() {
+  theme_classic(base_size=10,base_family=font_family) +
+    theme(axis.text=element_text(colour='black'),axis.line=element_line(linewidth=.4),
+      axis.ticks=element_line(linewidth=.4),
+      panel.border=element_rect(fill=NA,colour='#737A80',linewidth=.35),
+      strip.text=element_text(face='bold',size=8),panel.spacing.x=unit(1.5,'mm'),
+      legend.position='right',legend.title=element_text(face='bold'),
+      legend.text=element_text(face='italic',size=8),legend.key.size=unit(.3,'cm'),
+      plot.margin=margin(5,8,5,5))
+}
+taxa_sample_plot <- function(d) {
+  ordered <- d %>% distinct(sample_id,study_id,site,group_label,subject_uid) %>%
+    arrange(study_id,site,group_label,subject_uid,sample_id)
+  d$sample_id <- factor(d$sample_id,levels=ordered$sample_id)
+  axis_size <- if(n_distinct(d$sample_id)>350) 2.2 else if(n_distinct(d$study_id)>1) 2.8 else 6
+  ggplot(d,aes(sample_id,abundance,fill=Genus)) + geom_col(width=.8) +
+    ggh4x::facet_nested(cols=vars(study_label,site,group_label),scales='free_x',space='free_x',
+      labeller=label_wrap_gen(13),
+      strip=nested_strip(sample_view=TRUE,vertical_site=n_distinct(d$sample_id)>350),
+      nest_line=element_line(colour='#737A80',linewidth=.35)) +
+    scale_fill_manual(values=genus_colors,name='Genus',drop=TRUE) +
+    scale_y_continuous(labels=scales::label_percent(),breaks=seq(0,1,.25),
+      expand=expansion(mult=c(0,.01))) +
+    scale_x_discrete(drop=TRUE,expand=expansion(add=.4),guide=guide_axis(check.overlap=FALSE)) +
+    labs(x='SampleID',y='Relative abundance') + taxa_theme() +
+    theme(axis.text.x=element_text(angle=90,hjust=1,vjust=.5,size=axis_size),
+      axis.ticks.x=element_line(linewidth=.3))
+}
+taxa_mean_plot <- function(d,by_site) {
+  p <- ggplot(d,aes(display_group,abundance,fill=Genus)) + geom_col(width=.8) +
+    scale_fill_manual(values=genus_colors,name='Genus',drop=TRUE) +
+    scale_y_continuous(labels=scales::label_percent(),breaks=seq(0,1,.25),
+      expand=expansion(mult=c(0,.01))) +
+    scale_x_discrete(drop=TRUE,guide=guide_axis(check.overlap=FALSE)) +
+    labs(x='Group',y='Mean relative abundance') + taxa_theme()
+  if(by_site) p + ggh4x::facet_nested(cols=vars(study_label,site),scales='free_x',space='free_x',
+    labeller=label_wrap_gen(14),strip=nested_strip(vertical_site=n_distinct(d$study_id)>1),
+    nest_line=element_line(colour='#737A80',linewidth=.35))
+  else p + ggh4x::facet_nested(cols=vars(study_label),scales='free_x',strip=nested_strip())
+}
+common_sample_taxa <- composition_samples(selected_taxa)
+local_sample_taxa <- composition_samples(study_taxa)
+stopifnot(!anyNA(genus_colors[unique(as.character(local_sample_taxa$Genus))]))
+for(d in list(common_sample_taxa,local_sample_taxa)) {
+  stopifnot(all(abs((d %>% group_by(sample_id) %>% summarise(total=sum(abundance)))$total-1)<1e-10))
+}
+```
+
+### 개별 시료: 연구·부위·군
+
+```{r taxa-common-samples, fig.width=20, fig.height=6.5, dpi=150}
+p <- taxa_sample_plot(common_sample_taxa)
+print(p); save_plot(p,'F_taxa_common1pct_all_samples',20,6.5)
+```
+
+### 군 평균: 대상자 동일 가중
+
+```{r taxa-common-means, fig.width=12, fig.height=4.5, dpi=150}
+if(!is.na(mean_by_site)) {
+  common_mean_taxa <- composition_means(common_sample_taxa,mean_by_site)
+  p <- taxa_mean_plot(common_mean_taxa,mean_by_site)
+  print(p); save_plot(p,'F_taxa_common1pct_group_means',12,4.5)
+} else cat('군 평균의 부위별 구분 여부 확인 대기임.')
+```
+
+### 포스터용 Taxa: 연구별 군 평균, Swab·Biopsy
+
+기존 포스터처럼 연구를 세로로 쌓고 군별 조성을 가로 막대로 표시함.
+상단은 Swab, 하단은 Biopsy 계열이며 각 연구 안에서 HSL·HSN·HC 순서로 표시함.
+부위를 합쳐 대상자×군 안에서 먼저 평균한 뒤 대상자 동일 가중으로 계산함.
+현재 swab 대상자 평균 ≥1% genus와 Other, 기존 색을 사용함. 해당 군이 없는 연구는 그 군을 표시하지 않음.
+Hsu는 baseline HSL 17명·HC 10명, 총 27시료만 사용함.
+
+```{r taxa-poster-swab-biopsy-groups, fig.width=3.9, fig.height=4.2, dpi=300}
+poster_taxa_means <- composition_means(common_sample_taxa,FALSE) %>%
+  mutate(display_group=factor(display_group,levels=c('HSL','HSN','HC')),
+    Material=factor(if_else(study_id %in% biopsy_studies,'Biopsy','Swab'),
+      levels=c('Swab','Biopsy')))
+stopifnot(all(abs((poster_taxa_means %>% group_by(study_id,display_group) %>%
+  summarise(total=sum(abundance),.groups='drop'))$total-1)<1e-10))
+poster_genus_order <- levels(droplevels(common_sample_taxa$Genus))
+poster_taxa_display <- poster_taxa_means %>%
+  mutate(Genus=factor(Genus,levels=rev(poster_genus_order)),
+    display_group=factor(display_group,levels=c('HC','HSN','HSL')),
+    study_id=factor(study_id,levels=studies))
+poster_study_labels <- c(Schneider_2020='Schneider\n2020',Naik_2020='Naik\n2020',
+  McCarthy_2022='McCarthy\n2022',Hsu_2022='Hsu\n2022',
+  Schneider_2020_Glue='Schneider\n2020\n(glue)',Ring_2017='Ring\n2017',
+  GueninMace_2020='Guenin-Macé\n2020')
+poster_taxa_swab_biopsy <- ggplot(poster_taxa_display,
+  aes(abundance,display_group,fill=Genus)) +
+  geom_col(width=.85,colour='white',linewidth=.1,orientation='y') +
+  ggh4x::facet_nested(rows=vars(Material,study_id),scales='free_y',space='free_y',
+    switch='y',labeller=labeller(study_id=as_labeller(poster_study_labels))) +
+  scale_fill_manual(values=genus_colors,breaks=poster_genus_order) +
+  scale_x_continuous(labels=scales::label_percent(),breaks=seq(0,1,.25),
+    expand=expansion(mult=c(0,.01))) +
+  guides(fill=guide_legend(ncol=1)) +
+  labs(x='Mean relative abundance',y=NULL) +
+  theme_classic(base_size=8,base_family=font_family) +
+  theme(text=element_text(colour='black'),axis.text=element_text(colour='black',size=7.2),
+    axis.line=element_line(linewidth=.4),axis.ticks=element_line(linewidth=.4),
+    axis.line.y=element_blank(),axis.ticks.y=element_blank(),
+    strip.background=element_blank(),strip.text=element_text(face='bold',size=7.5),
+    strip.placement='outside',strip.text.y.left=element_text(angle=0),
+    panel.spacing.y=unit(.15,'lines'),plot.margin=margin(3,3,3,3),
+    legend.position='right',legend.title=element_blank(),
+    legend.key.size=unit(.25,'cm'),legend.text=element_text(face='italic',size=6.5))
+print(poster_taxa_swab_biopsy)
+save_plot(poster_taxa_swab_biopsy,'poster_taxa_swab_biopsy_group_means',3.9,4.2)
+```
+
+### 포스터 합본: Alpha·Taxa
+
+왼쪽 Observed ASV·Shannon, 오른쪽 평균 조성을 배치함. 연구·군의 행 위치를 공유함.
+Alpha는 2,000 reads rarefaction 후 대상자×군 평균이며 점 하나는 대상자 한 명임.
+Taxa는 기존 전체 read 기반 상대조성으로, 두 분석의 시료 선정 기준은 그대로 유지함.
+대상자 3명 미만인 군은 violin 없이 점과 box만 표시함.
+BH 보정 q<0.05인 군 간 비교만 bracket과 별표로 표시함.
+* q<0.05, ** q<0.01, *** q<0.001이며 ns 및 전체 LMM/LM q값은 그림에 표시하지 않음.
+McCarthy HSN은 2명으로 관련 검정 생략.
+전체 p·q·표본수·검정 여부는 현재 04 결과 폴더의
+[군 간 검정 표](poster_alpha_pairwise.tsv)와
+[전체 모형 검정 표](poster_alpha_overall.tsv)에 별도 저장함.
+
+**Figure legend.** Points show participant-level mean alpha diversity after rarefaction to
+2,000 reads. Overall group differences were tested using a subject-intercept mixed model
+(LMM), or a linear model (LM) for Hsu baseline without repeated measurements.
+Brackets show BH-significant paired Wilcoxon tests for HSL versus HSN and rank-sum tests against HC.
+Only complete pairs were used for paired tests. BH correction was applied across all
+poster pairwise tests; overall tests formed a separate family. *q < 0.05; **q < 0.01;
+***q < 0.001. Nonsignificant comparisons and overall model statistics are provided in separate tables.
+Comparisons with fewer than three participants per
+group or three pairs were not tested. Naik paired comparisons combine different body
+sites and do not isolate lesion status from site effects. Models were not site-adjusted.
+Hsu includes 17 baseline HSL and 10 HC participants. Bars show participant-weighted
+mean genus composition; alpha and composition use their respective read-depth criteria.
+
+```{r poster-alpha-taxa-combined, fig.width=8.2, fig.height=4.2, dpi=300}
+poster_alpha_horizontal_data <- alpha_poster %>%
+  mutate(Material=factor(if_else(study_id %in% biopsy_studies,'Biopsy','Swab'),
+    levels=c('Swab','Biopsy')),
+    study_id=factor(study_id,levels=studies),
+    display_group=factor(display_group,levels=c('HC','HSN','HSL')),
+    index=factor(index,levels=c('Observed','Shannon'))) %>%
+  group_by(study_id,display_group,index) %>% mutate(n_subjects=n()) %>% ungroup()
+poster_alpha_horizontal <- ggplot(poster_alpha_horizontal_data,
+  aes(value,display_group,fill=display_group)) +
+  geom_violin(data=poster_alpha_horizontal_data %>% filter(n_subjects>=3),
+    orientation='y',width=.85,scale='width',trim=TRUE,alpha=.6,colour=NA) +
+  geom_boxplot(orientation='y',width=.2,outlier.shape=NA,fill='white',linewidth=.2) +
+  geom_point(aes(colour=display_group),
+    position=position_jitter(width=0,height=.06,seed=42),size=.65,alpha=.8) +
+  ggh4x::facet_nested(rows=vars(Material,study_id),cols=vars(index),
+    scales='free',space='free_y',switch='y',
+    labeller=labeller(study_id=as_labeller(poster_study_labels),
+      index=as_labeller(c(Observed='Observed ASV',Shannon='Shannon')))) +
+  scale_fill_manual(values=group_colors,guide='none') +
+  scale_colour_manual(values=group_colors,guide='none') +
+  scale_y_discrete(limits=function(x) intersect(c('HC','HSN','HSL'),x),
+    expand=expansion(add=c(.45,1))) +
+  scale_x_continuous(breaks=scales::breaks_pretty(n=3),expand=expansion(mult=c(.03,.06))) +
+  labs(x='Alpha diversity',y=NULL) + poster_taxa_swab_biopsy$theme +
+  theme(panel.spacing.x=unit(2,'mm'))
+# Comparison brackets use subject-level tests, not the separate sitewise tables.
+poster_x_ranges <- poster_alpha_horizontal_data %>% group_by(index) %>%
+  summarise(xmax=max(value),span=max(value)-min(value),.groups='drop')
+poster_y_map <- poster_alpha_horizontal_data %>% distinct(study_id,Material,display_group) %>%
+  arrange(study_id,display_group) %>% group_by(study_id) %>% mutate(y=row_number()) %>% ungroup()
+poster_brackets <- poster_pairwise %>% filter(status=='tested',!is.na(q),q<.05) %>%
+  left_join(poster_x_ranges,by='index') %>%
+  left_join(poster_y_map %>% transmute(study_id,Material,group1=as.character(display_group),y1=y),
+    by=c('study_id','group1')) %>%
+  left_join(poster_y_map %>% transmute(study_id,group2=as.character(display_group),y2=y),
+    by=c('study_id','group2')) %>%
+  mutate(lane=case_when(group1=='HC' & group2=='HSN'~1,group1=='HSN'~2,TRUE~3),
+    x=xmax+span*(.07+.14*(lane-1)),cap=.02*span,label_x=x+.025*span,
+    index=factor(index,levels=c('Observed','Shannon')))
+poster_alpha_horizontal <- poster_alpha_horizontal +
+  geom_segment(data=poster_brackets,aes(x=x,xend=x,y=y1,yend=y2),inherit.aes=FALSE,linewidth=.22) +
+  geom_segment(data=poster_brackets,aes(x=x-cap,xend=x,y=y1,yend=y1),inherit.aes=FALSE,linewidth=.22) +
+  geom_segment(data=poster_brackets,aes(x=x-cap,xend=x,y=y2,yend=y2),inherit.aes=FALSE,linewidth=.22) +
+  geom_text(data=poster_brackets,aes(x=label_x,y=(y1+y2)/2,label=stars),
+    inherit.aes=FALSE,hjust=0,size=2,family=font_family)
+poster_taxa_aligned <- poster_taxa_swab_biopsy +
+  scale_y_discrete(limits=function(x) intersect(c('HC','HSN','HSL'),x),
+    expand=expansion(add=c(.45,1))) +
+  ggh4x::facet_nested(rows=vars(Material,study_id),cols=vars(Measure='Mean relative abundance'),
+    scales='free_y',space='free_y',switch='y') +
+  theme(strip.text.y=element_blank(),strip.text.y.left=element_blank(),
+    axis.text.y=element_blank(),axis.ticks.y=element_blank())
+stopifnot(identical(
+  lapply(ggplot_build(poster_alpha_horizontal)$layout$panel_scales_y,function(x) x$get_limits()),
+  lapply(ggplot_build(poster_taxa_aligned)$layout$panel_scales_y,function(x) x$get_limits())))
+poster_alpha_taxa <- (poster_alpha_horizontal | poster_taxa_aligned) +
+  plot_layout(widths=c(1.35,1),guides='keep')
+print(poster_alpha_taxa)
+save_plot(poster_alpha_taxa,'poster_alpha_taxa_swab_biopsy',8.2,4.2)
+```
+
+## Taxa: 개별 연구 평균 1% 이상
+
+각 연구에서 대상자 동일 가중 평균 ≥1%를 충족하는 taxa만 개별 범례에 표시함.
+공통 그림과 동일 taxon의 색을 유지함. Naik도 시료별 그림과 군 평균을 제공함.
+
+```{r taxa-local-samples, fig.width=20, fig.height=6, dpi=150, results='asis'}
+for(st in studies) {
+  d <- local_sample_taxa %>% filter(study_id==st)
+  cat('\n\n### ',gsub('_',' ',st),': 시료별 조성 (',length(study_taxa[[st]]),' taxa + Other)\n\n',sep='')
+  p <- taxa_sample_plot(d)
+  print(p); save_plot(p,paste0('F_taxa_local1pct_samples_',st),20,6)
+}
+```
+
+```{r taxa-local-means, fig.width=12, fig.height=4.5, dpi=150, results='asis'}
+if(!is.na(mean_by_site)) {
+  local_mean_taxa <- composition_means(local_sample_taxa,mean_by_site)
+  for(st in studies) {
+    cat('\n\n### ',gsub('_',' ',st),': 군 평균\n\n',sep='')
+    p <- taxa_mean_plot(local_mean_taxa %>% filter(study_id==st),mean_by_site)
+    print(p); save_plot(p,paste0('F_taxa_local1pct_means_',st),12,4.5)
+  }
+}
+```
+
+## 결과 표와 검증
+
+```{r final-save}
+tables <- list(input_depth_audit=input_depth,depth_retention=depth_audit,
+  alpha_rarefaction_settings=tibble(Study=studies,Depth=as.numeric(rarefy_depth[studies])),
+  hsu_baseline_selection=hsu_baseline_audit,poster_alpha_subject_values=alpha_poster,
+  poster_alpha_pair_audit=poster_pair_audit,poster_alpha_pairwise=poster_pairwise,
+  poster_alpha_overall=poster_overall,poster_alpha_model_residuals=poster_model_residuals,
+  beta_biopsy_pooled_coordinates=biopsy_ord$coords,
+  beta_biopsy_adjusted_coordinates=biopsy_after$coords,
+  beta_biopsy_before=biopsy_stats,beta_biopsy_after=biopsy_stats_adjusted,
+  beta_biopsy_test_subjects=biopsy_sub_meta,
+  beta_biopsy_adjusted_axes=tibble(Axis=c('PC1','PC2'),Percent=biopsy_after$pct),
+  beta_biopsy_pooled_axes=tibble(Axis=c('PCoA1','PCoA2'),Percent=biopsy_ord$pct),
+  beta_biopsy_pooled_genus_counts=data.frame(SampleID=rownames(biopsy_counts),biopsy_counts,check.names=FALSE),
+  sample_metadata=all_sample_df,alpha_sample_values=alpha_samples,
+  alpha_subject_values=alpha_subject,alpha_tests=alpha_tests,
+  beta_pooled_before=pooled_stats,beta_pooled_after=pooled_stats_adjusted,
+  beta_test_subjects=sub_meta,beta_coordinates_before=before$coords,beta_coordinates_after=after$coords,
+  beta_all_swab_study_coordinates=swab_ord$coords,common_taxa_sample_values=common_sample_taxa,
+  study_specific_taxa_sample_values=local_sample_taxa,
+  poster_taxa_swab_biopsy_group_means=poster_taxa_means,
+  genus_colors=tibble(Genus=names(genus_colors),Color=unname(genus_colors)),
+  selected_common_taxa=pooled %>% filter(Pooled_subject_pass),
+  study_specific_selected_taxa=means %>% filter(Subject_pass),
+  figure_index=bind_rows(figure_registry))
+if(!is.na(mean_by_site)) {
+  tables$common_taxa_group_means <- common_mean_taxa
+  tables$study_specific_taxa_group_means <- local_mean_taxa
+  cells <- c('study_id',if(mean_by_site) 'site','display_group')
+  for(d in list(common_mean_taxa,local_mean_taxa))
+    stopifnot(all(abs((d %>% group_by(across(all_of(cells))) %>% summarise(total=sum(abundance),.groups='drop'))$total-1)<1e-10))
+}
+for(nm in names(tables)) write.table(tables[[nm]],file.path(out,paste0(nm,'.tsv')),
+  sep='\t',quote=FALSE,row.names=FALSE,na='NA')
+stopifnot(identical(hash_before,tools::md5sum(inputs)))
+knitr::kable(tables$figure_index)
+sessionInfo()
+```

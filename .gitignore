@@ -18,3 +18,7 @@ result/**/cache/
 analysis/04_basic_analysis_by_site.html
 result/poster_final_20261130/
 push_to_github.bat
+
+# Local replacement backups and default R graphics device output
+*.bak
+/Rplots.pdf

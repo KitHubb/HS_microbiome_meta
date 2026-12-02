@@ -1,0 +1,6 @@
+Input	Path	MD5
+raw	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/02_preprocessing/phyloseq/phy_Naik_2020_filtered.rds	52fda40c8bb859a052b54f6b2820f236
+decontam	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/03_decontamination/phyloseq/phy_Naik_2020_decontam.rds	e4773e4583c37f2aca34d5cfd570aa4f
+figure	D:/KSY/Project/기타/HS_meta_analysis/outputs/reference_figures/naik_2020_figure1.jpg	d904ef43d4726f06e32ba65fc0f9d7c8
+digitized	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/99_Naik_metadata_matching/digitized_compositions.tsv	fae6b24b0d308ffefff0a0e5cde99a31
+candidates	D:/KSY/Project/기타/HS_meta_analysis/04_Analysis/result/99_Naik_metadata_matching/99_naik_figure_status_candidates_t04.tsv	68975bf2b11e1391cdd02acc8b65aafb

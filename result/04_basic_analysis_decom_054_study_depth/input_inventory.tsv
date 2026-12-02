@@ -1,0 +1,8 @@
+Study	Samples	Subjects	Source_study	Min_reads	Decontam
+Schneider_2020	62	21	Schneider_2020	37368	prevalence 0.4
+Naik_2020	68	17	Naik_2020	5253	prevalence 0.4
+McCarthy_2022	130	47	McCarthy_2022	8705	prevalence 0.4
+Hsu_2022	27	27	Hsu_2022	35835	not applied: no NC in available input
+Schneider_2020_Glue	63	21	Schneider_2020	1120	prevalence 0.4
+Ring_2017	83	54	Ring_2017	7023	prevalence 0.4
+GueninMace_2020	20	16	GueninMace_2020	1410	not applied: no NC in available input

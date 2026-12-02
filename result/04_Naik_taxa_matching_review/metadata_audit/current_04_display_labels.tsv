@@ -1,0 +1,195 @@
+sample_id	study_id	subject_id	group_original	group	label_source	site
+SRR10341117	Naik_2020	HV0001	HC	NA	pending_user_matching	Inframammary
+SRR10341118	Naik_2020	HV0001	HC	NA	pending_user_matching	Axilla
+SRR10341120	Naik_2020	HS0014	HSU	NA	pending_user_matching	Gluteal
+SRR10341121	Naik_2020	HS0014	HSU	NA	pending_user_matching	Groin
+SRR10341122	Naik_2020	HS0014	HSU	NA	pending_user_matching	Inframammary
+SRR10341123	Naik_2020	HS0014	HSU	NA	pending_user_matching	Axilla
+SRR10341125	Naik_2020	HS0013	HSU	NA	pending_user_matching	Gluteal
+SRR10341126	Naik_2020	HS0013	HSU	NA	pending_user_matching	Groin
+SRR10341127	Naik_2020	HS0004	HSU	NA	pending_user_matching	Axilla
+SRR10341128	Naik_2020	HS0013	HSU	NA	pending_user_matching	Inframammary
+SRR10341129	Naik_2020	HS0013	HSU	NA	pending_user_matching	Axilla
+SRR10341130	Naik_2020	HS0012	HSU	NA	pending_user_matching	Gluteal
+SRR10341131	Naik_2020	HS0012	HSU	NA	pending_user_matching	Groin
+SRR10341132	Naik_2020	HS0012	HSU	NA	pending_user_matching	Inframammary
+SRR10341133	Naik_2020	HS0012	HSU	NA	pending_user_matching	Axilla
+SRR10341135	Naik_2020	HS0011	HSU	NA	pending_user_matching	Gluteal
+SRR10341136	Naik_2020	HS0011	HSU	NA	pending_user_matching	Groin
+SRR10341137	Naik_2020	HS0011	HSU	NA	pending_user_matching	Inframammary
+SRR10341138	Naik_2020	HS0003	HSU	NA	pending_user_matching	Inframammary
+SRR10341139	Naik_2020	HS0011	HSU	NA	pending_user_matching	Axilla
+SRR10341141	Naik_2020	HS0010	HSU	NA	pending_user_matching	Gluteal
+SRR10341142	Naik_2020	HS0010	HSU	NA	pending_user_matching	Groin
+SRR10341143	Naik_2020	HS0010	HSU	NA	pending_user_matching	Inframammary
+SRR10341144	Naik_2020	HS0010	HSU	NA	pending_user_matching	Axilla
+SRR10341145	Naik_2020	HS0004	HSU	NA	pending_user_matching	Inframammary
+SRR10341147	Naik_2020	HV0005	HC	NA	pending_user_matching	Gluteal
+SRR10341148	Naik_2020	HV0005	HC	NA	pending_user_matching	Groin
+SRR10341149	Naik_2020	HS0004	HSU	NA	pending_user_matching	Groin
+SRR10341150	Naik_2020	HV0005	HC	NA	pending_user_matching	Inframammary
+SRR10341151	Naik_2020	HV0005	HC	NA	pending_user_matching	Axilla
+SRR10341153	Naik_2020	HV0004	HC	NA	pending_user_matching	Gluteal
+SRR10341154	Naik_2020	HV0004	HC	NA	pending_user_matching	Groin
+SRR10341155	Naik_2020	HV0004	HC	NA	pending_user_matching	Inframammary
+SRR10341156	Naik_2020	HV0004	HC	NA	pending_user_matching	Axilla
+SRR10341158	Naik_2020	HV0003	HC	NA	pending_user_matching	Gluteal
+SRR10341159	Naik_2020	HV0003	HC	NA	pending_user_matching	Groin
+SRR10341160	Naik_2020	HS0004	HSU	NA	pending_user_matching	Gluteal
+SRR10341161	Naik_2020	HV0003	HC	NA	pending_user_matching	Inframammary
+SRR10341162	Naik_2020	HV0003	HC	NA	pending_user_matching	Axilla
+SRR10341164	Naik_2020	HV0002	HC	NA	pending_user_matching	Gluteal
+SRR10341165	Naik_2020	HV0002	HC	NA	pending_user_matching	Groin
+SRR10341166	Naik_2020	HV0002	HC	NA	pending_user_matching	Inframammary
+SRR10341167	Naik_2020	HV0002	HC	NA	pending_user_matching	Axilla
+SRR10341169	Naik_2020	HV0001	HC	NA	pending_user_matching	Gluteal
+SRR10341170	Naik_2020	HV0001	HC	NA	pending_user_matching	Groin
+SRR10341173	Naik_2020	HS0009	HSU	NA	pending_user_matching	Gluteal
+SRR10341174	Naik_2020	HS0009	HSU	NA	pending_user_matching	Groin
+SRR10341175	Naik_2020	HS0009	HSU	NA	pending_user_matching	Inframammary
+SRR10341176	Naik_2020	HS0003	HSU	NA	pending_user_matching	Groin
+SRR10341177	Naik_2020	HS0009	HSU	NA	pending_user_matching	Axilla
+SRR10341179	Naik_2020	HS0008	HSU	NA	pending_user_matching	Gluteal
+SRR10341180	Naik_2020	HS0008	HSU	NA	pending_user_matching	Groin
+SRR10341181	Naik_2020	HS0008	HSU	NA	pending_user_matching	Inframammary
+SRR10341182	Naik_2020	HS0008	HSU	NA	pending_user_matching	Axilla
+SRR10341183	Naik_2020	HS0007	HSU	NA	pending_user_matching	Gluteal
+SRR10341184	Naik_2020	HS0007	HSU	NA	pending_user_matching	Groin
+SRR10341185	Naik_2020	HS0007	HSU	NA	pending_user_matching	Inframammary
+SRR10341186	Naik_2020	HS0007	HSU	NA	pending_user_matching	Axilla
+SRR10341187	Naik_2020	HS0003	HSU	NA	pending_user_matching	Gluteal
+SRR10341189	Naik_2020	HS0006	HSU	NA	pending_user_matching	Gluteal
+SRR10341190	Naik_2020	HS0006	HSU	NA	pending_user_matching	Groin
+SRR10341191	Naik_2020	HS0006	HSU	NA	pending_user_matching	Inframammary
+SRR10341192	Naik_2020	HS0006	HSU	NA	pending_user_matching	Axilla
+SRR10341193	Naik_2020	HS0005	HSU	NA	pending_user_matching	Inframammary
+SRR10341194	Naik_2020	HS0005	HSU	NA	pending_user_matching	Groin
+SRR10341195	Naik_2020	HS0005	HSU	NA	pending_user_matching	Gluteal
+SRR10341197	Naik_2020	HS0005	HSU	NA	pending_user_matching	Axilla
+SRR10341199	Naik_2020	HS0003	HSU	NA	pending_user_matching	Axilla
+SRR14319238	Hsu_2022	HS04	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319239	Hsu_2022	HS02	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319240	Hsu_2022	HS01	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319241	Hsu_2022	NC02	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319242	Hsu_2022	NC01	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319243	Hsu_2022	NC12	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319244	Hsu_2022	NC11	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319245	Hsu_2022	NC08	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319246	Hsu_2022	NC07	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319247	Hsu_2022	NC06	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319248	Hsu_2022	HS14	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319249	Hsu_2022	HS11	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319250	Hsu_2022	HS08	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319251	Hsu_2022	NC05	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319252	Hsu_2022	HS06	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319253	Hsu_2022	HS05	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319254	Hsu_2022	HS04	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319255	Hsu_2022	HS03	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319256	Hsu_2022	HS02	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319257	Hsu_2022	HS01	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319258	Hsu_2022	HS17	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319259	Hsu_2022	HS06	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319260	Hsu_2022	HS05	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319261	Hsu_2022	HS04	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319262	Hsu_2022	NC04	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319263	Hsu_2022	HS03	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319264	Hsu_2022	HS02	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319265	Hsu_2022	HS01	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319266	Hsu_2022	HS22	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319267	Hsu_2022	HS21	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319268	Hsu_2022	HS20	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319269	Hsu_2022	HS19	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319270	Hsu_2022	HS14	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319271	Hsu_2022	HS13	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319272	Hsu_2022	HS12	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319273	Hsu_2022	NC03	HC	HC	original_metadata	Unknown (Hsu)
+SRR14319274	Hsu_2022	HS11	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319275	Hsu_2022	HS10	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319276	Hsu_2022	HS09	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319277	Hsu_2022	HS08	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319278	Hsu_2022	HS07	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319279	Hsu_2022	HS06	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+SRR14319280	Hsu_2022	HS05	HSU	HSL	study_literature_user_confirmed	Unknown (Hsu)
+ERR1607556	Ring_2017	HS01	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607557	Ring_2017	HS02	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607558	Ring_2017	HS03	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607559	Ring_2017	HS04	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607560	Ring_2017	HS05	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607561	Ring_2017	HS06	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607562	Ring_2017	HS07	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607563	Ring_2017	HS08	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607564	Ring_2017	HS09	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607565	Ring_2017	HS10	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607566	Ring_2017	HS11	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607567	Ring_2017	HS12	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607568	Ring_2017	HS14	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607569	Ring_2017	HS15	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607570	Ring_2017	HS16	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607571	Ring_2017	HS17	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607572	Ring_2017	HS18	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607573	Ring_2017	HS19	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607574	Ring_2017	HS20	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607575	Ring_2017	HS21	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607576	Ring_2017	HS22	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607577	Ring_2017	HS24	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607578	Ring_2017	HS25	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607579	Ring_2017	HS26	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607580	Ring_2017	HS27	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607581	Ring_2017	HS28	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607582	Ring_2017	HS29	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607583	Ring_2017	HS30	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607584	Ring_2017	HS31	HSN	HSN	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607585	Ring_2017	HC01	HC	HC	original_metadata	Axilla
+ERR1607586	Ring_2017	HC02	HC	HC	original_metadata	Axilla
+ERR1607587	Ring_2017	HC05	HC	HC	original_metadata	Axilla
+ERR1607588	Ring_2017	HC06	HC	HC	original_metadata	Axilla
+ERR1607589	Ring_2017	HC07	HC	HC	original_metadata	Axilla
+ERR1607590	Ring_2017	HC08	HC	HC	original_metadata	Axilla
+ERR1607591	Ring_2017	HC09	HC	HC	original_metadata	Axilla
+ERR1607592	Ring_2017	HC10	HC	HC	original_metadata	Axilla
+ERR1607593	Ring_2017	HC11	HC	HC	original_metadata	Axilla
+ERR1607594	Ring_2017	HC12	HC	HC	original_metadata	Axilla
+ERR1607595	Ring_2017	HC13	HC	HC	original_metadata	Axilla
+ERR1607596	Ring_2017	HC14	HC	HC	original_metadata	Axilla
+ERR1607597	Ring_2017	HC15	HC	HC	original_metadata	Axilla
+ERR1607598	Ring_2017	HC16	HC	HC	original_metadata	Axilla
+ERR1607599	Ring_2017	HC17	HC	HC	original_metadata	Axilla
+ERR1607600	Ring_2017	HC18	HC	HC	original_metadata	Axilla
+ERR1607601	Ring_2017	HC19	HC	HC	original_metadata	Axilla
+ERR1607602	Ring_2017	HC20	HC	HC	original_metadata	Axilla
+ERR1607603	Ring_2017	HC21	HC	HC	original_metadata	Axilla
+ERR1607604	Ring_2017	HC22	HC	HC	original_metadata	Axilla
+ERR1607605	Ring_2017	HC23	HC	HC	original_metadata	Axilla
+ERR1607606	Ring_2017	HC24	HC	HC	original_metadata	Axilla
+ERR1607607	Ring_2017	HC25	HC	HC	original_metadata	Axilla
+ERR1607608	Ring_2017	HC26	HC	HC	original_metadata	Axilla
+ERR1607662	Ring_2017	HS01	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607663	Ring_2017	HS02	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607664	Ring_2017	HS03	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607665	Ring_2017	HS04	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607666	Ring_2017	HS05	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607667	Ring_2017	HS06	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607668	Ring_2017	HS07	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607669	Ring_2017	HS08	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607670	Ring_2017	HS09	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607671	Ring_2017	HS10	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607672	Ring_2017	HS11	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607673	Ring_2017	HS12	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607674	Ring_2017	HS14	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607675	Ring_2017	HS15	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607676	Ring_2017	HS16	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607677	Ring_2017	HS17	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607678	Ring_2017	HS18	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607679	Ring_2017	HS19	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607680	Ring_2017	HS20	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607681	Ring_2017	HS21	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607682	Ring_2017	HS22	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607683	Ring_2017	HS23	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607684	Ring_2017	HS24	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607685	Ring_2017	HS25	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607686	Ring_2017	HS26	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607687	Ring_2017	HS27	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607688	Ring_2017	HS28	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607689	Ring_2017	HS29	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607690	Ring_2017	HS30	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)
+ERR1607691	Ring_2017	HS31	HSL	HSL	original_metadata	Unknown (Ring: axilla/groin)

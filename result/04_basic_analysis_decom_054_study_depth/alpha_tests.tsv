@@ -1,0 +1,67 @@
+study_id	site	index	comparison	n1	n2	n_pairs	paired	p	status	q
+Schneider_2020	Axilla	Observed	HC vs HSN	10	11	0	FALSE	0.573076743735009	tested	0.573076743735009
+Schneider_2020	Axilla	Observed	HC vs HSL	10	11	0	FALSE	0.860258827196548	tested	0.860258827196548
+Schneider_2020	Axilla	Observed	HSN vs HSL	11	11	11	TRUE	0.449803788345075	tested	0.47719661998877
+Schneider_2020	Axilla	Shannon	HC vs HSN	10	11	0	FALSE	0.275062992077759	tested	0.391267279282639
+Schneider_2020	Axilla	Shannon	HC vs HSL	10	11	0	FALSE	0.192666695998872	tested	0.385333391997744
+Schneider_2020	Axilla	Shannon	HSN vs HSL	11	11	11	TRUE	0.306556273379373	tested	0.613112546758746
+Schneider_2020	Groin	Observed	HC vs HSN	10	9	0	FALSE	0.0940220449511788	tested	0.188044089902358
+Schneider_2020	Groin	Observed	HC vs HSL	10	11	0	FALSE	0.148860948300328	tested	0.297721896600655
+Schneider_2020	Groin	Observed	HSN vs HSL	9	11	9	TRUE	0.47719661998877	tested	0.47719661998877
+Schneider_2020	Groin	Shannon	HC vs HSN	10	9	0	FALSE	0.391267279282639	tested	0.391267279282639
+Schneider_2020	Groin	Shannon	HC vs HSL	10	11	0	FALSE	0.860258827196548	tested	0.860258827196548
+Schneider_2020	Groin	Shannon	HSN vs HSL	9	11	9	TRUE	1	tested	1
+Naik_2020	Axilla	Observed	HC vs HSN	5	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Axilla	Observed	HC vs HSL	5	10	0	FALSE	0.951170269296936	tested	0.951170269296936
+Naik_2020	Axilla	Observed	HSN vs HSL	2	10	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Axilla	Shannon	HC vs HSN	5	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Axilla	Shannon	HC vs HSL	5	10	0	FALSE	0.297860167549806	tested	0.446790251324709
+Naik_2020	Axilla	Shannon	HSN vs HSL	2	10	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Groin	Observed	HC vs HSN	5	5	0	FALSE	0.753298033462838	tested	0.806156361620353
+Naik_2020	Groin	Observed	HC vs HSL	5	7	0	FALSE	0.745333067330803	tested	0.951170269296936
+Naik_2020	Groin	Observed	HSN vs HSL	5	7	0	FALSE	0.807210392221058	tested	0.807210392221058
+Naik_2020	Groin	Shannon	HC vs HSN	5	5	0	FALSE	0.676103314023147	tested	0.676103314023147
+Naik_2020	Groin	Shannon	HC vs HSL	5	7	0	FALSE	0.0148509378873649	tested	0.0445528136620947
+Naik_2020	Groin	Shannon	HSN vs HSL	5	7	0	FALSE	0.104376686599756	tested	0.104376686599756
+Naik_2020	Gluteal	Observed	HC vs HSN	5	10	0	FALSE	0.806156361620353	tested	0.806156361620353
+Naik_2020	Gluteal	Observed	HC vs HSL	5	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Gluteal	Observed	HSN vs HSL	10	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Gluteal	Shannon	HC vs HSN	5	10	0	FALSE	0.668170161106407	tested	0.676103314023147
+Naik_2020	Gluteal	Shannon	HC vs HSL	5	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Gluteal	Shannon	HSN vs HSL	10	2	0	FALSE	NA	fewer_than_3_subjects	NA
+Naik_2020	Inframammary	Observed	HC vs HSN	5	4	0	FALSE	0.11134688653314	tested	0.334040659599421
+Naik_2020	Inframammary	Observed	HC vs HSL	5	8	0	FALSE	0.608407800232998	tested	0.951170269296936
+Naik_2020	Inframammary	Observed	HSN vs HSL	4	8	0	FALSE	0.202730170646522	tested	0.405460341293045
+Naik_2020	Inframammary	Shannon	HC vs HSN	5	4	0	FALSE	0.0373364159206629	tested	0.112009247761989
+Naik_2020	Inframammary	Shannon	HC vs HSL	5	8	0	FALSE	0.826200203378808	tested	0.826200203378808
+Naik_2020	Inframammary	Shannon	HSN vs HSL	4	8	0	FALSE	0.0745315710546194	tested	0.104376686599756
+McCarthy_2022	Axilla	Observed	HC vs HSL	6	18	0	FALSE	0.94682398060903	tested	0.94682398060903
+McCarthy_2022	Axilla	Shannon	HC vs HSL	6	18	0	FALSE	0.570940671802888	tested	0.570940671802888
+McCarthy_2022	Groin	Observed	HC vs HSL	17	12	0	FALSE	0.438052383664944	tested	0.753838852574775
+McCarthy_2022	Groin	Shannon	HC vs HSL	17	12	0	FALSE	0.163063054697098	tested	0.32038811569396
+McCarthy_2022	Inframammary	Observed	HC vs HSL	13	2	0	FALSE	NA	fewer_than_3_subjects	NA
+McCarthy_2022	Inframammary	Shannon	HC vs HSL	13	2	0	FALSE	NA	fewer_than_3_subjects	NA
+McCarthy_2022	Back	Observed	HC vs HSL	19	3	0	FALSE	0.50255923504985	tested	0.753838852574775
+McCarthy_2022	Back	Shannon	HC vs HSL	19	3	0	FALSE	0.213592077129306	tested	0.32038811569396
+McCarthy_2022	Unknown (McCarthy)	Observed	HSN vs HSL	2	18	2	TRUE	NA	unknown_site	NA
+McCarthy_2022	Unknown (McCarthy)	Shannon	HSN vs HSL	2	18	2	TRUE	NA	unknown_site	NA
+Hsu_2022	Unknown (Hsu)	Observed	HC vs HSL	10	17	0	FALSE	0.513869089123302	tested	0.513869089123302
+Hsu_2022	Unknown (Hsu)	Shannon	HC vs HSL	10	17	0	FALSE	0.152437417786509	tested	0.152437417786509
+Schneider_2020_Glue	Axilla	Observed	HC vs HSN	7	10	0	FALSE	0.0247074168304035	tested	0.0494148336608071
+Schneider_2020_Glue	Axilla	Observed	HC vs HSL	7	10	0	FALSE	0.156798058391116	tested	0.313596116782232
+Schneider_2020_Glue	Axilla	Observed	HSN vs HSL	10	10	9	TRUE	0.553616991965781	tested	0.812703686128436
+Schneider_2020_Glue	Axilla	Shannon	HC vs HSN	7	10	0	FALSE	0.0218269900384181	tested	0.0436539800768361
+Schneider_2020_Glue	Axilla	Shannon	HC vs HSL	7	10	0	FALSE	0.00970588529302779	tested	0.0194117705860556
+Schneider_2020_Glue	Axilla	Shannon	HSN vs HSL	10	10	9	TRUE	0.635586122278767	tested	0.635586122278767
+Schneider_2020_Glue	Groin	Observed	HC vs HSN	7	10	0	FALSE	0.142989710620136	tested	0.142989710620136
+Schneider_2020_Glue	Groin	Observed	HC vs HSL	7	9	0	FALSE	0.340761847714093	tested	0.340761847714093
+Schneider_2020_Glue	Groin	Observed	HSN vs HSL	10	9	9	TRUE	0.812703686128436	tested	0.812703686128436
+Schneider_2020_Glue	Groin	Shannon	HC vs HSN	7	10	0	FALSE	0.406813017420973	tested	0.406813017420973
+Schneider_2020_Glue	Groin	Shannon	HC vs HSL	7	9	0	FALSE	0.397101145826251	tested	0.397101145826251
+Schneider_2020_Glue	Groin	Shannon	HSN vs HSL	10	9	9	TRUE	0.343252562436031	tested	0.635586122278767
+Ring_2017	Unknown (Ring: axilla/groin)	Observed	HSN vs HSL	29	30	29	TRUE	NA	unknown_site	NA
+Ring_2017	Unknown (Ring: axilla/groin)	Shannon	HSN vs HSL	29	30	29	TRUE	NA	unknown_site	NA
+GueninMace_2020	Groin	Observed	HSN vs HSL	4	3	3	TRUE	0.18144920772142	tested	0.18144920772142
+GueninMace_2020	Groin	Shannon	HSN vs HSL	4	3	3	TRUE	0.18144920772142	tested	0.18144920772142
+GueninMace_2020	Gluteal	Observed	HSN vs HSL	2	1	0	FALSE	NA	fewer_than_3_subjects	NA
+GueninMace_2020	Gluteal	Shannon	HSN vs HSL	2	1	0	FALSE	NA	fewer_than_3_subjects	NA

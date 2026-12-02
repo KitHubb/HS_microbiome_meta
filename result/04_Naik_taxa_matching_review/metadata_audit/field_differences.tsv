@@ -1,0 +1,1220 @@
+study	run_accession	field	source_value	current_value	status
+Naik2020	SRR10341198	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341171	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341196	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341188	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341178	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341172	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341140	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341134	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341124	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341119	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341118	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341168	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341169	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341170	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341117	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341167	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341163	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341164	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341165	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341166	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341162	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341157	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341158	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341159	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341161	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341156	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341152	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341153	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341154	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341155	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341151	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341146	disease_group	negative_control	Control	equivalent_notation
+Naik2020	SRR10341147	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341148	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341150	disease_group	healthy_control	HC	equivalent_notation
+Naik2020	SRR10341199	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341198	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341187	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341176	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341138	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341127	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341171	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341160	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341149	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341145	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341197	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341196	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341195	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341194	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341193	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341192	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341188	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341189	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341190	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341191	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341186	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341183	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341184	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341185	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341182	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341178	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341179	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341180	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341181	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341177	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341172	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341173	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341174	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341175	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341144	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341140	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341141	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341142	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341143	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341139	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341134	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341135	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341136	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341137	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341133	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341130	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341131	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341132	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341129	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341124	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341125	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341126	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341128	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341123	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341119	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341120	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341121	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341122	lesion_status	NR	Unknown-HS-status	equivalent_notation
+Naik2020	SRR10341118	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341168	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341169	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341170	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341117	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341167	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341163	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341164	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341165	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341166	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341162	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341157	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341158	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341159	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341161	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341156	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341152	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341153	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341154	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341155	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341151	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341146	lesion_status	not_applicable	Negative-control	equivalent_notation
+Naik2020	SRR10341147	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341148	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341150	lesion_status	not_applicable	Healthy	equivalent_notation
+Naik2020	SRR10341199	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341198	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341187	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341176	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341138	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341127	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341171	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341160	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341149	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341145	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341197	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341196	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341195	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341194	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341193	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341192	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341188	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341189	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341190	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341191	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341186	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341183	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341184	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341185	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341182	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341178	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341179	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341180	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341181	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341177	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341172	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341173	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341174	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341175	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341144	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341140	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341141	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341142	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341143	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341139	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341134	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341135	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341136	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341137	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341133	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341130	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341131	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341132	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341129	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341124	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341125	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341126	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341128	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341123	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341119	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341120	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341121	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341122	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341118	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341168	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341169	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341170	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341117	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341167	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341163	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341164	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341165	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341166	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341162	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341157	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341158	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341159	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341161	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341156	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341152	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341153	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341154	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341155	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341151	body_site	axilla	Axilla	equivalent_notation
+Naik2020	SRR10341146	body_site	not_applicable	Not-applicable	equivalent_notation
+Naik2020	SRR10341147	body_site	gluteal_crease	Gluteal-crease	equivalent_notation
+Naik2020	SRR10341148	body_site	inguinal_crease	Inguinal-crease	equivalent_notation
+Naik2020	SRR10341150	body_site	inframammary_fold	Inframammary	equivalent_notation
+Naik2020	SRR10341199	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341198	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341187	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341176	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341138	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341127	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341171	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341160	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341149	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341145	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341197	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341196	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341195	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341194	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341193	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341192	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341188	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341189	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341190	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341191	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341186	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341183	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341184	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341185	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341182	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341178	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341179	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341180	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341181	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341177	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341172	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341173	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341174	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341175	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341144	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341140	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341141	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341142	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341143	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341139	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341134	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341135	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341136	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341137	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341133	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341130	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341131	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341132	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341129	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341124	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341125	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341126	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341128	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341123	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341119	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341120	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341121	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341122	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341118	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341168	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341169	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341170	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341117	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341167	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341163	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341164	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341165	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341166	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341162	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341157	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341158	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341159	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341161	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341156	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341152	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341153	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341154	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341155	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341151	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341146	sample_material	collection control swab	Swab	different_detail_or_value
+Naik2020	SRR10341147	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341148	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341150	sample_material	skin swab	Swab	equivalent_notation
+Naik2020	SRR10341199	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341198	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341187	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341176	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341138	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341127	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341171	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341160	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341149	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341145	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341197	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341196	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341195	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341194	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341193	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341192	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341188	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341189	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341190	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341191	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341186	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341183	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341184	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341185	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341182	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341178	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341179	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341180	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341181	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341177	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341172	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341173	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341174	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341175	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341144	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341140	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341141	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341142	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341143	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341139	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341134	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341135	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341136	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341137	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341133	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341130	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341131	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341132	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341129	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341124	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341125	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341126	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341128	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341123	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341119	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341120	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341121	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341122	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341118	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341168	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341169	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341170	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341117	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341167	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341163	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341164	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341165	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341166	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341162	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341157	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341158	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341159	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341161	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341156	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341152	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341153	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341154	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341155	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341151	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341146	sample_role	negative_control	Collection-control	equivalent_notation
+Naik2020	SRR10341147	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341148	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341150	sample_role	biological_skin	Biological-skin	equivalent_notation
+Naik2020	SRR10341199	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341198	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341187	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341176	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341138	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341127	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341171	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341160	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341149	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341145	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341197	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341196	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341195	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341194	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341193	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341192	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341188	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341189	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341190	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341191	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341186	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341183	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341184	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341185	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341182	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341178	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341179	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341180	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341181	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341177	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341172	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341173	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341174	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341175	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341144	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341140	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341141	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341142	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341143	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341139	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341134	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341135	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341136	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341137	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341133	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341130	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341131	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341132	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341129	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341124	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341125	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341126	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341128	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341123	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341119	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341120	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341121	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341122	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341118	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341168	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341169	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341170	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341117	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341167	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341163	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341164	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341165	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341166	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341162	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341157	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341158	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341159	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341161	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341156	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341152	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341153	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341154	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341155	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341151	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341146	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341147	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341148	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341150	timepoint	baseline	NA	source_only_value
+Naik2020	SRR10341199	age	NR	NA	equivalent_notation
+Naik2020	SRR10341198	age	NR	NA	equivalent_notation
+Naik2020	SRR10341187	age	NR	NA	equivalent_notation
+Naik2020	SRR10341176	age	NR	NA	equivalent_notation
+Naik2020	SRR10341138	age	NR	NA	equivalent_notation
+Naik2020	SRR10341127	age	NR	NA	equivalent_notation
+Naik2020	SRR10341171	age	NR	NA	equivalent_notation
+Naik2020	SRR10341160	age	NR	NA	equivalent_notation
+Naik2020	SRR10341149	age	NR	NA	equivalent_notation
+Naik2020	SRR10341145	age	NR	NA	equivalent_notation
+Naik2020	SRR10341197	age	NR	NA	equivalent_notation
+Naik2020	SRR10341196	age	NR	NA	equivalent_notation
+Naik2020	SRR10341195	age	NR	NA	equivalent_notation
+Naik2020	SRR10341194	age	NR	NA	equivalent_notation
+Naik2020	SRR10341193	age	NR	NA	equivalent_notation
+Naik2020	SRR10341192	age	NR	NA	equivalent_notation
+Naik2020	SRR10341188	age	NR	NA	equivalent_notation
+Naik2020	SRR10341189	age	NR	NA	equivalent_notation
+Naik2020	SRR10341190	age	NR	NA	equivalent_notation
+Naik2020	SRR10341191	age	NR	NA	equivalent_notation
+Naik2020	SRR10341186	age	NR	NA	equivalent_notation
+Naik2020	SRR10341183	age	NR	NA	equivalent_notation
+Naik2020	SRR10341184	age	NR	NA	equivalent_notation
+Naik2020	SRR10341185	age	NR	NA	equivalent_notation
+Naik2020	SRR10341182	age	NR	NA	equivalent_notation
+Naik2020	SRR10341178	age	NR	NA	equivalent_notation
+Naik2020	SRR10341179	age	NR	NA	equivalent_notation
+Naik2020	SRR10341180	age	NR	NA	equivalent_notation
+Naik2020	SRR10341181	age	NR	NA	equivalent_notation
+Naik2020	SRR10341177	age	NR	NA	equivalent_notation
+Naik2020	SRR10341172	age	NR	NA	equivalent_notation
+Naik2020	SRR10341173	age	NR	NA	equivalent_notation
+Naik2020	SRR10341174	age	NR	NA	equivalent_notation
+Naik2020	SRR10341175	age	NR	NA	equivalent_notation
+Naik2020	SRR10341144	age	NR	NA	equivalent_notation
+Naik2020	SRR10341140	age	NR	NA	equivalent_notation
+Naik2020	SRR10341141	age	NR	NA	equivalent_notation
+Naik2020	SRR10341142	age	NR	NA	equivalent_notation
+Naik2020	SRR10341143	age	NR	NA	equivalent_notation
+Naik2020	SRR10341139	age	NR	NA	equivalent_notation
+Naik2020	SRR10341134	age	NR	NA	equivalent_notation
+Naik2020	SRR10341135	age	NR	NA	equivalent_notation
+Naik2020	SRR10341136	age	NR	NA	equivalent_notation
+Naik2020	SRR10341137	age	NR	NA	equivalent_notation
+Naik2020	SRR10341133	age	NR	NA	equivalent_notation
+Naik2020	SRR10341130	age	NR	NA	equivalent_notation
+Naik2020	SRR10341131	age	NR	NA	equivalent_notation
+Naik2020	SRR10341132	age	NR	NA	equivalent_notation
+Naik2020	SRR10341129	age	NR	NA	equivalent_notation
+Naik2020	SRR10341124	age	NR	NA	equivalent_notation
+Naik2020	SRR10341125	age	NR	NA	equivalent_notation
+Naik2020	SRR10341126	age	NR	NA	equivalent_notation
+Naik2020	SRR10341128	age	NR	NA	equivalent_notation
+Naik2020	SRR10341123	age	NR	NA	equivalent_notation
+Naik2020	SRR10341119	age	NR	NA	equivalent_notation
+Naik2020	SRR10341120	age	NR	NA	equivalent_notation
+Naik2020	SRR10341121	age	NR	NA	equivalent_notation
+Naik2020	SRR10341122	age	NR	NA	equivalent_notation
+Naik2020	SRR10341118	age	NR	NA	equivalent_notation
+Naik2020	SRR10341168	age	NR	NA	equivalent_notation
+Naik2020	SRR10341169	age	NR	NA	equivalent_notation
+Naik2020	SRR10341170	age	NR	NA	equivalent_notation
+Naik2020	SRR10341117	age	NR	NA	equivalent_notation
+Naik2020	SRR10341167	age	NR	NA	equivalent_notation
+Naik2020	SRR10341163	age	NR	NA	equivalent_notation
+Naik2020	SRR10341164	age	NR	NA	equivalent_notation
+Naik2020	SRR10341165	age	NR	NA	equivalent_notation
+Naik2020	SRR10341166	age	NR	NA	equivalent_notation
+Naik2020	SRR10341162	age	NR	NA	equivalent_notation
+Naik2020	SRR10341157	age	NR	NA	equivalent_notation
+Naik2020	SRR10341158	age	NR	NA	equivalent_notation
+Naik2020	SRR10341159	age	NR	NA	equivalent_notation
+Naik2020	SRR10341161	age	NR	NA	equivalent_notation
+Naik2020	SRR10341156	age	NR	NA	equivalent_notation
+Naik2020	SRR10341152	age	NR	NA	equivalent_notation
+Naik2020	SRR10341153	age	NR	NA	equivalent_notation
+Naik2020	SRR10341154	age	NR	NA	equivalent_notation
+Naik2020	SRR10341155	age	NR	NA	equivalent_notation
+Naik2020	SRR10341151	age	NR	NA	equivalent_notation
+Naik2020	SRR10341146	age	NR	NA	equivalent_notation
+Naik2020	SRR10341147	age	NR	NA	equivalent_notation
+Naik2020	SRR10341148	age	NR	NA	equivalent_notation
+Naik2020	SRR10341150	age	NR	NA	equivalent_notation
+Naik2020	SRR10341199	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341198	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341187	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341176	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341138	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341127	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341171	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341160	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341149	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341145	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341197	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341196	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341195	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341194	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341193	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341192	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341188	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341189	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341190	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341191	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341186	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341183	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341184	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341185	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341182	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341178	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341179	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341180	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341181	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341177	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341172	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341173	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341174	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341175	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341144	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341140	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341141	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341142	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341143	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341139	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341134	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341135	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341136	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341137	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341133	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341130	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341131	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341132	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341129	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341124	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341125	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341126	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341128	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341123	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341119	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341120	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341121	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341122	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341118	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341168	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341169	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341170	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341117	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341167	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341163	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341164	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341165	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341166	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341162	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341157	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341158	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341159	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341161	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341156	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341152	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341153	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341154	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341155	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341151	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341146	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341147	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341148	sex	NR	NA	equivalent_notation
+Naik2020	SRR10341150	sex	NR	NA	equivalent_notation
+Hsu2022	SRR14319257	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319256	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319255	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319254	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319253	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319252	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319250	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319249	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319248	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319268	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319267	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319266	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319240	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319239	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319238	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319280	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319279	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319278	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319277	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319276	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319275	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319274	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319272	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319271	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319270	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319269	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319242	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319241	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319273	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319262	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319251	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319247	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319246	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319245	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319244	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319243	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319265	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319264	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319263	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319261	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319260	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319259	target_region	NR	V3-V4	current_only_value
+Hsu2022	SRR14319258	target_region	NR	V3-V4	current_only_value
+Ring2017	ERR1607571	sample_alias	green.biopsy.17	NA	source_only_value
+Ring2017	ERR1607576	sample_alias	green.biopsy.22	NA	source_only_value
+Ring2017	ERR1607580	sample_alias	green.biopsy.27	NA	source_only_value
+Ring2017	ERR1607582	sample_alias	green.biopsy.29	NA	source_only_value
+Ring2017	ERR1607590	sample_alias	healthy.biopsy.08	NA	source_only_value
+Ring2017	ERR1607591	sample_alias	healthy.biopsy.09	NA	source_only_value
+Ring2017	ERR1607598	sample_alias	healthy.biopsy.16	NA	source_only_value
+Ring2017	ERR1607599	sample_alias	healthy.biopsy.17	NA	source_only_value
+Ring2017	ERR1607600	sample_alias	healthy.biopsy.18	NA	source_only_value
+Ring2017	ERR1607606	sample_alias	healthy.biopsy.24	NA	source_only_value
+Ring2017	ERR1607667	sample_alias	red.biopsy.06	NA	source_only_value
+Ring2017	ERR1607674	sample_alias	red.biopsy.14	NA	source_only_value
+Ring2017	ERR1607677	sample_alias	red.biopsy.17	NA	source_only_value
+Ring2017	ERR1607680	sample_alias	red.biopsy.20	NA	source_only_value
+Ring2017	ERR1607683	sample_alias	red.biopsy.23	NA	source_only_value
+Ring2017	ERR1607559	sample_alias	green.biopsy.04	NA	source_only_value
+Ring2017	ERR1607562	sample_alias	green.biopsy.07	NA	source_only_value
+Ring2017	ERR1607575	sample_alias	green.biopsy.21	NA	source_only_value
+Ring2017	ERR1607583	sample_alias	green.biopsy.30	NA	source_only_value
+Ring2017	ERR1607587	sample_alias	healthy.biopsy.05	NA	source_only_value
+Ring2017	ERR1607589	sample_alias	healthy.biopsy.07	NA	source_only_value
+Ring2017	ERR1607595	sample_alias	healthy.biopsy.13	NA	source_only_value
+Ring2017	ERR1607663	sample_alias	red.biopsy.02	NA	source_only_value
+Ring2017	ERR1607670	sample_alias	red.biopsy.09	NA	source_only_value
+Ring2017	ERR1607672	sample_alias	red.biopsy.11	NA	source_only_value
+Ring2017	ERR1607673	sample_alias	red.biopsy.12	NA	source_only_value
+Ring2017	ERR1607678	sample_alias	red.biopsy.18	NA	source_only_value
+Ring2017	ERR1607684	sample_alias	red.biopsy.24	NA	source_only_value
+Ring2017	ERR1607687	sample_alias	red.biopsy.27	NA	source_only_value
+Ring2017	ERR1607693	sample_alias	Blank.biopsy.1-2	NA	source_only_value
+Ring2017	ERR1607694	sample_alias	Blank.biopsy.2-1	NA	source_only_value
+Ring2017	ERR1607700	sample_alias	Blank.control.3	NA	source_only_value
+Ring2017	ERR1607556	sample_alias	green.biopsy.01	NA	source_only_value
+Ring2017	ERR1607558	sample_alias	green.biopsy.03	NA	source_only_value
+Ring2017	ERR1607560	sample_alias	green.biopsy.05	NA	source_only_value
+Ring2017	ERR1607561	sample_alias	green.biopsy.06	NA	source_only_value
+Ring2017	ERR1607569	sample_alias	green.biopsy.15	NA	source_only_value
+Ring2017	ERR1607584	sample_alias	green.biopsy.31	NA	source_only_value
+Ring2017	ERR1607588	sample_alias	healthy.biopsy.06	NA	source_only_value
+Ring2017	ERR1607601	sample_alias	healthy.biopsy.19	NA	source_only_value
+Ring2017	ERR1607602	sample_alias	healthy.biopsy.20	NA	source_only_value
+Ring2017	ERR1607603	sample_alias	healthy.biopsy.21	NA	source_only_value
+Ring2017	ERR1607604	sample_alias	healthy.biopsy.22	NA	source_only_value
+Ring2017	ERR1607605	sample_alias	healthy.biopsy.23	NA	source_only_value
+Ring2017	ERR1607608	sample_alias	healthy.biopsy.26	NA	source_only_value
+Ring2017	ERR1607662	sample_alias	red.biopsy.01	NA	source_only_value
+Ring2017	ERR1607679	sample_alias	red.biopsy.19	NA	source_only_value
+Ring2017	ERR1607682	sample_alias	red.biopsy.22	NA	source_only_value
+Ring2017	ERR1607685	sample_alias	red.biopsy.25	NA	source_only_value
+Ring2017	ERR1607689	sample_alias	red.biopsy.29	NA	source_only_value
+Ring2017	ERR1607696	sample_alias	Blank.biopsy.3-1	NA	source_only_value
+Ring2017	ERR1607698	sample_alias	Blank.control.1	NA	source_only_value
+Ring2017	ERR1607567	sample_alias	green.biopsy.12	NA	source_only_value
+Ring2017	ERR1607577	sample_alias	green.biopsy.24	NA	source_only_value
+Ring2017	ERR1607579	sample_alias	green.biopsy.26	NA	source_only_value
+Ring2017	ERR1607586	sample_alias	healthy.biopsy.02	NA	source_only_value
+Ring2017	ERR1607594	sample_alias	healthy.biopsy.12	NA	source_only_value
+Ring2017	ERR1607596	sample_alias	healthy.biopsy.14	NA	source_only_value
+Ring2017	ERR1607597	sample_alias	healthy.biopsy.15	NA	source_only_value
+Ring2017	ERR1607664	sample_alias	red.biopsy.03	NA	source_only_value
+Ring2017	ERR1607665	sample_alias	red.biopsy.04	NA	source_only_value
+Ring2017	ERR1607666	sample_alias	red.biopsy.05	NA	source_only_value
+Ring2017	ERR1607669	sample_alias	red.biopsy.08	NA	source_only_value
+Ring2017	ERR1607675	sample_alias	red.biopsy.15	NA	source_only_value
+Ring2017	ERR1607676	sample_alias	red.biopsy.16	NA	source_only_value
+Ring2017	ERR1607686	sample_alias	red.biopsy.26	NA	source_only_value
+Ring2017	ERR1607688	sample_alias	red.biopsy.28	NA	source_only_value
+Ring2017	ERR1607690	sample_alias	red.biopsy.30	NA	source_only_value
+Ring2017	ERR1607691	sample_alias	red.biopsy.31	NA	source_only_value
+Ring2017	ERR1607699	sample_alias	Blank.control.2	NA	source_only_value
+Ring2017	ERR1607557	sample_alias	green.biopsy.02	NA	source_only_value
+Ring2017	ERR1607563	sample_alias	green.biopsy.08	NA	source_only_value
+Ring2017	ERR1607564	sample_alias	green.biopsy.09	NA	source_only_value
+Ring2017	ERR1607565	sample_alias	green.biopsy.10	NA	source_only_value
+Ring2017	ERR1607566	sample_alias	green.biopsy.11	NA	source_only_value
+Ring2017	ERR1607568	sample_alias	green.biopsy.14	NA	source_only_value
+Ring2017	ERR1607570	sample_alias	green.biopsy.16	NA	source_only_value
+Ring2017	ERR1607572	sample_alias	green.biopsy.18	NA	source_only_value
+Ring2017	ERR1607573	sample_alias	green.biopsy.19	NA	source_only_value
+Ring2017	ERR1607574	sample_alias	green.biopsy.20	NA	source_only_value
+Ring2017	ERR1607578	sample_alias	green.biopsy.25	NA	source_only_value
+Ring2017	ERR1607581	sample_alias	green.biopsy.28	NA	source_only_value
+Ring2017	ERR1607585	sample_alias	healthy.biopsy.01	NA	source_only_value
+Ring2017	ERR1607592	sample_alias	healthy.biopsy.10	NA	source_only_value
+Ring2017	ERR1607593	sample_alias	healthy.biopsy.11	NA	source_only_value
+Ring2017	ERR1607607	sample_alias	healthy.biopsy.25	NA	source_only_value
+Ring2017	ERR1607668	sample_alias	red.biopsy.07	NA	source_only_value
+Ring2017	ERR1607671	sample_alias	red.biopsy.10	NA	source_only_value
+Ring2017	ERR1607681	sample_alias	red.biopsy.21	NA	source_only_value
+Ring2017	ERR1607692	sample_alias	Blank.biopsy.1-1	NA	source_only_value
+Ring2017	ERR1607695	sample_alias	Blank.biopsy.2-2	NA	source_only_value
+Ring2017	ERR1607697	sample_alias	Blank.biopsy.3-2	NA	source_only_value
+GueninMace2020	SRR12578595	sample_alias	HS_Lesional_Skin_1	NA	source_only_value
+GueninMace2020	SRR12578594	sample_alias	HS_Lesional_Skin_2	NA	source_only_value
+GueninMace2020	SRR12578592	sample_alias	HS_Lesional_Skin_3	NA	source_only_value
+GueninMace2020	SRR12578591	sample_alias	HS_Lesional_Skin_4	NA	source_only_value
+GueninMace2020	SRR12578590	sample_alias	HS_Lesional_Skin_5	NA	source_only_value
+GueninMace2020	SRR12578589	sample_alias	HS_Lesional_Skin_6	NA	source_only_value
+GueninMace2020	SRR12578603	sample_alias	HS_Nonlesional_Skin_1	NA	source_only_value
+GueninMace2020	SRR12578602	sample_alias	HS_Nonlesional_Skin_2	NA	source_only_value
+GueninMace2020	SRR12578601	sample_alias	HS_Nonlesional_Skin_3	NA	source_only_value
+GueninMace2020	SRR12578600	sample_alias	HS_Nonlesional_Skin_4	NA	source_only_value
+GueninMace2020	SRR12578599	sample_alias	HS_Nonlesional_Skin_5	NA	source_only_value
+GueninMace2020	SRR12578598	sample_alias	HS_Nonlesional_Skin_6	NA	source_only_value
+GueninMace2020	SRR12578597	sample_alias	HS_Nonlesional_Skin_7	NA	source_only_value
+GueninMace2020	SRR12578596	sample_alias	HS_Nonlesional_Skin_8	NA	source_only_value
+GueninMace2020	SRR12578605	sample_alias	healthy_1	NA	source_only_value
+GueninMace2020	SRR12578582	sample_alias	healthy_10	NA	source_only_value
+GueninMace2020	SRR12578604	sample_alias	healthy_2	NA	source_only_value
+GueninMace2020	SRR12578593	sample_alias	healthy_3	NA	source_only_value
+GueninMace2020	SRR12578588	sample_alias	healthy_4	NA	source_only_value
+GueninMace2020	SRR12578587	sample_alias	healthy_5	NA	source_only_value
+GueninMace2020	SRR12578586	sample_alias	healthy_6	NA	source_only_value
+GueninMace2020	SRR12578585	sample_alias	healthy_7	NA	source_only_value
+GueninMace2020	SRR12578584	sample_alias	healthy_8	NA	source_only_value
+GueninMace2020	SRR12578583	sample_alias	healthy_9	NA	source_only_value
+Hsu2022	SRR14319257	sample_alias	F.HS01	NA	source_only_value
+Hsu2022	SRR14319256	sample_alias	F.HS02	NA	source_only_value
+Hsu2022	SRR14319255	sample_alias	F.HS03	NA	source_only_value
+Hsu2022	SRR14319254	sample_alias	F.HS04	NA	source_only_value
+Hsu2022	SRR14319253	sample_alias	F.HS05	NA	source_only_value
+Hsu2022	SRR14319252	sample_alias	F.HS06	NA	source_only_value
+Hsu2022	SRR14319250	sample_alias	F.HS08	NA	source_only_value
+Hsu2022	SRR14319249	sample_alias	F.HS11	NA	source_only_value
+Hsu2022	SRR14319248	sample_alias	F.HS14	NA	source_only_value
+Hsu2022	SRR14319268	sample_alias	HS 20	NA	source_only_value
+Hsu2022	SRR14319267	sample_alias	HS 21	NA	source_only_value
+Hsu2022	SRR14319266	sample_alias	HS 22	NA	source_only_value
+Hsu2022	SRR14319240	sample_alias	HS01	NA	source_only_value
+Hsu2022	SRR14319239	sample_alias	HS02	NA	source_only_value
+Hsu2022	SRR14319238	sample_alias	HS04	NA	source_only_value
+Hsu2022	SRR14319280	sample_alias	HS05	NA	source_only_value
+Hsu2022	SRR14319279	sample_alias	HS06	NA	source_only_value
+Hsu2022	SRR14319278	sample_alias	HS07	NA	source_only_value
+Hsu2022	SRR14319277	sample_alias	HS08	NA	source_only_value
+Hsu2022	SRR14319276	sample_alias	HS09	NA	source_only_value
+Hsu2022	SRR14319275	sample_alias	HS10	NA	source_only_value
+Hsu2022	SRR14319274	sample_alias	HS11	NA	source_only_value
+Hsu2022	SRR14319272	sample_alias	HS12	NA	source_only_value
+Hsu2022	SRR14319271	sample_alias	HS13	NA	source_only_value
+Hsu2022	SRR14319270	sample_alias	HS14	NA	source_only_value
+Hsu2022	SRR14319269	sample_alias	HS19	NA	source_only_value
+Hsu2022	SRR14319242	sample_alias	NC01	NA	source_only_value
+Hsu2022	SRR14319241	sample_alias	NC02	NA	source_only_value
+Hsu2022	SRR14319273	sample_alias	NC03	NA	source_only_value
+Hsu2022	SRR14319262	sample_alias	NC04	NA	source_only_value
+Hsu2022	SRR14319251	sample_alias	NC05	NA	source_only_value
+Hsu2022	SRR14319247	sample_alias	NC06	NA	source_only_value
+Hsu2022	SRR14319246	sample_alias	NC07	NA	source_only_value
+Hsu2022	SRR14319245	sample_alias	NC08	NA	source_only_value
+Hsu2022	SRR14319244	sample_alias	NC11	NA	source_only_value
+Hsu2022	SRR14319243	sample_alias	NC12	NA	source_only_value
+Hsu2022	SRR14319265	sample_alias	T.HS01	NA	source_only_value
+Hsu2022	SRR14319264	sample_alias	T.HS02	NA	source_only_value
+Hsu2022	SRR14319263	sample_alias	T.HS03	NA	source_only_value
+Hsu2022	SRR14319261	sample_alias	T.HS04	NA	source_only_value
+Hsu2022	SRR14319260	sample_alias	T.HS05	NA	source_only_value
+Hsu2022	SRR14319259	sample_alias	T.HS06	NA	source_only_value
+Hsu2022	SRR14319258	sample_alias	T.HS17	NA	source_only_value
+Ring2017	ERR1607571	biosample_accession	SAMEA4415419	NA	source_only_value
+Ring2017	ERR1607576	biosample_accession	SAMEA4415424	NA	source_only_value
+Ring2017	ERR1607580	biosample_accession	SAMEA4415428	NA	source_only_value
+Ring2017	ERR1607582	biosample_accession	SAMEA4415430	NA	source_only_value
+Ring2017	ERR1607590	biosample_accession	SAMEA4415438	NA	source_only_value
+Ring2017	ERR1607591	biosample_accession	SAMEA4415439	NA	source_only_value
+Ring2017	ERR1607598	biosample_accession	SAMEA4415446	NA	source_only_value
+Ring2017	ERR1607599	biosample_accession	SAMEA4415447	NA	source_only_value
+Ring2017	ERR1607600	biosample_accession	SAMEA4415448	NA	source_only_value
+Ring2017	ERR1607606	biosample_accession	SAMEA4415454	NA	source_only_value
+Ring2017	ERR1607667	biosample_accession	SAMEA4415515	NA	source_only_value
+Ring2017	ERR1607674	biosample_accession	SAMEA4415522	NA	source_only_value
+Ring2017	ERR1607677	biosample_accession	SAMEA4415525	NA	source_only_value
+Ring2017	ERR1607680	biosample_accession	SAMEA4415528	NA	source_only_value
+Ring2017	ERR1607683	biosample_accession	SAMEA4415531	NA	source_only_value
+Ring2017	ERR1607559	biosample_accession	SAMEA4415407	NA	source_only_value
+Ring2017	ERR1607562	biosample_accession	SAMEA4415410	NA	source_only_value
+Ring2017	ERR1607575	biosample_accession	SAMEA4415423	NA	source_only_value
+Ring2017	ERR1607583	biosample_accession	SAMEA4415431	NA	source_only_value
+Ring2017	ERR1607587	biosample_accession	SAMEA4415435	NA	source_only_value
+Ring2017	ERR1607589	biosample_accession	SAMEA4415437	NA	source_only_value
+Ring2017	ERR1607595	biosample_accession	SAMEA4415443	NA	source_only_value
+Ring2017	ERR1607663	biosample_accession	SAMEA4415511	NA	source_only_value
+Ring2017	ERR1607670	biosample_accession	SAMEA4415518	NA	source_only_value
+Ring2017	ERR1607672	biosample_accession	SAMEA4415520	NA	source_only_value
+Ring2017	ERR1607673	biosample_accession	SAMEA4415521	NA	source_only_value
+Ring2017	ERR1607678	biosample_accession	SAMEA4415526	NA	source_only_value
+Ring2017	ERR1607684	biosample_accession	SAMEA4415532	NA	source_only_value
+Ring2017	ERR1607687	biosample_accession	SAMEA4415535	NA	source_only_value
+Ring2017	ERR1607693	biosample_accession	SAMEA4415541	NA	source_only_value
+Ring2017	ERR1607694	biosample_accession	SAMEA4415542	NA	source_only_value
+Ring2017	ERR1607700	biosample_accession	SAMEA4415548	NA	source_only_value
+Ring2017	ERR1607556	biosample_accession	SAMEA4415404	NA	source_only_value
+Ring2017	ERR1607558	biosample_accession	SAMEA4415406	NA	source_only_value
+Ring2017	ERR1607560	biosample_accession	SAMEA4415408	NA	source_only_value
+Ring2017	ERR1607561	biosample_accession	SAMEA4415409	NA	source_only_value
+Ring2017	ERR1607569	biosample_accession	SAMEA4415417	NA	source_only_value
+Ring2017	ERR1607584	biosample_accession	SAMEA4415432	NA	source_only_value
+Ring2017	ERR1607588	biosample_accession	SAMEA4415436	NA	source_only_value
+Ring2017	ERR1607601	biosample_accession	SAMEA4415449	NA	source_only_value
+Ring2017	ERR1607602	biosample_accession	SAMEA4415450	NA	source_only_value
+Ring2017	ERR1607603	biosample_accession	SAMEA4415451	NA	source_only_value
+Ring2017	ERR1607604	biosample_accession	SAMEA4415452	NA	source_only_value
+Ring2017	ERR1607605	biosample_accession	SAMEA4415453	NA	source_only_value
+Ring2017	ERR1607608	biosample_accession	SAMEA4415456	NA	source_only_value
+Ring2017	ERR1607662	biosample_accession	SAMEA4415510	NA	source_only_value
+Ring2017	ERR1607679	biosample_accession	SAMEA4415527	NA	source_only_value
+Ring2017	ERR1607682	biosample_accession	SAMEA4415530	NA	source_only_value
+Ring2017	ERR1607685	biosample_accession	SAMEA4415533	NA	source_only_value
+Ring2017	ERR1607689	biosample_accession	SAMEA4415537	NA	source_only_value
+Ring2017	ERR1607696	biosample_accession	SAMEA4415544	NA	source_only_value
+Ring2017	ERR1607698	biosample_accession	SAMEA4415546	NA	source_only_value
+Ring2017	ERR1607567	biosample_accession	SAMEA4415415	NA	source_only_value
+Ring2017	ERR1607577	biosample_accession	SAMEA4415425	NA	source_only_value
+Ring2017	ERR1607579	biosample_accession	SAMEA4415427	NA	source_only_value
+Ring2017	ERR1607586	biosample_accession	SAMEA4415434	NA	source_only_value
+Ring2017	ERR1607594	biosample_accession	SAMEA4415442	NA	source_only_value
+Ring2017	ERR1607596	biosample_accession	SAMEA4415444	NA	source_only_value
+Ring2017	ERR1607597	biosample_accession	SAMEA4415445	NA	source_only_value
+Ring2017	ERR1607664	biosample_accession	SAMEA4415512	NA	source_only_value
+Ring2017	ERR1607665	biosample_accession	SAMEA4415513	NA	source_only_value
+Ring2017	ERR1607666	biosample_accession	SAMEA4415514	NA	source_only_value
+Ring2017	ERR1607669	biosample_accession	SAMEA4415517	NA	source_only_value
+Ring2017	ERR1607675	biosample_accession	SAMEA4415523	NA	source_only_value
+Ring2017	ERR1607676	biosample_accession	SAMEA4415524	NA	source_only_value
+Ring2017	ERR1607686	biosample_accession	SAMEA4415534	NA	source_only_value
+Ring2017	ERR1607688	biosample_accession	SAMEA4415536	NA	source_only_value
+Ring2017	ERR1607690	biosample_accession	SAMEA4415538	NA	source_only_value
+Ring2017	ERR1607691	biosample_accession	SAMEA4415539	NA	source_only_value
+Ring2017	ERR1607699	biosample_accession	SAMEA4415547	NA	source_only_value
+Ring2017	ERR1607557	biosample_accession	SAMEA4415405	NA	source_only_value
+Ring2017	ERR1607563	biosample_accession	SAMEA4415411	NA	source_only_value
+Ring2017	ERR1607564	biosample_accession	SAMEA4415412	NA	source_only_value
+Ring2017	ERR1607565	biosample_accession	SAMEA4415413	NA	source_only_value
+Ring2017	ERR1607566	biosample_accession	SAMEA4415414	NA	source_only_value
+Ring2017	ERR1607568	biosample_accession	SAMEA4415416	NA	source_only_value
+Ring2017	ERR1607570	biosample_accession	SAMEA4415418	NA	source_only_value
+Ring2017	ERR1607572	biosample_accession	SAMEA4415420	NA	source_only_value
+Ring2017	ERR1607573	biosample_accession	SAMEA4415421	NA	source_only_value
+Ring2017	ERR1607574	biosample_accession	SAMEA4415422	NA	source_only_value
+Ring2017	ERR1607578	biosample_accession	SAMEA4415426	NA	source_only_value
+Ring2017	ERR1607581	biosample_accession	SAMEA4415429	NA	source_only_value
+Ring2017	ERR1607585	biosample_accession	SAMEA4415433	NA	source_only_value
+Ring2017	ERR1607592	biosample_accession	SAMEA4415440	NA	source_only_value
+Ring2017	ERR1607593	biosample_accession	SAMEA4415441	NA	source_only_value
+Ring2017	ERR1607607	biosample_accession	SAMEA4415455	NA	source_only_value
+Ring2017	ERR1607668	biosample_accession	SAMEA4415516	NA	source_only_value
+Ring2017	ERR1607671	biosample_accession	SAMEA4415519	NA	source_only_value
+Ring2017	ERR1607681	biosample_accession	SAMEA4415529	NA	source_only_value
+Ring2017	ERR1607692	biosample_accession	SAMEA4415540	NA	source_only_value
+Ring2017	ERR1607695	biosample_accession	SAMEA4415543	NA	source_only_value
+Ring2017	ERR1607697	biosample_accession	SAMEA4415545	NA	source_only_value
+GueninMace2020	SRR12578595	biosample_accession	SAMN16047551	NA	source_only_value
+GueninMace2020	SRR12578594	biosample_accession	SAMN16047552	NA	source_only_value
+GueninMace2020	SRR12578592	biosample_accession	SAMN16047553	NA	source_only_value
+GueninMace2020	SRR12578591	biosample_accession	SAMN16047554	NA	source_only_value
+GueninMace2020	SRR12578590	biosample_accession	SAMN16047555	NA	source_only_value
+GueninMace2020	SRR12578589	biosample_accession	SAMN16047556	NA	source_only_value
+GueninMace2020	SRR12578603	biosample_accession	SAMN16047543	NA	source_only_value
+GueninMace2020	SRR12578602	biosample_accession	SAMN16047544	NA	source_only_value
+GueninMace2020	SRR12578601	biosample_accession	SAMN16047545	NA	source_only_value
+GueninMace2020	SRR12578600	biosample_accession	SAMN16047546	NA	source_only_value
+GueninMace2020	SRR12578599	biosample_accession	SAMN16047547	NA	source_only_value
+GueninMace2020	SRR12578598	biosample_accession	SAMN16047548	NA	source_only_value
+GueninMace2020	SRR12578597	biosample_accession	SAMN16047549	NA	source_only_value
+GueninMace2020	SRR12578596	biosample_accession	SAMN16047550	NA	source_only_value
+GueninMace2020	SRR12578605	biosample_accession	SAMN16047533	NA	source_only_value
+GueninMace2020	SRR12578582	biosample_accession	SAMN16047542	NA	source_only_value
+GueninMace2020	SRR12578604	biosample_accession	SAMN16047534	NA	source_only_value
+GueninMace2020	SRR12578593	biosample_accession	SAMN16047535	NA	source_only_value
+GueninMace2020	SRR12578588	biosample_accession	SAMN16047536	NA	source_only_value
+GueninMace2020	SRR12578587	biosample_accession	SAMN16047537	NA	source_only_value
+GueninMace2020	SRR12578586	biosample_accession	SAMN16047538	NA	source_only_value
+GueninMace2020	SRR12578585	biosample_accession	SAMN16047539	NA	source_only_value
+GueninMace2020	SRR12578584	biosample_accession	SAMN16047540	NA	source_only_value
+GueninMace2020	SRR12578583	biosample_accession	SAMN16047541	NA	source_only_value
+Hsu2022	SRR14319257	biosample_accession	SAMN18863694	NA	source_only_value
+Hsu2022	SRR14319256	biosample_accession	SAMN18863695	NA	source_only_value
+Hsu2022	SRR14319255	biosample_accession	SAMN18863696	NA	source_only_value
+Hsu2022	SRR14319254	biosample_accession	SAMN18863697	NA	source_only_value
+Hsu2022	SRR14319253	biosample_accession	SAMN18863698	NA	source_only_value
+Hsu2022	SRR14319252	biosample_accession	SAMN18863699	NA	source_only_value
+Hsu2022	SRR14319250	biosample_accession	SAMN18863700	NA	source_only_value
+Hsu2022	SRR14319249	biosample_accession	SAMN18863701	NA	source_only_value
+Hsu2022	SRR14319248	biosample_accession	SAMN18863702	NA	source_only_value
+Hsu2022	SRR14319268	biosample_accession	SAMN18863684	NA	source_only_value
+Hsu2022	SRR14319267	biosample_accession	SAMN18863685	NA	source_only_value
+Hsu2022	SRR14319266	biosample_accession	SAMN18863686	NA	source_only_value
+Hsu2022	SRR14319240	biosample_accession	SAMN18863670	NA	source_only_value
+Hsu2022	SRR14319239	biosample_accession	SAMN18863671	NA	source_only_value
+Hsu2022	SRR14319238	biosample_accession	SAMN18863672	NA	source_only_value
+Hsu2022	SRR14319280	biosample_accession	SAMN18863673	NA	source_only_value
+Hsu2022	SRR14319279	biosample_accession	SAMN18863674	NA	source_only_value
+Hsu2022	SRR14319278	biosample_accession	SAMN18863675	NA	source_only_value
+Hsu2022	SRR14319277	biosample_accession	SAMN18863676	NA	source_only_value
+Hsu2022	SRR14319276	biosample_accession	SAMN18863677	NA	source_only_value
+Hsu2022	SRR14319275	biosample_accession	SAMN18863678	NA	source_only_value
+Hsu2022	SRR14319274	biosample_accession	SAMN18863679	NA	source_only_value
+Hsu2022	SRR14319272	biosample_accession	SAMN18863680	NA	source_only_value
+Hsu2022	SRR14319271	biosample_accession	SAMN18863681	NA	source_only_value
+Hsu2022	SRR14319270	biosample_accession	SAMN18863682	NA	source_only_value
+Hsu2022	SRR14319269	biosample_accession	SAMN18863683	NA	source_only_value
+Hsu2022	SRR14319242	biosample_accession	SAMN18863660	NA	source_only_value
+Hsu2022	SRR14319241	biosample_accession	SAMN18863661	NA	source_only_value
+Hsu2022	SRR14319273	biosample_accession	SAMN18863662	NA	source_only_value
+Hsu2022	SRR14319262	biosample_accession	SAMN18863663	NA	source_only_value
+Hsu2022	SRR14319251	biosample_accession	SAMN18863664	NA	source_only_value
+Hsu2022	SRR14319247	biosample_accession	SAMN18863665	NA	source_only_value
+Hsu2022	SRR14319246	biosample_accession	SAMN18863666	NA	source_only_value
+Hsu2022	SRR14319245	biosample_accession	SAMN18863667	NA	source_only_value
+Hsu2022	SRR14319244	biosample_accession	SAMN18863668	NA	source_only_value
+Hsu2022	SRR14319243	biosample_accession	SAMN18863669	NA	source_only_value
+Hsu2022	SRR14319265	biosample_accession	SAMN18863687	NA	source_only_value
+Hsu2022	SRR14319264	biosample_accession	SAMN18863688	NA	source_only_value
+Hsu2022	SRR14319263	biosample_accession	SAMN18863689	NA	source_only_value
+Hsu2022	SRR14319261	biosample_accession	SAMN18863690	NA	source_only_value
+Hsu2022	SRR14319260	biosample_accession	SAMN18863691	NA	source_only_value
+Hsu2022	SRR14319259	biosample_accession	SAMN18863692	NA	source_only_value
+Hsu2022	SRR14319258	biosample_accession	SAMN18863693	NA	source_only_value
+Ring2017	ERR1607571	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607576	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607580	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607582	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607590	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607591	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607598	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607599	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607600	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607606	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607667	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607674	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607677	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607680	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607683	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607559	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607562	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607575	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607583	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607587	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607589	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607595	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607663	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607670	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607672	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607673	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607678	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607684	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607687	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607693	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607694	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607700	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607556	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607558	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607560	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607561	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607569	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607584	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607588	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607601	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607602	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607603	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607604	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607605	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607608	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607662	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607679	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607682	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607685	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607689	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607696	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607698	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607567	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607577	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607579	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607586	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607594	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607596	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607597	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607664	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607665	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607666	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607669	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607675	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607676	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607686	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607688	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607690	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607691	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607699	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607557	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607563	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607564	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607565	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607566	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607568	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607570	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607572	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607573	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607574	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607578	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607581	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607585	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607592	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607593	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607607	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607668	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607671	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607681	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607692	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607695	collection_date	NR	NA	equivalent_notation
+Ring2017	ERR1607697	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578595	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578594	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578592	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578591	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578590	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578589	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578603	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578602	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578601	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578600	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578599	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578598	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578597	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578596	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578605	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578582	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578604	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578593	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578588	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578587	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578586	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578585	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578584	collection_date	NR	NA	equivalent_notation
+GueninMace2020	SRR12578583	collection_date	NR	NA	equivalent_notation
+Hsu2022	SRR14319257	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319256	collection_date	2021	NA	source_only_value
+Hsu2022	SRR14319255	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319254	collection_date	2021	NA	source_only_value
+Hsu2022	SRR14319253	collection_date	2021	NA	source_only_value
+Hsu2022	SRR14319252	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319250	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319249	collection_date	2021	NA	source_only_value
+Hsu2022	SRR14319248	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319268	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319267	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319266	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319240	collection_date	2019	NA	source_only_value
+Hsu2022	SRR14319239	collection_date	2019	NA	source_only_value
+Hsu2022	SRR14319238	collection_date	2019	NA	source_only_value
+Hsu2022	SRR14319280	collection_date	2019	NA	source_only_value
+Hsu2022	SRR14319279	collection_date	2019	NA	source_only_value
+Hsu2022	SRR14319278	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319277	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319276	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319275	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319274	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319272	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319271	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319270	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319269	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319242	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319241	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319273	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319262	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319251	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319247	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319246	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319245	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319244	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319243	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319265	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319264	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319263	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319261	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319260	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319259	collection_date	2020	NA	source_only_value
+Hsu2022	SRR14319258	collection_date	2020	NA	source_only_value
+Naik2020	SRR10341199	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341198	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341187	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341176	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341138	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341127	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341171	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341160	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341149	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341145	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341197	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341196	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341195	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341194	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341193	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341192	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341188	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341189	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341190	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341191	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341186	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341183	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341184	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341185	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341182	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341178	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341179	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341180	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341181	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341177	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341172	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341173	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341174	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341175	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341144	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341140	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341141	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341142	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341143	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341139	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341134	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341135	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341136	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341137	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341133	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341130	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341131	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341132	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341129	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341124	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341125	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341126	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341128	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341123	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341119	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341120	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341121	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341122	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341118	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341168	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341169	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341170	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341117	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341167	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341163	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341164	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341165	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341166	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341162	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341157	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341158	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341159	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341161	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341156	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341152	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341153	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341154	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341155	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341151	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341146	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341147	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341148	pairing	repeated body sites within subject	NA	source_only_value
+Naik2020	SRR10341150	pairing	repeated body sites within subject	NA	source_only_value

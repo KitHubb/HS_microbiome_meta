@@ -1,0 +1,83 @@
+---
+title: "Naik 2020 메타데이터 재매칭"
+date: "2026-12-02"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+    number_sections: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE)
+out <- 'result/99_Naik_metadata_matching'
+tab <- function(name) read.delim(file.path(out,name),check.names=FALSE)
+qc <- tab('decontam_summary.tsv')
+s <- tab('matching_summary.tsv')
+candidates <- tab('99_naik_figure_status_candidates_t04.tsv')
+assignments <- tab('bar_assignment_comparison.tsv')
+```
+
+## 처리 기준
+
+사용자 결정에 따라 Naik의 decontam prevalence threshold를 0.5에서 0.4로 변경함. 생물학적 시료 68개와 read가 존재하는 NC 12개로 점수를 계산함. 0-read NC 3개는 점수 계산에서 제외하되, 최종 phyloseq에는 기존 83개 시료를 보존함. 판정은 `p < threshold`이며, 해당 점수는 오염 확률 또는 다중검정 q값이 아님.
+
+```{r qc}
+knitr::kable(qc,digits=4)
+knitr::kable(tab('ASVs_restored_vs_05.tsv')[,c('feature_id','Species','p','biological_reads','NC_reads')],digits=5)
+```
+
+## 재매칭 방법
+
+논문 Fig. 1a의 막대 68개와 로컬 시료 68개를 비교함. 2026-12-02 JPEG 재추출 조성을 고정하여 threshold 변화에 따른 영향을 평가함. 주요 8개 genus와 Other를 포함한 상대조성 합은 1임. genus 접미사는 논문 조성과의 대응에만 제거하며 원본 taxonomy는 보존함. Rarefaction, CLR, pseudocount 및 추가 prevalence 필터는 적용하지 않음.
+
+동일 부위 및 원본 HS/HC군 안에서 Bray–Curtis 거리 합이 최소가 되는 1:1 대응을 계산함. 기존 추정 HSL/HSN은 매칭 제약에 사용하지 않음. 8개 블록은 각각 5개 HC 또는 12개 HS 시료로 구성됨. 완전한 상대조성에서 Bray–Curtis는 L1 거리의 절반임.
+
+기존 2026-11-30 매칭은 8개 genus 기반이며, 이번 매칭은 재추출한 8개 genus와 Other 기반임. 따라서 기존 대응표와 새 대응표의 차이를 모두 threshold 변경 효과로 해석하지 않음. 같은 재매칭 방법으로 0.5와 0.4를 각각 계산하여 방법 변화와 threshold 효과를 구분함.
+
+## 매칭 결과
+
+`old_mapping`은 기존 대응표를 고정한 결과이며, `rematched`는 새 1:1 최적화 결과임. `t05`와 `t04`는 decontam threshold를 의미함. rank 1은 해당 막대에서 가장 가까운 시료에 배정되었음을 의미함.
+
+```{r summary}
+knitr::kable(s,digits=4)
+```
+
+기존 대응표와 비교한 막대 배정 변경은 **`r sum(assignments$changed_vs_old)`개**임. 동일 방법으로 재매칭한 0.5와 0.4 사이의 배정 변경은 **`r sum(assignments$changed_threshold_only)`개**임. 시료별 HSL/HSN 추정 라벨 변경은 **`r sum(candidates$label_changed)`개**임. 최종 군 구성은 HC 20개, 추정 HSL 27개, 추정 HSN 21개임. 이 구성은 논문 막대별 상태 개수에 의해 고정되므로 라벨 정확도의 근거가 아님.
+
+```{r changes}
+knitr::kable(assignments[assignments$changed_vs_old,],digits=4)
+if (any(candidates$label_changed)) knitr::kable(candidates[candidates$label_changed,c('sample_uid','old_predicted_group','predicted_group','figure_site','match_bray_curtis','local_margin')],digits=4)
+```
+
+## Within 및 between 비교
+
+Within은 배정된 논문 막대–시료 쌍의 거리임. Between은 동일 부위·원본 HS/HC군의 다른 후보 시료와의 거리임. 동일 대상자 반복 시료의 재현성 또는 임상적으로 확인된 동일 시료의 거리를 의미하지 않음. 거리 최소화에 사용한 자료를 다시 요약한 기술 평가이므로 독립적 검증이나 유의성 검정으로 해석하지 않음.
+
+```{r plot, out.width='100%'}
+knitr::include_graphics(normalizePath(file.path(out,'within_between_t04.png'),winslash='/'), rel_path=FALSE)
+```
+
+`local_margin`은 가장 가까운 다른 후보의 거리에서 배정된 거리값을 뺀 값임. 0 이하는 개별 최근접 후보와 1:1 배정 결과가 다름을 의미함. `alternative_assignment_gap`은 해당 배정을 제외했을 때 최적 전체 거리 합의 증가량임. 두 값 모두 확률 또는 신뢰도가 아님. margin ≤ 0.02는 검토용 기술 기준이며 검증된 판정 기준이 아님.
+
+```{r ambiguous}
+knitr::kable(tab('ambiguous_candidate_review.tsv')[,c('bar_id','sample_uid','predicted_group','match_bray_curtis','nearest_rank','local_margin','alternative_assignment_gap')],digits=4)
+```
+
+## 저장 및 적용 범위
+
+0.4 적용 phyloseq에는 공개 원본 `group`을 유지하고, 별도 `group_figure_candidate` 열에 HSL/HSN 추정값을 추가함. 새로운 추정 라벨은 `unverified_candidate`로 기록함. 논문 임상 대상자 번호와 로컬 subject ID의 교차표가 확인된 것은 아니므로 나이·성별·Hurley 정보를 연결하지 않음.
+
+기존 0.5 phyloseq, 2026-11-30 메타데이터 후보표 및 04·05·06·08 결과는 보존함. 이번 99 결과는 후속 분석에 적용할 별도 입력임.
+
+최종 객체: `phyloseq/phy_Naik_2020_decontam_t04_metadata_candidates.rds`
+
+후보표: `99_naik_figure_status_candidates_t04.tsv`
+
+전체 메타데이터: `99_Naik_metadata_t04.tsv`
+
+## 검증
+
+```{r validation, results='asis'}
+cat(paste0('<pre>',paste(readLines(file.path(out,'validation.txt')),collapse='\n'),'</pre>'))
+```

@@ -1,0 +1,199 @@
+{
+  "samples": 465,
+  "unique_subjects": 181,
+  "Ring_Glue_beta_subjects": 75,
+  "Ring_Glue_beta_points": 146,
+  "glue_samples": 63,
+  "glue_alpha_samples": 59,
+  "glue_subjects": 21,
+  "existing_alpha_max_difference": 0.0,
+  "unchanged_swab_files": [
+    "beta_pooled_before.tsv",
+    "beta_pooled_after.tsv",
+    "beta_coordinates_before.tsv",
+    "beta_coordinates_after.tsv",
+    "selected_common_taxa.tsv"
+  ],
+  "pptx": [
+    {
+      "file": "F_alpha_vertical_by_site_Observed.pptx",
+      "editable_shapes": 676,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_alpha_vertical_by_site_Shannon.pptx",
+      "editable_shapes": 682,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_alpha_vertical_by_study.pptx",
+      "editable_shapes": 785,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_Hsu_2022.pptx",
+      "editable_shapes": 81,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_Lam_2021.pptx",
+      "editable_shapes": 41,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_McCarthy_2022.pptx",
+      "editable_shapes": 237,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_Ring_2017.pptx",
+      "editable_shapes": 232,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_Schneider_2020.pptx",
+      "editable_shapes": 91,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_aitchison_site_shapes_Schneider_2020_Glue.pptx",
+      "editable_shapes": 92,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_five_studies_unadjusted_study_only.pptx",
+      "editable_shapes": 429,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_pooled_aitchison_site_shapes.pptx",
+      "editable_shapes": 1456,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_Ring_and_Glue.pptx",
+      "editable_shapes": 578,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_beta_swab_above_Ring_Glue_site_shapes.pptx",
+      "editable_shapes": 2034,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_common15_all_samples.pptx",
+      "editable_shapes": 8696,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_common15_group_means.pptx",
+      "editable_shapes": 708,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_Hsu_2022.pptx",
+      "editable_shapes": 123,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_Lam_2021.pptx",
+      "editable_shapes": 144,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_McCarthy_2022.pptx",
+      "editable_shapes": 261,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_Ring_2017.pptx",
+      "editable_shapes": 112,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_Schneider_2020.pptx",
+      "editable_shapes": 196,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_means_Schneider_2020_Glue.pptx",
+      "editable_shapes": 151,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Hsu_2022.pptx",
+      "editable_shapes": 994,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Lam_2021.pptx",
+      "editable_shapes": 431,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_McCarthy_2022.pptx",
+      "editable_shapes": 2342,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Naik_2020.pptx",
+      "editable_shapes": 1107,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Ring_2017.pptx",
+      "editable_shapes": 1242,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Schneider_2020.pptx",
+      "editable_shapes": 1286,
+      "raster_pictures": 0
+    },
+    {
+      "file": "F_taxa_local1pct_samples_Schneider_2020_Glue.pptx",
+      "editable_shapes": 975,
+      "raster_pictures": 0
+    },
+    {
+      "file": "poster_beta_pooled_aitchison_no_site.pptx",
+      "editable_shapes": 971,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Hsu_2022.pptx",
+      "editable_shapes": 74,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Lam_2021.pptx",
+      "editable_shapes": 52,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_McCarthy_2022.pptx",
+      "editable_shapes": 162,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Naik_2020.pptx",
+      "editable_shapes": 94,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Ring_2017.pptx",
+      "editable_shapes": 121,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Schneider_2020.pptx",
+      "editable_shapes": 98,
+      "raster_pictures": 0
+    },
+    {
+      "file": "S_rarefaction_Schneider_2020_Glue.pptx",
+      "editable_shapes": 95,
+      "raster_pictures": 0
+    }
+  ]
+}

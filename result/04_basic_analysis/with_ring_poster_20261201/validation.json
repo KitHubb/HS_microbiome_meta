@@ -1,0 +1,29 @@
+{
+  "existing_five_study_genus_max_difference": 1.1102230246251565e-16,
+  "ppt": [
+    {
+      "file": "04_alpha_taxa_with_Ring_editable_20261201.pptx",
+      "native_shapes": 494,
+      "pictures": 0,
+      "fonts": [
+        "Pretendard"
+      ]
+    },
+    {
+      "file": "04_alpha_with_Ring_editable_20261201.pptx",
+      "native_shapes": 222,
+      "pictures": 0,
+      "fonts": [
+        "Pretendard"
+      ]
+    },
+    {
+      "file": "04_taxa_with_Ring_editable_20261201.pptx",
+      "native_shapes": 273,
+      "pictures": 0,
+      "fonts": [
+        "Pretendard"
+      ]
+    }
+  ]
+}

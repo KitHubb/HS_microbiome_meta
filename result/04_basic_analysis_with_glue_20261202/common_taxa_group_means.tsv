@@ -1,0 +1,481 @@
+study_id	study_label	site	display_group	Genus	abundance	Subjects
+Schneider_2020	Schneider 2020	Axilla	HC	Corynebacterium	0.0436699391423608	10
+Schneider_2020	Schneider 2020	Axilla	HC	Cutibacterium	0.138669144221686	10
+Schneider_2020	Schneider 2020	Axilla	HC	Staphylococcus	0.435803613811014	10
+Schneider_2020	Schneider 2020	Axilla	HC	Anaerococcus	0.0398572818694406	10
+Schneider_2020	Schneider 2020	Axilla	HC	Finegoldia	0.0258049665449098	10
+Schneider_2020	Schneider 2020	Axilla	HC	Peptoniphilus_A	0.0207530838330695	10
+Schneider_2020	Schneider 2020	Axilla	HC	Sphingomonas_L_486704	0.00365202132751283	10
+Schneider_2020	Schneider 2020	Axilla	HC	Prevotella	0.0187485785661034	10
+Schneider_2020	Schneider 2020	Axilla	HC	Bacteroides_H_857956	0.000264635255453171	10
+Schneider_2020	Schneider 2020	Axilla	HC	Porphyromonas_A	0.00738511345134691	10
+Schneider_2020	Schneider 2020	Axilla	HC	Phocaeicola_A	0.000709959260138927	10
+Schneider_2020	Schneider 2020	Axilla	HC	Bacteria_k	0.000658169301971278	10
+Schneider_2020	Schneider 2020	Axilla	HC	Moraxella_A	0.0400826530544937	10
+Schneider_2020	Schneider 2020	Axilla	HC	Ezakiella	0.000577679207639824	10
+Schneider_2020	Schneider 2020	Axilla	HC	Streptococcus	0.0189586627964775	10
+Schneider_2020	Schneider 2020	Axilla	HC	Other	0.204404498356381	10
+Schneider_2020	Schneider 2020	Axilla	HSN	Corynebacterium	0.0569820443206836	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Cutibacterium	0.00527659521058109	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Staphylococcus	0.312601475138795	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Anaerococcus	0.112241268278217	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Finegoldia	0.0532444190791857	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Peptoniphilus_A	0.0711700942127034	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Sphingomonas_L_486704	0.000367200616228152	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Prevotella	0.0536253895546586	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Bacteroides_H_857956	4.35351494823907e-05	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Porphyromonas_A	0.0861823300749696	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Phocaeicola_A	5.14258129707479e-05	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Bacteria_k	0.000363206920879312	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Moraxella_A	0.00168876248350804	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Ezakiella	0.0293106429871841	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Streptococcus	0.0132902612538158	11
+Schneider_2020	Schneider 2020	Axilla	HSN	Other	0.203561348906137	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Corynebacterium	0.0677992724053541	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Cutibacterium	0.00644428444557031	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Staphylococcus	0.270608936850736	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Anaerococcus	0.0933207298620338	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Finegoldia	0.0613721883323416	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Peptoniphilus_A	0.0761623649488585	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Sphingomonas_L_486704	0.00100038257509109	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Prevotella	0.0572176317579579	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Bacteroides_H_857956	2.30022381087044e-05	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Porphyromonas_A	0.0800946982873595	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Phocaeicola_A	7.24880265689553e-05	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Bacteria_k	0.000624275675921776	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Moraxella_A	0.00789864176101411	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Ezakiella	0.0229865961581552	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Streptococcus	0.0185176292062238	11
+Schneider_2020	Schneider 2020	Axilla	HSL	Other	0.235856877468705	11
+Schneider_2020	Schneider 2020	Groin	HC	Corynebacterium	0.0491994950376866	10
+Schneider_2020	Schneider 2020	Groin	HC	Cutibacterium	0.157780316515354	10
+Schneider_2020	Schneider 2020	Groin	HC	Staphylococcus	0.303003578516666	10
+Schneider_2020	Schneider 2020	Groin	HC	Anaerococcus	0.0380461495086422	10
+Schneider_2020	Schneider 2020	Groin	HC	Finegoldia	0.0345183759427031	10
+Schneider_2020	Schneider 2020	Groin	HC	Peptoniphilus_A	0.0275477231731159	10
+Schneider_2020	Schneider 2020	Groin	HC	Sphingomonas_L_486704	0.007637065201882	10
+Schneider_2020	Schneider 2020	Groin	HC	Prevotella	0.0268021796328852	10
+Schneider_2020	Schneider 2020	Groin	HC	Bacteroides_H_857956	0.000156940721724021	10
+Schneider_2020	Schneider 2020	Groin	HC	Porphyromonas_A	0.0184531051292011	10
+Schneider_2020	Schneider 2020	Groin	HC	Phocaeicola_A	0.000505392369904131	10
+Schneider_2020	Schneider 2020	Groin	HC	Bacteria_k	0.000394397511438485	10
+Schneider_2020	Schneider 2020	Groin	HC	Moraxella_A	0.0480412496002504	10
+Schneider_2020	Schneider 2020	Groin	HC	Ezakiella	0.00434200475026168	10
+Schneider_2020	Schneider 2020	Groin	HC	Streptococcus	0.0261395975560141	10
+Schneider_2020	Schneider 2020	Groin	HC	Other	0.257432428832271	10
+Schneider_2020	Schneider 2020	Groin	HSN	Corynebacterium	0.125803444867397	9
+Schneider_2020	Schneider 2020	Groin	HSN	Cutibacterium	0.00264744282640992	9
+Schneider_2020	Schneider 2020	Groin	HSN	Staphylococcus	0.179542031794197	9
+Schneider_2020	Schneider 2020	Groin	HSN	Anaerococcus	0.107491708008604	9
+Schneider_2020	Schneider 2020	Groin	HSN	Finegoldia	0.0729059734279439	9
+Schneider_2020	Schneider 2020	Groin	HSN	Peptoniphilus_A	0.071553004895174	9
+Schneider_2020	Schneider 2020	Groin	HSN	Sphingomonas_L_486704	0.000326376137582383	9
+Schneider_2020	Schneider 2020	Groin	HSN	Prevotella	0.0465792229776119	9
+Schneider_2020	Schneider 2020	Groin	HSN	Bacteroides_H_857956	0.000206319589251263	9
+Schneider_2020	Schneider 2020	Groin	HSN	Porphyromonas_A	0.0646685440671745	9
+Schneider_2020	Schneider 2020	Groin	HSN	Phocaeicola_A	0.000258038817605627	9
+Schneider_2020	Schneider 2020	Groin	HSN	Bacteria_k	0.000196973667554764	9
+Schneider_2020	Schneider 2020	Groin	HSN	Moraxella_A	0.00180115712799818	9
+Schneider_2020	Schneider 2020	Groin	HSN	Ezakiella	0.0299481212819705	9
+Schneider_2020	Schneider 2020	Groin	HSN	Streptococcus	0.00446877093728906	9
+Schneider_2020	Schneider 2020	Groin	HSN	Other	0.291602869576237	9
+Schneider_2020	Schneider 2020	Groin	HSL	Corynebacterium	0.0694127500136677	11
+Schneider_2020	Schneider 2020	Groin	HSL	Cutibacterium	0.0024700917939123	11
+Schneider_2020	Schneider 2020	Groin	HSL	Staphylococcus	0.240726730371964	11
+Schneider_2020	Schneider 2020	Groin	HSL	Anaerococcus	0.122136501636567	11
+Schneider_2020	Schneider 2020	Groin	HSL	Finegoldia	0.091902994634205	11
+Schneider_2020	Schneider 2020	Groin	HSL	Peptoniphilus_A	0.0821884158175677	11
+Schneider_2020	Schneider 2020	Groin	HSL	Sphingomonas_L_486704	0.000197890612636557	11
+Schneider_2020	Schneider 2020	Groin	HSL	Prevotella	0.0813469569199903	11
+Schneider_2020	Schneider 2020	Groin	HSL	Bacteroides_H_857956	0.000101132735304388	11
+Schneider_2020	Schneider 2020	Groin	HSL	Porphyromonas_A	0.0673071267672558	11
+Schneider_2020	Schneider 2020	Groin	HSL	Phocaeicola_A	0.000192904032169994	11
+Schneider_2020	Schneider 2020	Groin	HSL	Bacteria_k	0.000551134852279169	11
+Schneider_2020	Schneider 2020	Groin	HSL	Moraxella_A	0.00201746984472987	11
+Schneider_2020	Schneider 2020	Groin	HSL	Ezakiella	0.0149389676795063	11
+Schneider_2020	Schneider 2020	Groin	HSL	Streptococcus	0.00684682504511953	11
+Schneider_2020	Schneider 2020	Groin	HSL	Other	0.217662107243124	11
+Lam_2021	Lam 2021	Axilla	HC	Corynebacterium	0	7
+Lam_2021	Lam 2021	Axilla	HC	Cutibacterium	0.014848948552411	7
+Lam_2021	Lam 2021	Axilla	HC	Staphylococcus	0.0161075996018289	7
+Lam_2021	Lam 2021	Axilla	HC	Anaerococcus	0.00280367738149573	7
+Lam_2021	Lam 2021	Axilla	HC	Finegoldia	0.000670341129152391	7
+Lam_2021	Lam 2021	Axilla	HC	Peptoniphilus_A	0.00044011214709526	7
+Lam_2021	Lam 2021	Axilla	HC	Sphingomonas_L_486704	0.105132061864473	7
+Lam_2021	Lam 2021	Axilla	HC	Prevotella	0.044964127996014	7
+Lam_2021	Lam 2021	Axilla	HC	Bacteroides_H_857956	0.137926525896379	7
+Lam_2021	Lam 2021	Axilla	HC	Porphyromonas_A	0.000554215296342179	7
+Lam_2021	Lam 2021	Axilla	HC	Phocaeicola_A	0.0946677804532888	7
+Lam_2021	Lam 2021	Axilla	HC	Bacteria_k	0.0921123266045698	7
+Lam_2021	Lam 2021	Axilla	HC	Moraxella_A	0.00122078868160216	7
+Lam_2021	Lam 2021	Axilla	HC	Ezakiella	0	7
+Lam_2021	Lam 2021	Axilla	HC	Streptococcus	0.0121170005746607	7
+Lam_2021	Lam 2021	Axilla	HC	Other	0.476434493820687	7
+Lam_2021	Lam 2021	Axilla	HSN	Corynebacterium	0.00339130091880595	3
+Lam_2021	Lam 2021	Axilla	HSN	Cutibacterium	0.00984824753576558	3
+Lam_2021	Lam 2021	Axilla	HSN	Staphylococcus	0.0624113965585183	3
+Lam_2021	Lam 2021	Axilla	HSN	Anaerococcus	0.00106977297040295	3
+Lam_2021	Lam 2021	Axilla	HSN	Finegoldia	0	3
+Lam_2021	Lam 2021	Axilla	HSN	Peptoniphilus_A	0	3
+Lam_2021	Lam 2021	Axilla	HSN	Sphingomonas_L_486704	0.124585948569637	3
+Lam_2021	Lam 2021	Axilla	HSN	Prevotella	0.0375033298236193	3
+Lam_2021	Lam 2021	Axilla	HSN	Bacteroides_H_857956	0.115674021504834	3
+Lam_2021	Lam 2021	Axilla	HSN	Porphyromonas_A	0	3
+Lam_2021	Lam 2021	Axilla	HSN	Phocaeicola_A	0.086045541286261	3
+Lam_2021	Lam 2021	Axilla	HSN	Bacteria_k	0.097331913866733	3
+Lam_2021	Lam 2021	Axilla	HSN	Moraxella_A	0.0015848488450414	3
+Lam_2021	Lam 2021	Axilla	HSN	Ezakiella	0	3
+Lam_2021	Lam 2021	Axilla	HSN	Streptococcus	0.00312227916370704	3
+Lam_2021	Lam 2021	Axilla	HSN	Other	0.457431398956674	3
+Lam_2021	Lam 2021	Axilla	HSL	Corynebacterium	0.0032097759868822	6
+Lam_2021	Lam 2021	Axilla	HSL	Cutibacterium	0.0052453068307304	6
+Lam_2021	Lam 2021	Axilla	HSL	Staphylococcus	0.0335253893129786	6
+Lam_2021	Lam 2021	Axilla	HSL	Anaerococcus	0.0256182873148267	6
+Lam_2021	Lam 2021	Axilla	HSL	Finegoldia	0.0198284501113804	6
+Lam_2021	Lam 2021	Axilla	HSL	Peptoniphilus_A	0.0337194956758024	6
+Lam_2021	Lam 2021	Axilla	HSL	Sphingomonas_L_486704	0.105611269066709	6
+Lam_2021	Lam 2021	Axilla	HSL	Prevotella	0.0638696870078067	6
+Lam_2021	Lam 2021	Axilla	HSL	Bacteroides_H_857956	0.109578378793384	6
+Lam_2021	Lam 2021	Axilla	HSL	Porphyromonas_A	0.00744034988606733	6
+Lam_2021	Lam 2021	Axilla	HSL	Phocaeicola_A	0.0703866648272241	6
+Lam_2021	Lam 2021	Axilla	HSL	Bacteria_k	0.0785715122774248	6
+Lam_2021	Lam 2021	Axilla	HSL	Moraxella_A	0.000689150191669897	6
+Lam_2021	Lam 2021	Axilla	HSL	Ezakiella	0.0482877739942566	6
+Lam_2021	Lam 2021	Axilla	HSL	Streptococcus	0.0043670097782674	6
+Lam_2021	Lam 2021	Axilla	HSL	Other	0.39005149894459	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Corynebacterium	0.377976990148295	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Cutibacterium	0.00214284887207968	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Staphylococcus	0.372043174552327	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Anaerococcus	0.062890537555817	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Finegoldia	0.0018511877645856	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Peptoniphilus_A	0.00212577811816873	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Sphingomonas_L_486704	0.00099208064322897	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Prevotella	0.000229937203722116	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Bacteroides_H_857956	1.23891173992765e-05	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Porphyromonas_A	0.00110275689223058	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Phocaeicola_A	0	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Bacteria_k	9.4983233394453e-05	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Moraxella_A	0.00946830337642812	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Ezakiella	0.00126224652540442	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Streptococcus	0.00377906112786945	6
+McCarthy_2022	McCarthy 2022	Axilla	HC	Other	0.16402772486905	6
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Corynebacterium	0.329549084170275	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Cutibacterium	0.000531985014680948	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Staphylococcus	0.239273001205999	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Anaerococcus	0.0843731336575335	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Finegoldia	0.0475116703762974	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Peptoniphilus_A	0.0488832789184171	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Sphingomonas_L_486704	0.000171456510995409	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Prevotella	0.022221226792357	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Bacteroides_H_857956	0.00179183611159882	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Porphyromonas_A	0.0254223204453404	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Phocaeicola_A	1.16170328936286e-05	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Bacteria_k	0.00128543173874881	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Moraxella_A	0.00381949073694209	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Ezakiella	0.0110650015376758	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Streptococcus	0.0194910180923687	18
+McCarthy_2022	McCarthy 2022	Axilla	HSL	Other	0.164598447657877	18
+McCarthy_2022	McCarthy 2022	Groin	HC	Corynebacterium	0.375211249776259	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Cutibacterium	0.00421918815288316	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Staphylococcus	0.328569145199178	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Anaerococcus	0.0320935880487229	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Finegoldia	0.00702906394494915	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Peptoniphilus_A	0.00591216432226973	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Sphingomonas_L_486704	0.000294479511752624	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Prevotella	0.00262631269501796	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Bacteroides_H_857956	0.000132642657433548	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Porphyromonas_A	0.00196882731560542	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Phocaeicola_A	0.000313911816881744	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Bacteria_k	0.000752450863866615	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Moraxella_A	0.0114308229009035	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Ezakiella	0.00632217770620522	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Streptococcus	0.0174875369200469	17
+McCarthy_2022	McCarthy 2022	Groin	HC	Other	0.205636438168025	17
+McCarthy_2022	McCarthy 2022	Groin	HSL	Corynebacterium	0.258736336569508	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Cutibacterium	2.53821582583014e-05	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Staphylococcus	0.210145645086643	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Anaerococcus	0.0428163943625846	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Finegoldia	0.0422605507175669	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Peptoniphilus_A	0.0443527677605513	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Sphingomonas_L_486704	1.27942681678608e-05	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Prevotella	0.0848045394438183	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Bacteroides_H_857956	8.5166784953868e-05	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Porphyromonas_A	0.0764683646391889	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Phocaeicola_A	0.000164419209841495	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Bacteria_k	0.000280168851846975	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Moraxella_A	0.000136196755695626	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Ezakiella	0.0347965446101666	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Streptococcus	0.00259950302013326	12
+McCarthy_2022	McCarthy 2022	Groin	HSL	Other	0.202315225761076	12
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Corynebacterium	0.269672630151638	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Cutibacterium	0.0524377174281604	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Staphylococcus	0.409179196187696	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Anaerococcus	0.0439272507816817	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Finegoldia	0.00776141829674406	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Peptoniphilus_A	0.00310374369426231	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Sphingomonas_L_486704	0.00207313119858683	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Prevotella	0.00478920464820659	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Bacteroides_H_857956	9.34179083361531e-05	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Porphyromonas_A	0.00179946740874095	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Phocaeicola_A	0.000166551488000594	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Bacteria_k	0.00669917941880096	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Moraxella_A	0.00676222709060879	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Ezakiella	0.000686756889227923	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Streptococcus	0.036606576082099	13
+McCarthy_2022	McCarthy 2022	Inframammary	HC	Other	0.154241531327209	13
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Corynebacterium	0.293125364762881	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Cutibacterium	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Staphylococcus	0.115463615675597	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Anaerococcus	0.0922353906783762	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Finegoldia	0.0987363062005479	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Peptoniphilus_A	0.0931185372743319	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Sphingomonas_L_486704	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Prevotella	0.0684174085910702	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Bacteroides_H_857956	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Porphyromonas_A	0.115798150280647	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Phocaeicola_A	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Bacteria_k	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Moraxella_A	0	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Ezakiella	0.00575452087866091	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Streptococcus	0.000120763223572981	2
+McCarthy_2022	McCarthy 2022	Inframammary	HSL	Other	0.117229942434315	2
+McCarthy_2022	McCarthy 2022	Back	HC	Corynebacterium	0.214361026821301	19
+McCarthy_2022	McCarthy 2022	Back	HC	Cutibacterium	0.000762035122189798	19
+McCarthy_2022	McCarthy 2022	Back	HC	Staphylococcus	0.184650940773608	19
+McCarthy_2022	McCarthy 2022	Back	HC	Anaerococcus	0.0920392294955263	19
+McCarthy_2022	McCarthy 2022	Back	HC	Finegoldia	0.066049846923129	19
+McCarthy_2022	McCarthy 2022	Back	HC	Peptoniphilus_A	0.0316964763794902	19
+McCarthy_2022	McCarthy 2022	Back	HC	Sphingomonas_L_486704	0.000553039494042469	19
+McCarthy_2022	McCarthy 2022	Back	HC	Prevotella	0.0152335206280868	19
+McCarthy_2022	McCarthy 2022	Back	HC	Bacteroides_H_857956	0.00127594305349574	19
+McCarthy_2022	McCarthy 2022	Back	HC	Porphyromonas_A	0.0229497814570521	19
+McCarthy_2022	McCarthy 2022	Back	HC	Phocaeicola_A	0.00174513051811271	19
+McCarthy_2022	McCarthy 2022	Back	HC	Bacteria_k	0.0013368910333344	19
+McCarthy_2022	McCarthy 2022	Back	HC	Moraxella_A	0.0137443601381332	19
+McCarthy_2022	McCarthy 2022	Back	HC	Ezakiella	0.00536860101033428	19
+McCarthy_2022	McCarthy 2022	Back	HC	Streptococcus	0.015128406442555	19
+McCarthy_2022	McCarthy 2022	Back	HC	Other	0.333104770709609	19
+McCarthy_2022	McCarthy 2022	Back	HSL	Corynebacterium	0.32855474371441	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Cutibacterium	0.000339563117927056	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Staphylococcus	0.219441889232984	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Anaerococcus	0.0616031269905883	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Finegoldia	0.0744315347463519	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Peptoniphilus_A	0.0488302539503005	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Sphingomonas_L_486704	0.000146713615023474	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Prevotella	0.0578663228250399	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Bacteroides_H_857956	0.000918246975746648	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Porphyromonas_A	0.010694100304869	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Phocaeicola_A	0.000503661506609239	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Bacteria_k	0.000307012248769268	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Moraxella_A	0.00102699530516432	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Ezakiella	0.0131653965238664	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Streptococcus	0.00532830146605928	3
+McCarthy_2022	McCarthy 2022	Back	HSL	Other	0.176842137476291	3
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Corynebacterium	0.0830862330533723	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Cutibacterium	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Staphylococcus	0.0476201913578215	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Anaerococcus	0.130532771058536	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Finegoldia	0.312121307243674	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Peptoniphilus_A	0.0592502297989475	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Sphingomonas_L_486704	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Prevotella	0.126519278711976	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Bacteroides_H_857956	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Porphyromonas_A	0.000114585904170927	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Phocaeicola_A	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Bacteria_k	5.28858019250432e-05	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Moraxella_A	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Ezakiella	0	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Streptococcus	0.033465943881259	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSN	Other	0.207236573188317	2
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Corynebacterium	0.216811681301571	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Cutibacterium	0.000584052384797904	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Staphylococcus	0.321536061738332	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Anaerococcus	0.0795113884080705	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Finegoldia	0.0420146458526953	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Peptoniphilus_A	0.0405905138967627	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Sphingomonas_L_486704	0.000130341106340785	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Prevotella	0.024161812679872	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Bacteroides_H_857956	0.000183269521828208	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Porphyromonas_A	0.0609664985562279	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Phocaeicola_A	8.11114041587649e-06	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Bacteria_k	0.000453900031724169	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Moraxella_A	0.00116763107605382	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Ezakiella	0.00792053001060791	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Streptococcus	0.00525889677938373	18
+McCarthy_2022	McCarthy 2022	Unknown (McCarthy)	HSL	Other	0.198700665515316	18
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Corynebacterium	0.264501849314897	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Cutibacterium	0.00821926987272432	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Staphylococcus	0.0866613030715753	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Anaerococcus	0.0121640531747185	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Finegoldia	0.00941894938448208	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Peptoniphilus_A	0.00348208886762922	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Sphingomonas_L_486704	0.012461734711772	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Prevotella	0.0133921862800377	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Bacteroides_H_857956	0.0119658274926598	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Porphyromonas_A	0.00151863580548155	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Phocaeicola_A	0.0210650523878583	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Bacteria_k	0.0111185185377442	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Moraxella_A	0.0474470746412915	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Ezakiella	0.000126264780657601	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Streptococcus	0.0046391702381656	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HC	Other	0.491818021438305	10
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Corynebacterium	0.0519796306700409	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Cutibacterium	0.00481788436556417	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Staphylococcus	0.0949716441502243	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Anaerococcus	0.0431275658876231	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Finegoldia	0.0568377102382085	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Peptoniphilus_A	0.0844787159765709	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Sphingomonas_L_486704	0.000461838179423326	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Prevotella	0.124493086907515	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Bacteroides_H_857956	0.0101578420226995	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Porphyromonas_A	0.0793562497225999	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Phocaeicola_A	0.0112178409027817	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Bacteria_k	0.00381414546638935	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Moraxella_A	0.0244312908913214	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Ezakiella	0.0181704286441384	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Streptococcus	0.00636612290104469	19
+Hsu_2022	Hsu 2022	Unknown (Hsu)	HSL	Other	0.385318003073855	19
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Corynebacterium	0.200045048113775	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Cutibacterium	0.0970577899517849	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Staphylococcus	0.180454821391259	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Anaerococcus	0.0613822269988152	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Finegoldia	7.12209442690075e-05	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Peptoniphilus_A	0.0179449181989261	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Sphingomonas_L_486704	6.88667291058344e-06	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Prevotella	0	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Bacteroides_H_857956	1.09953267406819e-05	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Porphyromonas_A	6.89410885188258e-06	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Phocaeicola_A	8.68688974599534e-06	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Bacteria_k	0.200858985740792	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Moraxella_A	0.0494626700590388	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Ezakiella	0	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Streptococcus	0.00192420108389735	24
+Ring_2017	Ring 2017 (punch biopsy)	Axilla	HC	Other	0.190764654519194	24
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Corynebacterium	0.117854462765777	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Cutibacterium	0.0268342696085332	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Staphylococcus	0.0591506302639744	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Anaerococcus	0.0276968202462532	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Finegoldia	0.00111355883534003	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Peptoniphilus_A	0.0471048491613879	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Sphingomonas_L_486704	0	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Prevotella	0.00104751306151414	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Bacteroides_H_857956	0	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Porphyromonas_A	0.00104761341923405	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Phocaeicola_A	5.22898670002161e-05	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Bacteria_k	0.32320191330276	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Moraxella_A	0.0426840991849488	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Ezakiella	0.00255751620405787	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Streptococcus	0.00173811474317222	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSN	Other	0.347916349336047	29
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Corynebacterium	0.180325096872091	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Cutibacterium	0.00512248740116772	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Staphylococcus	0.132496438618591	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Anaerococcus	0.0480696069935771	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Finegoldia	0.00201717204857544	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Peptoniphilus_A	0.0615205924186254	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Sphingomonas_L_486704	9.97476970017016e-05	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Prevotella	0.0233633675863498	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Bacteroides_H_857956	0.000198153969641574	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Porphyromonas_A	0.0635458906885075	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Phocaeicola_A	3.13089881918691e-05	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Bacteria_k	0.174385447130503	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Moraxella_A	0.0295445942221305	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Ezakiella	0.0250918942531099	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Streptococcus	0.00213775604154224	30
+Ring_2017	Ring 2017 (punch biopsy)	Unknown (Ring: axilla/groin)	HSL	Other	0.252050445070394	30
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Corynebacterium	0.0104758576267494	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Cutibacterium	0.309943685774325	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Staphylococcus	0.44869444889572	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Anaerococcus	0.0208858121240037	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Finegoldia	0.0383239093203105	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Peptoniphilus_A	0.0208965407136603	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Sphingomonas_L_486704	0.0037776337512682	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Prevotella	0.00500434357892736	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Bacteroides_H_857956	0.00144197359277276	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Porphyromonas_A	0.000223294105975777	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Phocaeicola_A	0.000319813926442797	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Bacteria_k	0.0568325217221668	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Moraxella_A	0.000473180284253963	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Ezakiella	0	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Streptococcus	0.0037363286441307	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HC	Other	0.0789706559392929	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Corynebacterium	0.0314282549715795	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Cutibacterium	0.0322583864552695	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Staphylococcus	0.406892999305932	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Anaerococcus	0.063068736209389	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Finegoldia	0.0563414387490921	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Peptoniphilus_A	0.0575877773923579	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Sphingomonas_L_486704	0.00163514024238744	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Prevotella	0.0256711613422768	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Bacteroides_H_857956	8.08959677854279e-06	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Porphyromonas_A	0.0416151665055706	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Phocaeicola_A	0.000258629464069693	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Bacteria_k	0.00465271137830689	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Moraxella_A	0.000345641122083769	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Ezakiella	0.0113838967433999	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Streptococcus	0.0122929002874069	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSN	Other	0.254559070234099	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Corynebacterium	0.0490791627819001	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Cutibacterium	0.014665510334187	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Staphylococcus	0.284860271521902	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Anaerococcus	0.102427656994323	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Finegoldia	0.0491692462486797	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Peptoniphilus_A	0.0826937293468334	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Sphingomonas_L_486704	0.000225777566300984	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Prevotella	0.0325849215034227	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Bacteroides_H_857956	0	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Porphyromonas_A	0.0261055475227846	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Phocaeicola_A	0	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Bacteria_k	0.00365186121493239	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Moraxella_A	0.000285535402067579	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Ezakiella	0.00635119989159802	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Streptococcus	0.0288173089652651	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Axilla	HSL	Other	0.319082270705804	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Corynebacterium	0.0351231456077631	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Cutibacterium	0.117525519930245	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Staphylococcus	0.10655289058605	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Anaerococcus	0.0100974019845591	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Finegoldia	0.0052492199365346	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Peptoniphilus_A	0.00282410399095369	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Sphingomonas_L_486704	0.00516263525145068	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Prevotella	0.000231242106251714	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Bacteroides_H_857956	0.000830951449357057	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Porphyromonas_A	0	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Phocaeicola_A	0.000715222687238428	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Bacteria_k	0.0331531802240604	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Moraxella_A	0.00289325273691921	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Ezakiella	0	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Streptococcus	0.0126870214859799	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HC	Other	0.666954212022637	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Corynebacterium	0.0736345913825805	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Cutibacterium	0.00853646024115548	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Staphylococcus	0.306355978179776	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Anaerococcus	0.0965449942219892	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Finegoldia	0.0695750658384254	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Peptoniphilus_A	0.0585545036649676	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Sphingomonas_L_486704	0.00157588557591829	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Prevotella	0.0339973253549902	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Bacteroides_H_857956	0.000381960267569365	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Porphyromonas_A	0.0272389374328751	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Phocaeicola_A	0	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Bacteria_k	0.00845122785990725	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Moraxella_A	0.00735647563005811	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Ezakiella	0.0110010524563278	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Streptococcus	0.00478748731876653	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSN	Other	0.292008054574693	10
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Corynebacterium	0.133380626266675	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Cutibacterium	0.00880503044621462	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Staphylococcus	0.169194822866977	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Anaerococcus	0.0849094791894556	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Finegoldia	0.0654171272528114	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Peptoniphilus_A	0.0901860247129517	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Sphingomonas_L_486704	0.0016897665770856	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Prevotella	0.0389425148308365	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Bacteroides_H_857956	9.62053717178824e-05	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Porphyromonas_A	0.0406841293583192	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Phocaeicola_A	8.93617558798381e-05	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Bacteria_k	0.00616670810968018	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Moraxella_A	4.01723362725531e-05	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Ezakiella	0.021607019075063	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Streptococcus	0.00486447939835021	11
+Schneider_2020_Glue	Schneider 2020 (Glue)	Groin	HSL	Other	0.33392653245171	11

@@ -1,0 +1,180 @@
+---
+title: "Naik 2020: 부위별 taxa 매칭 검토"
+date: "2026-12-02"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: hide
+---
+
+## 읽는 방법
+
+논문 Fig. 1a 원본과 그림에서 추출한 조성, 우리 오염 제거 전 및 decontam 0.4 후
+조성을 비교한다. 매칭은 기존 99 분석의 0.4 후보 순서에 고정한다. 각 부위의
+17시료는 원본 HS/HC와 부위가 같은 후보끼리 배정되었다. HSL/HSN은 논문 막대의
+상태에서 옮겨온 **미검증 추정값**이며 임상적으로 확인된 라벨이 아니다.
+
+비교를 위해 기존 추출 자료의 8개 genus + Other를 사용한다. 논문 원본의 더 세분된
+18개 범례 중 나머지 항목은 Other로 합치므로 원본과 재현 막대의 모든 색 구간이
+일치하는 것은 아니다. 8개 genus 색은 원본 범례에서 추출하며 Other는 회색이다.
+원본 JPEG의 약 90-pixel 막대 높이와 색 경계 때문에 추출 조성에도 오차가 있다.
+Taxonomy DB 접미사 제거는 이 대조 그림에만 적용하고 원본 taxonomy는 보존한다.
+비율 분모는 전체 reads이며 rarefaction·추가 genus 필터·CLR은 적용하지 않는다.
+
+```{r setup, include=FALSE}
+suppressPackageStartupMessages({library(phyloseq);library(dplyr);library(tidyr);library(ggplot2);library(patchwork)})
+project_root <- rprojroot::find_root(rprojroot::has_file('04_Analysis.Rproj'))
+out <- file.path(project_root,'result/04_Naik_taxa_matching_review')
+dir.create(file.path(out,'figures'),recursive=TRUE,showWarnings=FALSE)
+knitr::opts_chunk$set(echo=TRUE,message=FALSE,warning=FALSE)
+if(.Platform$OS.type=='windows') grDevices::windowsFonts(Arial=grDevices::windowsFont('Arial'))
+inputs <- c(raw=file.path(project_root,'result/02_preprocessing/phyloseq/phy_Naik_2020_filtered.rds'),
+  decontam=file.path(project_root,'result/03_decontamination/phyloseq/phy_Naik_2020_decontam.rds'),
+  figure=file.path(dirname(project_root),'outputs/reference_figures/naik_2020_figure1.jpg'),
+  digitized=file.path(project_root,'result/99_Naik_metadata_matching/digitized_compositions.tsv'),
+  candidates=file.path(project_root,'result/99_Naik_metadata_matching/99_naik_figure_status_candidates_t04.tsv'))
+hash_before <- tools::md5sum(inputs)
+bins <- c('Corynebacterium','Cutibacterium','Staphylococcus','Anaerococcus','Finegoldia','Peptoniphilus','Prevotella','Porphyromonas','Other')
+profiles <- function(path) {
+  p <- readRDS(path); m <- data.frame(sample_data(p),check.names=FALSE)
+  p <- prune_samples(m$control_type=='true',p)
+  m <- data.frame(sample_data(p),check.names=FALSE)
+  x <- as(otu_table(p),'matrix'); if(!taxa_are_rows(p)) x <- t(x)
+  tx <- sub('_.*$','',as.character(tax_table(p)[rownames(x),'Genus']))
+  y <- t(rowsum(x,ifelse(tx %in% bins,tx,'Other')))
+  z <- matrix(0,nrow(y),length(bins),dimnames=list(rownames(y),bins)); z[,colnames(y)] <- y
+  z <- z/rowSums(z)
+  stopifnot(nrow(z)==68,all(abs(rowSums(z)-1)<1e-12))
+  bind_cols(m[rownames(z),c('sample_uid','subject_id','group','body_site_harmonized')],as.data.frame(z))
+}
+raw <- profiles(inputs['raw']); clean <- profiles(inputs['decontam'])
+previous <- read.delim(file.path(project_root,'result/99_Naik_metadata_matching/local_compositions_04.tsv'))
+stopifnot(max(abs(as.matrix(clean[,bins])-as.matrix(previous[match(clean$sample_uid,previous$sample_uid),bins])))<1e-12)
+f <- read.delim(inputs['digitized'],check.names=FALSE)
+candidates <- read.delim(inputs['candidates'],check.names=FALSE)
+stopifnot(nrow(candidates)==68,!anyDuplicated(candidates$sample_uid),!anyDuplicated(candidates$bar_id))
+ref <- jpeg::readJPEG(inputs['figure'])
+# Use explicit 3x3 patches at previously inspected original legend positions.
+pixel <- function(x,y) apply(ref[(y-1):(y+1)+1,(x-1):(x+1)+1,,drop=FALSE],3,median)
+palette_xy <- data.frame(Genus=bins[-9],x=c(30,30,169,169,169,169,30,30),y=c(560,572,597,560,572,585,597,610))
+cols <- setNames(vapply(seq_len(nrow(palette_xy)),function(i) do.call(rgb,as.list(pixel(palette_xy$x[i],palette_xy$y[i]))),character(1)),palette_xy$Genus)
+cols <- c(cols,Other='#777777')
+site_names <- c(Ic='Inguinal crease / Groin',Gc='Gluteal crease',Ax='Axilla',Im='Inframammary')
+site_local <- c(Ic='Groin',Gc='Gluteal',Ax='Axilla',Im='Inframammary')
+review <- candidates %>% left_join(f %>% select(bar_id,figure_status),by='bar_id')
+nearest <- lapply(seq_len(nrow(review)),function(i) {
+  r <- review[i,]; target <- as.numeric(f[f$bar_id==r$bar_id,bins])
+  eligible <- clean$body_site_harmonized==site_local[r$figure_site] &
+    (clean$group=='HC')==(r$original_group=='HC')
+  z <- clean[eligible,]; dd <- rowSums(abs(sweep(as.matrix(z[,bins]),2,target,'-')))/2
+  assigned <- which(z$sample_uid==r$sample_uid)
+  alt <- order(dd[seq_along(dd)!=assigned])
+  others <- which(seq_along(dd)!=assigned); j <- others[alt[1]]
+  stopifnot(abs(dd[assigned]-r$match_bray_curtis)<1e-10)
+  data.frame(bar_id=r$bar_id,alternative_uid=z$sample_uid[j],alternative_subject=z$subject_id[j],
+    alternative_distance=dd[j],margin=dd[j]-dd[assigned])
+}) %>% bind_rows()
+review <- left_join(review,nearest,by='bar_id') %>% mutate(review_flag=margin<=.02)
+stopifnot(sum(review$review_flag)==7)
+write.table(review,file.path(out,'matching_review.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(data.frame(Genus=names(cols),Color=unname(cols)),file.path(out,'taxa_color_mapping.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+sources <- c('Figure digitization (8 genera + Other)','Local before decontam','Local decontam 0.4')
+plot_rows <- function(ids,meta,with_alt=FALSE) {
+  r <- raw[match(ids,raw$sample_uid),]; c <- clean[match(ids,clean$sample_uid),]
+  d <- f[match(meta$bar_id,f$bar_id),bins]
+  bind_rows(bind_cols(meta,d) %>% mutate(Source=sources[1]),
+    bind_cols(meta,r[,bins]) %>% mutate(Source=sources[2]),
+    bind_cols(meta,c[,bins]) %>% mutate(Source=sources[3])) %>%
+    pivot_longer(all_of(bins),names_to='Genus',values_to='Abundance') %>%
+    mutate(Genus=factor(Genus,levels=bins),Source=factor(Source,levels=sources))
+}
+draw <- function(d,labels) ggplot(d,aes(bar_id,Abundance,fill=Genus))+
+  geom_col(width=.85)+facet_grid(Source~.,switch='y')+
+  scale_fill_manual(values=cols,drop=FALSE)+
+  scale_y_continuous(labels=scales::label_percent(),expand=expansion(mult=c(0,0)))+
+  coord_cartesian(ylim=c(0,1))+
+  scale_x_discrete(labels=labels)+labs(x=NULL,y='Relative abundance',fill='Genus')+
+  theme_classic(base_size=10,base_family='Arial')+
+  theme(strip.background=element_rect(fill='#ECEFF1',colour='#888888'),
+    strip.text.y.left=element_text(angle=0,size=8),axis.text.x=element_text(size=7),
+    legend.position='bottom',legend.text=element_text(face='italic'),
+    panel.spacing=unit(3,'mm'),panel.border=element_rect(fill=NA,colour='#888888',linewidth=.3))+
+  guides(fill=guide_legend(nrow=2,byrow=TRUE))
+all_plot_values <- list()
+```
+
+## 부위별 원본·재현·우리 시료 비교
+
+막대 아래에는 논문 막대 번호, 논문의 상태, 우리 subject ID, Run ID 순으로 적었다.
+`?`는 후보 간 거리 차이가 작거나 개별 최근접 후보와 배정이 달라 우선 검토할 막대이다.
+우리 시료에 적힌 논문 상태는 후보 매칭으로 전달된 값이다.
+
+```{r site-comparisons, results='asis',fig.width=14,fig.height=10,dpi=140}
+for(site in names(site_names)) {
+  m <- review %>% filter(figure_site==site) %>% arrange(figure_bar_index)
+  ids <- m$sample_uid
+  stopifnot(all(clean$body_site_harmonized[match(ids,clean$sample_uid)]==site_local[site]))
+  meta <- m %>% select(bar_id)
+  d <- plot_rows(ids,meta)
+  d$bar_id <- factor(d$bar_id,levels=m$bar_id)
+  labels <- setNames(paste0(m$figure_bar_index,ifelse(m$review_flag,' ?',''),'\n',m$figure_status,'\n',m$subject_id,'\n',sub('.*::','',ids)),m$bar_id)
+  y0 <- c(Ic=41,Gc=158,Ax=275,Im=392)[site]
+  crop <- ref[(y0+1):(y0+115),1:335,,drop=FALSE]
+  original <- wrap_elements(full=grid::rasterGrob(crop,interpolate=FALSE))
+  p <- original / draw(d,labels) + plot_layout(heights=c(1.5,5))+
+    plot_annotation(title=paste('Naik 2020:',site_names[site]),
+      subtitle='Top: published Fig. 1a crop. Below: fixed candidate order; ? = review priority')
+  cat('\n\n### ',site_names[site],'\n\n',sep='')
+  print(p)
+  ggsave(file.path(out,'figures',paste0('F_Naik_taxa_review_',site,'.png')),p,width=14,height=10,dpi=300,device=ragg::agg_png,bg='white')
+  ggsave(file.path(out,'figures',paste0('F_Naik_taxa_review_',site,'.pdf')),p,width=14,height=10,device=cairo_pdf)
+  all_plot_values[[site]] <- d %>% mutate(sample_uid=ids[match(as.character(bar_id),m$bar_id)],site=site)
+}
+```
+
+## 애매한 7개: 배정 후보와 가장 가까운 다른 후보
+
+대안은 동일 부위·원본 HS/HC군 안에서 배정 시료를 제외한 가장 가까운 시료이다.
+거리 차이는 매칭 확률이 아니다. 이 검토는 최적화에 쓴 조성을 다시 보는 것이므로
+독립적인 라벨 검증이 아니며, 애매한 항목은 미확정으로 남길 수 있다.
+
+```{r alternatives, results='asis',fig.width=10,fig.height=5,dpi=130}
+for(i in which(review$review_flag)) {
+  m <- review[i,]
+  vals <- rbind(as.numeric(f[f$bar_id==m$bar_id,bins]),
+    as.numeric(clean[match(m$sample_uid,clean$sample_uid),bins]),
+    as.numeric(clean[match(m$alternative_uid,clean$sample_uid),bins]))
+  colnames(vals) <- bins
+  labels <- c(paste0('Figure ',m$bar_id,'\n',m$figure_status),
+    paste0('Assigned: ',m$subject_id,'\n',sub('.*::','',m$sample_uid),'\nBC = ',round(m$match_bray_curtis,4)),
+    paste0('Alternative: ',m$alternative_subject,'\n',sub('.*::','',m$alternative_uid),'\nBC = ',round(m$alternative_distance,4)))
+  d <- as.data.frame(vals) %>% mutate(Candidate=factor(labels,levels=labels)) %>% pivot_longer(all_of(bins),names_to='Genus',values_to='Abundance') %>% mutate(Genus=factor(Genus,levels=bins))
+  p <- ggplot(d,aes(Candidate,Abundance,fill=Genus))+geom_col(width=.65)+
+    scale_fill_manual(values=cols,drop=FALSE)+scale_y_continuous(labels=scales::label_percent(),expand=expansion(mult=c(0,.02)))+
+    labs(title=paste(m$bar_id,site_names[m$figure_site]),x=NULL,y='Relative abundance',fill='Genus')+
+    theme_classic(base_size=11,base_family='Arial')+theme(legend.text=element_text(face='italic'))
+  cat('\n\n### ',m$bar_id,'\n\n',sep='');print(p)
+  ggsave(file.path(out,'figures',paste0('S_candidate_',m$bar_id,'.png')),p,width=10,height=5,dpi=300,device=ragg::agg_png,bg='white')
+  ggsave(file.path(out,'figures',paste0('S_candidate_',m$bar_id,'.pdf')),p,width=10,height=5,device=cairo_pdf)
+}
+knitr::kable(review %>% filter(review_flag) %>% select(bar_id,subject_id,figure_status,match_bray_curtis,alternative_subject,alternative_distance,margin),digits=4)
+```
+
+## 대상자별 연결과 기록
+
+우리 subject ID를 기준으로 네 부위의 후보 막대를 함께 확인할 수 있다.
+논문 임상표의 HS1–HS12와 연결된 것은 아니므로 나이·성별·Hurley는 붙이지 않는다.
+원본 phyloseq 및 후속 04·05·06·08 분석의 라벨은 변경하지 않았다.
+
+```{r save}
+crosswalk <- review %>% select(subject_id,figure_site,bar_id,figure_status,sample_uid,review_flag)
+write.table(crosswalk,file.path(out,'subject_site_crosswalk.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+values <- bind_rows(all_plot_values)
+stopifnot(all(abs((values %>% group_by(site,Source,bar_id) %>% summarise(s=sum(Abundance),.groups='drop'))$s-1)<1e-10))
+write.table(values,file.path(out,'plotted_compositions.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+knitr::kable(crosswalk %>% mutate(Label=paste(bar_id,figure_status,ifelse(review_flag,'?',''))) %>% select(subject_id,figure_site,Label) %>% pivot_wider(names_from=figure_site,values_from=Label))
+stopifnot(identical(hash_before,tools::md5sum(inputs)))
+write.table(data.frame(Input=names(inputs),Path=unname(inputs),MD5=unname(hash_before)),file.path(out,'input_manifest.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+sessionInfo()
+```

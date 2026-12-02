@@ -1,0 +1,183 @@
+---
+title: "Decontamination 최종 기준 적용"
+date: "2026-12-02"
+output:
+  html_document:
+    theme: flatly
+    toc: true
+---
+
+## 적용 기준
+
+사용자 결정에 따라 Schneider 2020, Naik 2020, McCarthy 2022, Ring 2017의
+decontam prevalence threshold를 모두 **0.4**로 적용함.
+NC가 없는 연구 및 NC read가 0인 연구에는 decontam을 적용하지 않음.
+기존 스크립트와 sweep 애니메이션은 보존함.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=TRUE,message=FALSE,warning=TRUE)
+suppressPackageStartupMessages(library(phyloseq))
+project_root <- rprojroot::find_root(rprojroot::has_file('04_Analysis.Rproj'))
+knitr::opts_knit$set(root.dir=project_root)
+threshold <- 0.4
+studies <- c('Schneider_2020','Naik_2020','McCarthy_2022','Ring_2017')
+out <- file.path(project_root,'result/03_decontamination_final_20261202')
+canonical <- file.path(project_root,'result/03_decontamination/phyloseq')
+ring_dir <- file.path(project_root,'result/07_RingData/phyloseq')
+for (d in c('backup','tables')) dir.create(file.path(out,d),recursive=TRUE,showWarnings=FALSE)
+previous_manifest_path <- file.path(out,'tables/final_phyloseq_manifest.tsv')
+previous_manifest <- if (file.exists(previous_manifest_path)) {
+  read.delim(previous_manifest_path,check.names=FALSE)
+} else data.frame(File=character(),Backup=character())
+backup <- function(path) {
+  h <- unname(tools::md5sum(path))
+  dest <- file.path(out,'backup',paste0(basename(path),'.',h,'.bak'))
+  if (!file.exists(dest)) stopifnot(file.copy(path,dest,overwrite=FALSE))
+  stopifnot(unname(tools::md5sum(dest))==h)
+  dest
+}
+inputs <- setNames(file.path(project_root,'result/02_preprocessing/phyloseq',
+                  paste0('phy_',studies,'_filtered.rds')),studies)
+protected <- c(inputs,file.path(project_root,'analysis/03_decontamination.Rmd'),
+  list.files(ring_dir,pattern='^phy_Hsu.*no_decontam.*rds$',full.names=TRUE))
+protected_hash <- tools::md5sum(protected)
+objects <- list(); summaries <- list()
+```
+
+## 연구별 판정 및 phyloseq 생성
+
+02 taxonomy-filtered 입력에서 연구별 점수를 계산함. Mock과 0-read 시료는
+판정에서 제외하되 최종 객체에는 그대로 유지함. `score < 0.4`인 ASV만 제거하며
+score가 NA인 ASV는 유지함. 메타데이터·taxonomy·시료 순서는 변경하지 않음.
+
+```{r decontam}
+for (study in studies) {
+  p0 <- readRDS(inputs[study])
+  m <- data.frame(sample_data(p0),check.names=FALSE)
+  fit <- prune_samples(m$control_type %in% c('true','NC') & sample_sums(p0)>0,p0)
+  fit <- prune_taxa(taxa_sums(fit)>0,fit)
+  fm <- data.frame(sample_data(fit),check.names=FALSE)
+  x <- as(otu_table(fit),'matrix')
+  if(taxa_are_rows(fit)) x <- t(x)
+  scores <- decontam::isContaminant(x,method='prevalence',
+                                  neg=fm$control_type=='NC',threshold=threshold)
+  removed <- rownames(scores)[scores$contaminant]
+  clean <- prune_taxa(!taxa_names(p0) %in% removed,p0)
+  stopifnot(identical(sample_names(clean),sample_names(p0)),
+    identical(data.frame(sample_data(clean)),m),
+    identical(as(tax_table(clean),'matrix'),as(tax_table(p0),'matrix')[taxa_names(clean),,drop=FALSE]))
+  biological <- rownames(m)[m$control_type=='true']
+  nc <- rownames(m)[m$control_type=='NC']
+  summaries[[study]] <- data.frame(Study=study,Threshold=threshold,
+    Samples=nsamples(clean),Biological=sum(m$control_type=='true'),NC=sum(m$control_type=='NC'),
+    NC_used=sum(fm$control_type=='NC'),ASV_before=ntaxa(p0),ASV_removed=length(removed),ASV_after=ntaxa(clean),
+    Biological_reads_before=sum(sample_sums(p0)[biological]),
+    Biological_reads_after=sum(sample_sums(clean)[biological]),
+    Biological_retained_pct=100*sum(sample_sums(clean)[biological])/sum(sample_sums(p0)[biological]),
+    NC_reads_before=sum(sample_sums(p0)[nc]),NC_reads_after=sum(sample_sums(clean)[nc]))
+  scores$feature_id <- rownames(scores)
+  write.table(scores,file.path(out,'tables',paste0(study,'_ASV_scores.tsv')),
+              sep='\t',quote=FALSE,row.names=FALSE)
+  objects[[study]] <- clean
+}
+summary_table <- do.call(rbind,summaries)
+expected <- c(Schneider_2020=222L,Naik_2020=25L,McCarthy_2022=3L,Ring_2017=121L)
+stopifnot(all(summary_table$ASV_removed==unname(expected[summary_table$Study])))
+knitr::kable(summary_table[,c('Study','Threshold','Samples','Biological','NC','ASV_removed','ASV_after','Biological_retained_pct')],digits=2,row.names=FALSE)
+```
+
+## 최종 객체 저장
+
+기존 객체를 해시별로 백업한 뒤 `result/03_decontamination/phyloseq/`의
+4개 연구 객체를 갱신함. 이 공용 폴더만 downstream 입력으로 사용하며,
+날짜별 final 결과 폴더에는 phyloseq을 중복 저장하지 않음.
+
+Ring은 `07_RingData/phyloseq/`의 기존 0.4 후보 객체와 ASV count가 일치함을
+확인한 후 ASV·Genus·Species 최종 객체도 0.4로 맞춤.
+Hsu 객체와 04·05·06·08의 기존 분석 결과는 변경하지 않음.
+
+```{r save}
+ring_candidates <- setNames(file.path(ring_dir,paste0('phy_Ring_2017_candidate_t0.4_',
+                            c('ASV','Genus','Species'),'.rds')),c('ASV','Genus','Species'))
+ring_asv <- readRDS(ring_candidates['ASV'])
+ref <- objects[['Ring_2017']]
+stopifnot(setequal(taxa_names(ref),taxa_names(ring_asv)),
+  identical(as(otu_table(ref),'matrix'),as(otu_table(ring_asv),'matrix')))
+for(path in ring_candidates) {
+  q <- readRDS(path)
+  stopifnot(identical(sample_names(q),sample_names(ring_asv)),
+            isTRUE(all.equal(sample_sums(q),sample_sums(ring_asv))))
+}
+saved <- list()
+for(study in studies) {
+  name <- paste0('phy_',study,'_decontam.rds')
+  final <- file.path(canonical,name)
+  previous <- previous_manifest$Backup[match(final,previous_manifest$File)]
+  if (!file.exists(final) || !identical(readRDS(final),objects[[study]])) {
+    previous <- if (file.exists(final)) backup(final) else NA_character_
+    saveRDS(objects[[study]],final)
+  }
+  stopifnot(identical(readRDS(final),objects[[study]]))
+  saved[[study]] <- data.frame(Study=study,Rank='ASV',Threshold=threshold,
+    File=final,MD5=unname(tools::md5sum(final)),Backup=previous)
+}
+manifest_path <- file.path(project_root,'result/07_RingData/tables/final_phyloseq_manifest.tsv')
+inventory_path <- file.path(project_root,'result/07_RingData/tables/study_inventory.tsv')
+manifest <- read.delim(manifest_path,check.names=FALSE)
+inventory <- read.delim(inventory_path,check.names=FALSE)
+for(rank in names(ring_candidates)) {
+  final <- file.path(ring_dir,paste0('phy_Ring_2017_decontam_',rank,'.rds'))
+  previous <- previous_manifest$Backup[match(final,previous_manifest$File)]
+  source <- ring_candidates[rank]
+  if (!file.exists(final) || unname(tools::md5sum(source))!=unname(tools::md5sum(final))) {
+    previous <- if (file.exists(final)) backup(final) else NA_character_
+    stopifnot(file.copy(source,final,overwrite=TRUE))
+  }
+  stopifnot(unname(tools::md5sum(source))==unname(tools::md5sum(final)))
+  p <- readRDS(final)
+  ix <- manifest$study_id=='Ring_2017' & manifest$rank==rank
+  stopifnot(sum(ix)==1)
+  manifest$selected_threshold[ix] <- threshold
+  manifest$source_file[ix] <- basename(source)
+  manifest$md5[ix] <- unname(tools::md5sum(final))
+  manifest$samples[ix] <- nsamples(p)
+  manifest$features[ix] <- ntaxa(p)
+  manifest$reads[ix] <- sum(sample_sums(p))
+  manifest$decision[ix] <- 'user_confirmed_2026-12-02_threshold_0.4'
+  saved[[paste0('Ring07_',rank)]] <- data.frame(Study='Ring_2017',Rank=rank,
+    Threshold=threshold,File=final,MD5=unname(tools::md5sum(final)),Backup=previous)
+}
+# ASV_before/after and reads_before/after in the 07 inventory describe preprocessing;
+# retain those fields and update only the final cutoff.
+inventory$selected_threshold[inventory$study_id=='Ring_2017'] <- threshold
+if (!identical(manifest,read.delim(manifest_path,check.names=FALSE))) {
+  invisible(backup(manifest_path))
+  write.table(manifest,manifest_path,sep='\t',quote=FALSE,row.names=FALSE,na='NA')
+}
+if (!identical(inventory,read.delim(inventory_path,check.names=FALSE))) {
+  invisible(backup(inventory_path))
+  write.table(inventory,inventory_path,sep='\t',quote=FALSE,row.names=FALSE,na='NA')
+}
+saved <- do.call(rbind,saved)
+write.table(saved,file.path(out,'tables/final_phyloseq_manifest.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+write.table(summary_table,file.path(out,'tables/summary.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+knitr::kable(data.frame(Study=saved$Study,Rank=saved$Rank,Threshold=saved$Threshold,
+                      File=sub(paste0(project_root,'/'),'',saved$File,fixed=TRUE)),row.names=FALSE)
+```
+
+## 저장 검증
+
+```{r verify}
+for(study in studies) {
+  reloaded <- readRDS(file.path(canonical,paste0('phy_',study,'_decontam.rds')))
+  stopifnot(identical(reloaded,objects[[study]]))
+}
+stopifnot(identical(protected_hash,tools::md5sum(protected)))
+cat('4개 연구 0.4 적용 및 저장 후 재로딩 일치 확인.\n')
+cat('Ring 07의 ASV·Genus·Species read 합 일치 확인.\n')
+cat('원본 입력, 기존 03 스크립트, Hsu 객체 보존 확인.\n')
+```
+
+```{r session, echo=FALSE}
+sessionInfo()
+```

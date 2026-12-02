@@ -1,0 +1,3 @@
+freq	prev	p.freq	p.prev	p	contaminant	feature_id	Genus	Species	biological_reads	NC_reads	removed_04	removed_05
+0.0524407320014682	31	NA	0.410103322556455	0.410103322556455	FALSE	2c38d9d5742202da694d4721608fd637	Cutibacterium	Cutibacterium_acnes	202603	721	FALSE	TRUE
+0.00260527264462028	6	NA	0.427627296088322	0.427627296088322	FALSE	edad8f71b1bb61c90fecbf353adcc005	Porphyromonas_A	Porphyromonas_A_uenonis	7278	130	FALSE	TRUE

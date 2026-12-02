@@ -1,0 +1,4106 @@
+{
+  "date": "2026-12-02",
+  "thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  "studies": {
+    "Schneider_2020": {
+      "study": "Schneider_2020",
+      "inventory": [
+        {
+          "study": "Schneider_2020",
+          "input": "result/02_preprocessing/phyloseq/phy_Schneider_2020_filtered.rds",
+          "all_samples": 133,
+          "biological_total": 128,
+          "biological_used": 128,
+          "NC_total": 4,
+          "NC_used": 4,
+          "excluded_zero": 0,
+          "excluded_mock": 1,
+          "ASVs": 10887,
+          "display_genera": 15,
+          "selected_threshold": null
+        }
+      ],
+      "summary": [
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "ASV_removed": 145,
+          "ASV_retained": 10742,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 19270935,
+          "biological_retained_pct": 97.141158965331,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 237841,
+          "NC_retained_pct": 43.939500306674,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.372474970205
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "ASV_removed": 187,
+          "ASV_retained": 10700,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 18731439,
+          "biological_retained_pct": 94.421661094721,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 211528,
+          "NC_retained_pct": 39.078353273279,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 98.489205926394
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "ASV_removed": 207,
+          "ASV_retained": 10680,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 17216580,
+          "biological_retained_pct": 86.785541781929,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 131274,
+          "NC_retained_pct": 24.251974904488,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 89.038379896473
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "ASV_removed": 222,
+          "ASV_retained": 10665,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 16881724,
+          "biological_retained_pct": 85.097595663773,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 118960,
+          "NC_retained_pct": 21.977047508554,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 87.492189380214
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "ASV_removed": 237,
+          "ASV_retained": 10650,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 13789838,
+          "biological_retained_pct": 69.511979842398,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 107575,
+          "NC_retained_pct": 19.873746517591,
+          "biological_zero_after": 1,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 77.101974487935
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "ASV_removed": 1868,
+          "ASV_retained": 9019,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 10935911,
+          "biological_retained_pct": 55.125870586026,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 88091,
+          "NC_retained_pct": 16.274210592434,
+          "biological_zero_after": 1,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 55.913556405717
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "ASV_removed": 2159,
+          "ASV_retained": 8728,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 8044037,
+          "biological_retained_pct": 40.548477639513,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 80826,
+          "NC_retained_pct": 14.932051462057,
+          "biological_zero_after": 1,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 40.15019195624
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "ASV_removed": 2269,
+          "ASV_retained": 8618,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 5963492,
+          "biological_retained_pct": 30.06084159178,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 59076,
+          "NC_retained_pct": 10.913887513579,
+          "biological_zero_after": 1,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 26.124619505067
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "ASV_removed": 2325,
+          "ASV_retained": 8562,
+          "biological_reads_before": 19838074,
+          "biological_reads_after": 4278979,
+          "biological_retained_pct": 21.569528372563,
+          "NC_reads_before": 541292,
+          "NC_reads_after": 56473,
+          "NC_retained_pct": 10.433001041951,
+          "biological_zero_after": 1,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 19.538962994413
+        }
+      ],
+      "key_taxa": [
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 697665,
+          "biological_retained_pct": 99.99713337681,
+          "NC_before": 3986,
+          "NC_after": 3978,
+          "NC_retained_pct": 99.799297541395
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 5421671,
+          "biological_retained_pct": 100,
+          "NC_before": 3320,
+          "NC_after": 3320,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 2536435,
+          "biological_retained_pct": 99.676813278321,
+          "NC_before": 6661,
+          "NC_after": 6489,
+          "NC_retained_pct": 97.417805134364
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 1205388,
+          "biological_retained_pct": 100,
+          "NC_before": 11098,
+          "NC_after": 11098,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 746037,
+          "biological_retained_pct": 100,
+          "NC_before": 697,
+          "NC_after": 697,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 845824,
+          "biological_retained_pct": 99.079284606482,
+          "NC_before": 38111,
+          "NC_after": 36820,
+          "NC_retained_pct": 96.612526567133
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 896674,
+          "biological_retained_pct": 98.220973475077,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.1,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1311724,
+          "biological_retained_pct": 100,
+          "NC_before": 10588,
+          "NC_after": 10588,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 697665,
+          "biological_retained_pct": 99.99713337681,
+          "NC_before": 3986,
+          "NC_after": 3978,
+          "NC_retained_pct": 99.799297541395
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 5398323,
+          "biological_retained_pct": 99.569357860335,
+          "NC_before": 3320,
+          "NC_after": 3185,
+          "NC_retained_pct": 95.933734939759
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 2532648,
+          "biological_retained_pct": 99.527991766284,
+          "NC_before": 6661,
+          "NC_after": 6168,
+          "NC_retained_pct": 92.598708902567
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 1205388,
+          "biological_retained_pct": 100,
+          "NC_before": 11098,
+          "NC_after": 11098,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 698941,
+          "biological_retained_pct": 93.68717637329,
+          "NC_before": 697,
+          "NC_after": 693,
+          "NC_retained_pct": 99.426111908178
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 772921,
+          "biological_retained_pct": 90.539473622558,
+          "NC_before": 38111,
+          "NC_after": 33006,
+          "NC_retained_pct": 86.604917215502
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 896674,
+          "biological_retained_pct": 98.220973475077,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.2,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1308840,
+          "biological_retained_pct": 99.780136675093,
+          "NC_before": 10588,
+          "NC_after": 10178,
+          "NC_retained_pct": 96.127691726483
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 697665,
+          "biological_retained_pct": 99.99713337681,
+          "NC_before": 3986,
+          "NC_after": 3978,
+          "NC_retained_pct": 99.799297541395
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 5398323,
+          "biological_retained_pct": 99.569357860335,
+          "NC_before": 3320,
+          "NC_after": 3185,
+          "NC_retained_pct": 95.933734939759
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 1250657,
+          "biological_retained_pct": 49.148314174905,
+          "NC_before": 6661,
+          "NC_after": 4663,
+          "NC_retained_pct": 70.004503828254
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 1205388,
+          "biological_retained_pct": 100,
+          "NC_before": 11098,
+          "NC_after": 11098,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 698941,
+          "biological_retained_pct": 93.68717637329,
+          "NC_before": 697,
+          "NC_after": 693,
+          "NC_retained_pct": 99.426111908178
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 753228,
+          "biological_retained_pct": 88.232648146152,
+          "NC_before": 38111,
+          "NC_after": 32441,
+          "NC_retained_pct": 85.122405604681
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 896674,
+          "biological_retained_pct": 98.220973475077,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.3,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1308840,
+          "biological_retained_pct": 99.780136675093,
+          "NC_before": 10588,
+          "NC_after": 10178,
+          "NC_retained_pct": 96.127691726483
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 697665,
+          "biological_retained_pct": 99.99713337681,
+          "NC_before": 3986,
+          "NC_after": 3978,
+          "NC_retained_pct": 99.799297541395
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 5398323,
+          "biological_retained_pct": 99.569357860335,
+          "NC_before": 3320,
+          "NC_after": 3185,
+          "NC_retained_pct": 95.933734939759
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 1013810,
+          "biological_retained_pct": 39.840701642145,
+          "NC_before": 6661,
+          "NC_after": 1705,
+          "NC_retained_pct": 25.596757243657
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 1178825,
+          "biological_retained_pct": 97.796311229247,
+          "NC_before": 11098,
+          "NC_after": 10638,
+          "NC_retained_pct": 95.855109028654
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 698941,
+          "biological_retained_pct": 93.68717637329,
+          "NC_before": 697,
+          "NC_after": 693,
+          "NC_retained_pct": 99.426111908178
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 730301,
+          "biological_retained_pct": 85.546993969666,
+          "NC_before": 38111,
+          "NC_after": 25268,
+          "NC_retained_pct": 66.301067933143
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 896674,
+          "biological_retained_pct": 98.220973475077,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.4,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1308840,
+          "biological_retained_pct": 99.780136675093,
+          "NC_before": 10588,
+          "NC_after": 10178,
+          "NC_retained_pct": 96.127691726483
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 603379,
+          "biological_retained_pct": 86.483011674323,
+          "NC_before": 3986,
+          "NC_after": 3947,
+          "NC_retained_pct": 99.0215755143
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 2619132,
+          "biological_retained_pct": 48.308574976239,
+          "NC_before": 3320,
+          "NC_after": 1053,
+          "NC_retained_pct": 31.71686746988
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 1013810,
+          "biological_retained_pct": 39.840701642145,
+          "NC_before": 6661,
+          "NC_after": 1705,
+          "NC_retained_pct": 25.596757243657
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 1156553,
+          "biological_retained_pct": 95.948607419354,
+          "NC_before": 11098,
+          "NC_after": 10574,
+          "NC_retained_pct": 95.278428545684
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 698941,
+          "biological_retained_pct": 93.68717637329,
+          "NC_before": 697,
+          "NC_after": 693,
+          "NC_retained_pct": 99.426111908178
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 670951,
+          "biological_retained_pct": 78.594772773064,
+          "NC_before": 38111,
+          "NC_after": 17280,
+          "NC_retained_pct": 45.341240061924
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 896674,
+          "biological_retained_pct": 98.220973475077,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.5,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1280420,
+          "biological_retained_pct": 97.613522356837,
+          "NC_before": 10588,
+          "NC_after": 10042,
+          "NC_retained_pct": 94.843218738194
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 76148,
+          "biological_retained_pct": 10.914381131886,
+          "NC_before": 3986,
+          "NC_after": 404,
+          "NC_retained_pct": 10.135474159558
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 2314421,
+          "biological_retained_pct": 42.688333541449,
+          "NC_before": 3320,
+          "NC_after": 906,
+          "NC_retained_pct": 27.289156626506
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 736786,
+          "biological_retained_pct": 28.954213511516,
+          "NC_before": 6661,
+          "NC_after": 1288,
+          "NC_retained_pct": 19.336435970575
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 880422,
+          "biological_retained_pct": 73.040547939751,
+          "NC_before": 11098,
+          "NC_after": 10239,
+          "NC_retained_pct": 92.259866642638
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 634260,
+          "biological_retained_pct": 85.017231048862,
+          "NC_before": 697,
+          "NC_after": 693,
+          "NC_retained_pct": 99.426111908178
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 504552,
+          "biological_retained_pct": 59.102899902071,
+          "NC_before": 38111,
+          "NC_after": 17160,
+          "NC_retained_pct": 45.026370339272
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 879117,
+          "biological_retained_pct": 96.297793332347,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.6,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 1012410,
+          "biological_retained_pct": 77.181632721518,
+          "NC_before": 10588,
+          "NC_after": 3663,
+          "NC_retained_pct": 34.595768794862
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 64944,
+          "biological_retained_pct": 9.308498821101,
+          "NC_before": 3986,
+          "NC_after": 404,
+          "NC_retained_pct": 10.135474159558
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 1590825,
+          "biological_retained_pct": 29.341968555451,
+          "NC_before": 3320,
+          "NC_after": 325,
+          "NC_retained_pct": 9.789156626506
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 401614,
+          "biological_retained_pct": 15.782625491274,
+          "NC_before": 6661,
+          "NC_after": 756,
+          "NC_retained_pct": 11.34964720012
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 599277,
+          "biological_retained_pct": 49.716522812572,
+          "NC_before": 11098,
+          "NC_after": 5931,
+          "NC_retained_pct": 53.442061632727
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 502673,
+          "biological_retained_pct": 67.379097819545,
+          "NC_before": 697,
+          "NC_after": 324,
+          "NC_retained_pct": 46.48493543759
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 446396,
+          "biological_retained_pct": 52.290543104943,
+          "NC_before": 38111,
+          "NC_after": 17160,
+          "NC_retained_pct": 45.026370339272
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 858252,
+          "biological_retained_pct": 94.012257439083,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.7,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 815758,
+          "biological_retained_pct": 62.1897594311,
+          "NC_before": 10588,
+          "NC_after": 3644,
+          "NC_retained_pct": 34.416320362675
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 64944,
+          "biological_retained_pct": 9.308498821101,
+          "NC_before": 3986,
+          "NC_after": 404,
+          "NC_retained_pct": 10.135474159558
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 1500402,
+          "biological_retained_pct": 27.674161711399,
+          "NC_before": 3320,
+          "NC_after": 325,
+          "NC_retained_pct": 9.789156626506
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 340697,
+          "biological_retained_pct": 13.388709449871,
+          "NC_before": 6661,
+          "NC_after": 756,
+          "NC_retained_pct": 11.34964720012
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 246987,
+          "biological_retained_pct": 20.490248782964,
+          "NC_before": 11098,
+          "NC_after": 2308,
+          "NC_retained_pct": 20.796539917102
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 254801,
+          "biological_retained_pct": 34.153936064833,
+          "NC_before": 697,
+          "NC_after": 321,
+          "NC_retained_pct": 46.054519368723
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 171209,
+          "biological_retained_pct": 20.055313207229,
+          "NC_before": 38111,
+          "NC_after": 1377,
+          "NC_retained_pct": 3.613130067435
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 834621,
+          "biological_retained_pct": 91.423736054288,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.8,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 640700,
+          "biological_retained_pct": 48.844116597699,
+          "NC_before": 10588,
+          "NC_after": 3602,
+          "NC_retained_pct": 34.019644880997
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 697685,
+          "biological_after": 3800,
+          "biological_retained_pct": 0.5446584060142,
+          "NC_before": 3986,
+          "NC_after": 404,
+          "NC_retained_pct": 10.135474159558
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 5421671,
+          "biological_after": 1088589,
+          "biological_retained_pct": 20.078477650156,
+          "NC_before": 3320,
+          "NC_after": 242,
+          "NC_retained_pct": 7.289156626506
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 2544659,
+          "biological_after": 286228,
+          "biological_retained_pct": 11.248186888695,
+          "NC_before": 6661,
+          "NC_after": 756,
+          "NC_retained_pct": 11.34964720012
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 1205388,
+          "biological_after": 182679,
+          "biological_retained_pct": 15.155203137911,
+          "NC_before": 11098,
+          "NC_after": 2308,
+          "NC_retained_pct": 20.796539917102
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 746037,
+          "biological_after": 43389,
+          "biological_retained_pct": 5.815931381419,
+          "NC_before": 697,
+          "NC_after": 321,
+          "NC_retained_pct": 46.054519368723
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Prevotella",
+          "biological_before": 853684,
+          "biological_after": 11032,
+          "biological_retained_pct": 1.29228145309,
+          "NC_before": 38111,
+          "NC_after": 543,
+          "NC_retained_pct": 1.424785495001
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Finegoldia",
+          "biological_before": 912915,
+          "biological_after": 834621,
+          "biological_retained_pct": 91.423736054288,
+          "NC_before": 7939,
+          "NC_after": 6888,
+          "NC_retained_pct": 86.761556871142
+        },
+        {
+          "study": "Schneider_2020",
+          "threshold": 0.9,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 1311724,
+          "biological_after": 393078,
+          "biological_retained_pct": 29.966517346637,
+          "NC_before": 10588,
+          "NC_after": 3602,
+          "NC_retained_pct": 34.019644880997
+        }
+      ],
+      "genera": [
+        {
+          "Genus": "Staphylococcus",
+          "Hex": "#6A3D9A"
+        },
+        {
+          "Genus": "Corynebacterium",
+          "Hex": "#009E73"
+        },
+        {
+          "Genus": "Anaerococcus",
+          "Hex": "#0072B2"
+        },
+        {
+          "Genus": "Cutibacterium",
+          "Hex": "#E69F00"
+        },
+        {
+          "Genus": "Peptoniphilus_A",
+          "Hex": "#A65628"
+        },
+        {
+          "Genus": "Finegoldia",
+          "Hex": "#CC79A7"
+        },
+        {
+          "Genus": "Prevotella",
+          "Hex": "#BCBD22"
+        },
+        {
+          "Genus": "Porphyromonas_A",
+          "Hex": "#17BECF"
+        },
+        {
+          "Genus": "Uruburuella",
+          "Hex": "#E2979A"
+        },
+        {
+          "Genus": "Streptococcus",
+          "Hex": "#332288"
+        },
+        {
+          "Genus": "Sphingomonas_L_486704",
+          "Hex": "#E093C3"
+        },
+        {
+          "Genus": "Campylobacter_B",
+          "Hex": "#CFA373"
+        },
+        {
+          "Genus": "Agrobacterium",
+          "Hex": "#DB9D85"
+        },
+        {
+          "Genus": "Fenollaria",
+          "Hex": "#79BA7E"
+        },
+        {
+          "Genus": "Ezakiella",
+          "Hex": "#999933"
+        },
+        {
+          "Genus": "Other",
+          "Hex": "#D9D9D9"
+        }
+      ],
+      "frames": {
+        "raw": ["figures/Schneider_2020/raw_t0.1.png", "figures/Schneider_2020/raw_t0.2.png", "figures/Schneider_2020/raw_t0.3.png", "figures/Schneider_2020/raw_t0.4.png", "figures/Schneider_2020/raw_t0.5.png", "figures/Schneider_2020/raw_t0.6.png", "figures/Schneider_2020/raw_t0.7.png", "figures/Schneider_2020/raw_t0.8.png", "figures/Schneider_2020/raw_t0.9.png"],
+        "relative": ["figures/Schneider_2020/relative_t0.1.png", "figures/Schneider_2020/relative_t0.2.png", "figures/Schneider_2020/relative_t0.3.png", "figures/Schneider_2020/relative_t0.4.png", "figures/Schneider_2020/relative_t0.5.png", "figures/Schneider_2020/relative_t0.6.png", "figures/Schneider_2020/relative_t0.7.png", "figures/Schneider_2020/relative_t0.8.png", "figures/Schneider_2020/relative_t0.9.png"]
+      },
+      "gifs": {
+        "raw": "figures/Schneider_2020/Schneider_2020_raw_20261202.gif",
+        "relative": "figures/Schneider_2020/Schneider_2020_relative_20261202.gif"
+      }
+    },
+    "Naik_2020": {
+      "study": "Naik_2020",
+      "inventory": [
+        {
+          "study": "Naik_2020",
+          "input": "result/02_preprocessing/phyloseq/phy_Naik_2020_filtered.rds",
+          "all_samples": 83,
+          "biological_total": 68,
+          "biological_used": 68,
+          "NC_total": 15,
+          "NC_used": 12,
+          "excluded_zero": 3,
+          "excluded_mock": 0,
+          "ASVs": 2441,
+          "display_genera": 15,
+          "selected_threshold": null
+        }
+      ],
+      "summary": [
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "ASV_removed": 8,
+          "ASV_retained": 2433,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2412452,
+          "biological_retained_pct": 100,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 9757,
+          "NC_retained_pct": 77.209780802406,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "ASV_removed": 21,
+          "ASV_retained": 2420,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2408844,
+          "biological_retained_pct": 99.850442620205,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 8709,
+          "NC_retained_pct": 68.916673261059,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "ASV_removed": 23,
+          "ASV_retained": 2418,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2408505,
+          "biological_retained_pct": 99.836390527148,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 8638,
+          "NC_retained_pct": 68.354831051674,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "ASV_removed": 25,
+          "ASV_retained": 2416,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2407054,
+          "biological_retained_pct": 99.776244252735,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 8475,
+          "NC_retained_pct": 67.064967951254,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "ASV_removed": 27,
+          "ASV_retained": 2414,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2197173,
+          "biological_retained_pct": 91.076340586258,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 7624,
+          "NC_retained_pct": 60.330774709187,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.956733888795
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "ASV_removed": 30,
+          "ASV_retained": 2411,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 2174885,
+          "biological_retained_pct": 90.152467282251,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 7135,
+          "NC_retained_pct": 56.461185407929,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.925653144647
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "ASV_removed": 520,
+          "ASV_retained": 1921,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 1951019,
+          "biological_retained_pct": 80.872862962662,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 7135,
+          "NC_retained_pct": 56.461185407929,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 86.058103060032
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "ASV_removed": 651,
+          "ASV_retained": 1790,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 1776200,
+          "biological_retained_pct": 73.626335363356,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 6898,
+          "NC_retained_pct": 54.58574028646,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 80.052605009042
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "ASV_removed": 740,
+          "ASV_retained": 1701,
+          "biological_reads_before": 2412452,
+          "biological_reads_after": 1498149,
+          "biological_retained_pct": 62.100675992724,
+          "NC_reads_before": 12637,
+          "NC_reads_after": 6526,
+          "NC_retained_pct": 51.642003640104,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 67.444248098454
+        }
+      ],
+      "key_taxa": [
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 215790,
+          "biological_retained_pct": 100,
+          "NC_before": 920,
+          "NC_after": 920,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 453448,
+          "biological_retained_pct": 100,
+          "NC_before": 686,
+          "NC_after": 686,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1037245,
+          "biological_retained_pct": 100,
+          "NC_before": 492,
+          "NC_after": 492,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 108193,
+          "biological_retained_pct": 100,
+          "NC_before": 130,
+          "NC_after": 130,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 29741,
+          "biological_retained_pct": 100,
+          "NC_before": 38,
+          "NC_after": 38,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 72764,
+          "biological_retained_pct": 100,
+          "NC_before": 1586,
+          "NC_after": 1586,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.1,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160750,
+          "biological_retained_pct": 100,
+          "NC_before": 86,
+          "NC_after": 86,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 215652,
+          "biological_retained_pct": 99.936048936466,
+          "NC_before": 920,
+          "NC_after": 732,
+          "NC_retained_pct": 79.565217391304
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 453265,
+          "biological_retained_pct": 99.959642560999,
+          "NC_before": 686,
+          "NC_after": 638,
+          "NC_retained_pct": 93.002915451895
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1037245,
+          "biological_retained_pct": 100,
+          "NC_before": 492,
+          "NC_after": 492,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 108193,
+          "biological_retained_pct": 100,
+          "NC_before": 130,
+          "NC_after": 130,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 27677,
+          "biological_retained_pct": 93.060085403988,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 72726,
+          "biological_retained_pct": 99.947776372932,
+          "NC_before": 1586,
+          "NC_after": 1532,
+          "NC_retained_pct": 96.595208070618
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.2,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160750,
+          "biological_retained_pct": 100,
+          "NC_before": 86,
+          "NC_after": 86,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 215652,
+          "biological_retained_pct": 99.936048936466,
+          "NC_before": 920,
+          "NC_after": 732,
+          "NC_retained_pct": 79.565217391304
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 453029,
+          "biological_retained_pct": 99.90759690196,
+          "NC_before": 686,
+          "NC_after": 617,
+          "NC_retained_pct": 89.941690962099
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1037245,
+          "biological_retained_pct": 100,
+          "NC_before": 492,
+          "NC_after": 492,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 108193,
+          "biological_retained_pct": 100,
+          "NC_before": 130,
+          "NC_after": 130,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 27677,
+          "biological_retained_pct": 93.060085403988,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 72726,
+          "biological_retained_pct": 99.947776372932,
+          "NC_before": 1586,
+          "NC_after": 1532,
+          "NC_retained_pct": 96.595208070618
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.3,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160750,
+          "biological_retained_pct": 100,
+          "NC_before": 86,
+          "NC_after": 86,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 215652,
+          "biological_retained_pct": 99.936048936466,
+          "NC_before": 920,
+          "NC_after": 732,
+          "NC_retained_pct": 79.565217391304
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 451923,
+          "biological_retained_pct": 99.663688008327,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1037245,
+          "biological_retained_pct": 100,
+          "NC_before": 492,
+          "NC_after": 492,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 108193,
+          "biological_retained_pct": 100,
+          "NC_before": 130,
+          "NC_after": 130,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 27677,
+          "biological_retained_pct": 93.060085403988,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 72726,
+          "biological_retained_pct": 99.947776372932,
+          "NC_before": 1586,
+          "NC_after": 1532,
+          "NC_retained_pct": 96.595208070618
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.4,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160405,
+          "biological_retained_pct": 99.785381026439,
+          "NC_before": 86,
+          "NC_after": 34,
+          "NC_retained_pct": 39.53488372093
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 13049,
+          "biological_retained_pct": 6.047082811993,
+          "NC_before": 920,
+          "NC_after": 11,
+          "NC_retained_pct": 1.195652173913
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 451923,
+          "biological_retained_pct": 99.663688008327,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1037245,
+          "biological_retained_pct": 100,
+          "NC_before": 492,
+          "NC_after": 492,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 100915,
+          "biological_retained_pct": 93.273132272883,
+          "NC_before": 130,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 27677,
+          "biological_retained_pct": 93.060085403988,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 72726,
+          "biological_retained_pct": 99.947776372932,
+          "NC_before": 1586,
+          "NC_after": 1532,
+          "NC_retained_pct": 96.595208070618
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.5,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160405,
+          "biological_retained_pct": 99.785381026439,
+          "NC_before": 86,
+          "NC_after": 34,
+          "NC_retained_pct": 39.53488372093
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 13049,
+          "biological_retained_pct": 6.047082811993,
+          "NC_before": 920,
+          "NC_after": 11,
+          "NC_retained_pct": 1.195652173913
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 451923,
+          "biological_retained_pct": 99.663688008327,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 1019943,
+          "biological_retained_pct": 98.33192736528,
+          "NC_before": 492,
+          "NC_after": 471,
+          "NC_retained_pct": 95.731707317073
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 76185,
+          "biological_retained_pct": 100,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 100915,
+          "biological_retained_pct": 93.273132272883,
+          "NC_before": 130,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 27677,
+          "biological_retained_pct": 93.060085403988,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 68134,
+          "biological_retained_pct": 93.636963333517,
+          "NC_before": 1586,
+          "NC_after": 1098,
+          "NC_retained_pct": 69.230769230769
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.6,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 160011,
+          "biological_retained_pct": 99.540279937792,
+          "NC_before": 86,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 12732,
+          "biological_retained_pct": 5.900180731267,
+          "NC_before": 920,
+          "NC_after": 11,
+          "NC_retained_pct": 1.195652173913
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 433753,
+          "biological_retained_pct": 95.656613327217,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 966908,
+          "biological_retained_pct": 93.218863431494,
+          "NC_before": 492,
+          "NC_after": 471,
+          "NC_retained_pct": 95.731707317073
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 66392,
+          "biological_retained_pct": 87.145763601759,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 84830,
+          "biological_retained_pct": 78.406181545941,
+          "NC_before": 130,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 19117,
+          "biological_retained_pct": 64.278269056185,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 63149,
+          "biological_retained_pct": 86.786048045737,
+          "NC_before": 1586,
+          "NC_after": 1098,
+          "NC_retained_pct": 69.230769230769
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.7,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 120472,
+          "biological_retained_pct": 74.943701399689,
+          "NC_before": 86,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 12732,
+          "biological_retained_pct": 5.900180731267,
+          "NC_before": 920,
+          "NC_after": 11,
+          "NC_retained_pct": 1.195652173913
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 419240,
+          "biological_retained_pct": 92.456025828761,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 920875,
+          "biological_retained_pct": 88.780856981716,
+          "NC_before": 492,
+          "NC_after": 471,
+          "NC_retained_pct": 95.731707317073
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 54201,
+          "biological_retained_pct": 71.143925969679,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 73011,
+          "biological_retained_pct": 67.482184614531,
+          "NC_before": 130,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 11570,
+          "biological_retained_pct": 38.902525133654,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 53677,
+          "biological_retained_pct": 73.768621845968,
+          "NC_before": 1586,
+          "NC_after": 861,
+          "NC_retained_pct": 54.287515762926
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.8,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 109823,
+          "biological_retained_pct": 68.319129082426,
+          "NC_before": 86,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 215790,
+          "biological_after": 9708,
+          "biological_retained_pct": 4.498818295565,
+          "NC_before": 920,
+          "NC_after": 11,
+          "NC_retained_pct": 1.195652173913
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 453448,
+          "biological_after": 374989,
+          "biological_retained_pct": 82.69724422646,
+          "NC_before": 686,
+          "NC_after": 506,
+          "NC_retained_pct": 73.760932944606
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1037245,
+          "biological_after": 788002,
+          "biological_retained_pct": 75.970672309821,
+          "NC_before": 492,
+          "NC_after": 471,
+          "NC_retained_pct": 95.731707317073
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 76185,
+          "biological_after": 46717,
+          "biological_retained_pct": 61.320469908775,
+          "NC_before": 66,
+          "NC_after": 66,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 108193,
+          "biological_after": 46887,
+          "biological_retained_pct": 43.336445056519,
+          "NC_before": 130,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Prevotella",
+          "biological_before": 29741,
+          "biological_after": 5638,
+          "biological_retained_pct": 18.956995393564,
+          "NC_before": 38,
+          "NC_after": 13,
+          "NC_retained_pct": 34.210526315789
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Finegoldia",
+          "biological_before": 72764,
+          "biological_after": 37618,
+          "biological_retained_pct": 51.698642185696,
+          "NC_before": 1586,
+          "NC_after": 489,
+          "NC_retained_pct": 30.832282471627
+        },
+        {
+          "study": "Naik_2020",
+          "threshold": 0.9,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 160750,
+          "biological_after": 92236,
+          "biological_retained_pct": 57.378538102644,
+          "NC_before": 86,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        }
+      ],
+      "genera": [
+        {
+          "Genus": "Corynebacterium",
+          "Hex": "#009E73"
+        },
+        {
+          "Genus": "Staphylococcus",
+          "Hex": "#6A3D9A"
+        },
+        {
+          "Genus": "Cutibacterium",
+          "Hex": "#E69F00"
+        },
+        {
+          "Genus": "Anaerococcus",
+          "Hex": "#0072B2"
+        },
+        {
+          "Genus": "Finegoldia",
+          "Hex": "#CC79A7"
+        },
+        {
+          "Genus": "Porphyromonas_A",
+          "Hex": "#17BECF"
+        },
+        {
+          "Genus": "Peptoniphilus_A",
+          "Hex": "#A65628"
+        },
+        {
+          "Genus": "Pseudomonas_E_647464",
+          "Hex": "#D596D2"
+        },
+        {
+          "Genus": "Prevotella",
+          "Hex": "#BCBD22"
+        },
+        {
+          "Genus": "Bacteria_k",
+          "Hex": "#333333"
+        },
+        {
+          "Genus": "Fusobacterium_C",
+          "Hex": "#5CBD92"
+        },
+        {
+          "Genus": "Enterobacter_B_683926",
+          "Hex": "#93B66E"
+        },
+        {
+          "Genus": "Mycoplana_501292",
+          "Hex": "#6CB4D9"
+        },
+        {
+          "Genus": "Pseudomonas_B_650326",
+          "Hex": "#C49CDD"
+        },
+        {
+          "Genus": "Campylobacter_B",
+          "Hex": "#CFA373"
+        },
+        {
+          "Genus": "Other",
+          "Hex": "#D9D9D9"
+        }
+      ],
+      "frames": {
+        "raw": ["figures/Naik_2020/raw_t0.1.png", "figures/Naik_2020/raw_t0.2.png", "figures/Naik_2020/raw_t0.3.png", "figures/Naik_2020/raw_t0.4.png", "figures/Naik_2020/raw_t0.5.png", "figures/Naik_2020/raw_t0.6.png", "figures/Naik_2020/raw_t0.7.png", "figures/Naik_2020/raw_t0.8.png", "figures/Naik_2020/raw_t0.9.png"],
+        "relative": ["figures/Naik_2020/relative_t0.1.png", "figures/Naik_2020/relative_t0.2.png", "figures/Naik_2020/relative_t0.3.png", "figures/Naik_2020/relative_t0.4.png", "figures/Naik_2020/relative_t0.5.png", "figures/Naik_2020/relative_t0.6.png", "figures/Naik_2020/relative_t0.7.png", "figures/Naik_2020/relative_t0.8.png", "figures/Naik_2020/relative_t0.9.png"]
+      },
+      "gifs": {
+        "raw": "figures/Naik_2020/Naik_2020_raw_20261202.gif",
+        "relative": "figures/Naik_2020/Naik_2020_relative_20261202.gif"
+      }
+    },
+    "McCarthy_2022": {
+      "study": "McCarthy_2022",
+      "inventory": [
+        {
+          "study": "McCarthy_2022",
+          "input": "result/02_preprocessing/phyloseq/phy_McCarthy_2022_filtered.rds",
+          "all_samples": 131,
+          "biological_total": 130,
+          "biological_used": 130,
+          "NC_total": 1,
+          "NC_used": 1,
+          "excluded_zero": 0,
+          "excluded_mock": 0,
+          "ASVs": 4787,
+          "display_genera": 16,
+          "selected_threshold": null
+        }
+      ],
+      "summary": [
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "ASV_removed": 1,
+          "ASV_retained": 4786,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 4711449,
+          "biological_retained_pct": 99.979691902608,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 4705,
+          "NC_retained_pct": 85.685667455837,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "ASV_removed": 3,
+          "ASV_retained": 4784,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 4680044,
+          "biological_retained_pct": 99.313259511171,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 4161,
+          "NC_retained_pct": 75.778546712803,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.9938521336
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "ASV_removed": 3,
+          "ASV_retained": 4784,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 4680044,
+          "biological_retained_pct": 99.313259511171,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 4161,
+          "NC_retained_pct": 75.778546712803,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.9938521336
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "ASV_removed": 3,
+          "ASV_retained": 4784,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 4680044,
+          "biological_retained_pct": 99.313259511171,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 4161,
+          "NC_retained_pct": 75.778546712803,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 99.9938521336
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "ASV_removed": 5,
+          "ASV_retained": 4782,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 3586983,
+          "biological_retained_pct": 76.117868451912,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 3113,
+          "NC_retained_pct": 56.692769987252,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 84.521664474522
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "ASV_removed": 1271,
+          "ASV_retained": 3516,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 2241889,
+          "biological_retained_pct": 47.574190339287,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 3113,
+          "NC_retained_pct": 56.692769987252,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 46.867490563498
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "ASV_removed": 1312,
+          "ASV_retained": 3475,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 1417753,
+          "biological_retained_pct": 30.08554441192,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 3113,
+          "NC_retained_pct": 56.692769987252,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 27.440331991527
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "ASV_removed": 1324,
+          "ASV_retained": 3463,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 1025492,
+          "biological_retained_pct": 21.761537524568,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 3113,
+          "NC_retained_pct": 56.692769987252,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 17.49204660986
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "ASV_removed": 1327,
+          "ASV_retained": 3460,
+          "biological_reads_before": 4712406,
+          "biological_reads_after": 421436,
+          "biological_retained_pct": 8.943117379954,
+          "NC_reads_before": 5491,
+          "NC_reads_after": 3113,
+          "NC_retained_pct": 56.692769987252,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 5.291860258262
+        }
+      ],
+      "key_taxa": [
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 39784,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 1536861,
+          "biological_retained_pct": 100,
+          "NC_before": 762,
+          "NC_after": 762,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 1211587,
+          "biological_retained_pct": 100,
+          "NC_before": 286,
+          "NC_after": 286,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 188029,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 129680,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 99843,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 199951,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.1,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 318529,
+          "biological_retained_pct": 100,
+          "NC_before": 471,
+          "NC_after": 471,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 39784,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 1536861,
+          "biological_retained_pct": 100,
+          "NC_before": 762,
+          "NC_after": 762,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 1211587,
+          "biological_retained_pct": 100,
+          "NC_before": 286,
+          "NC_after": 286,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 188029,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 129680,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 99843,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 199951,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.2,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 294130,
+          "biological_retained_pct": 92.340100901331,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 39784,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 1536861,
+          "biological_retained_pct": 100,
+          "NC_before": 762,
+          "NC_after": 762,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 1211587,
+          "biological_retained_pct": 100,
+          "NC_before": 286,
+          "NC_after": 286,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 188029,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 129680,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 99843,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 199951,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.3,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 294130,
+          "biological_retained_pct": 92.340100901331,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 39784,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 1536861,
+          "biological_retained_pct": 100,
+          "NC_before": 762,
+          "NC_after": 762,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 1211587,
+          "biological_retained_pct": 100,
+          "NC_before": 286,
+          "NC_after": 286,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 188029,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 129680,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 99843,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 199951,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.4,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 294130,
+          "biological_retained_pct": 92.340100901331,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 39784,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 1068443,
+          "biological_retained_pct": 69.521121298543,
+          "NC_before": 762,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 586944,
+          "biological_retained_pct": 48.444230583524,
+          "NC_before": 286,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 188029,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 129680,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 99843,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 199951,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.5,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 294130,
+          "biological_retained_pct": 92.340100901331,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 35614,
+          "biological_retained_pct": 89.518399356525,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 896890,
+          "biological_retained_pct": 58.358563331362,
+          "NC_before": 762,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 372051,
+          "biological_retained_pct": 30.707741169227,
+          "NC_before": 286,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 155518,
+          "biological_retained_pct": 82.709582032559,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 20280,
+          "biological_retained_pct": 15.638494756323,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 18435,
+          "biological_retained_pct": 18.463988461885,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 191581,
+          "biological_retained_pct": 95.813974423734,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.6,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 191418,
+          "biological_retained_pct": 60.09437131313,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 285,
+          "biological_retained_pct": 0.7163683893022,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 588458,
+          "biological_retained_pct": 38.289604590135,
+          "NC_before": 762,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 193185,
+          "biological_retained_pct": 15.94478976747,
+          "NC_before": 286,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 80991,
+          "biological_retained_pct": 43.073674805482,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 4426,
+          "biological_retained_pct": 3.413016656385,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 14265,
+          "biological_retained_pct": 14.287431267089,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 191581,
+          "biological_retained_pct": 95.813974423734,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.7,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 123768,
+          "biological_retained_pct": 38.856116711508,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 285,
+          "biological_retained_pct": 0.7163683893022,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 536092,
+          "biological_retained_pct": 34.882269769355,
+          "NC_before": 762,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 125367,
+          "biological_retained_pct": 10.347337830465,
+          "NC_before": 286,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 46959,
+          "biological_retained_pct": 24.974339064719,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 4426,
+          "biological_retained_pct": 3.413016656385,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 14265,
+          "biological_retained_pct": 14.287431267089,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 191581,
+          "biological_retained_pct": 95.813974423734,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.8,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 13144,
+          "biological_retained_pct": 4.126468861548,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 39784,
+          "biological_after": 285,
+          "biological_retained_pct": 0.7163683893022,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 1536861,
+          "biological_after": 21792,
+          "biological_retained_pct": 1.417955169661,
+          "NC_before": 762,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 1211587,
+          "biological_after": 78084,
+          "biological_retained_pct": 6.444770371422,
+          "NC_before": 286,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 188029,
+          "biological_after": 4486,
+          "biological_retained_pct": 2.385802190088,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 129680,
+          "biological_after": 4426,
+          "biological_retained_pct": 3.413016656385,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Prevotella",
+          "biological_before": 99843,
+          "biological_after": 14265,
+          "biological_retained_pct": 14.287431267089,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Finegoldia",
+          "biological_before": 199951,
+          "biological_after": 191581,
+          "biological_retained_pct": 95.813974423734,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "McCarthy_2022",
+          "threshold": 0.9,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 318529,
+          "biological_after": 13144,
+          "biological_retained_pct": 4.126468861548,
+          "NC_before": 471,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        }
+      ],
+      "genera": [
+        {
+          "Genus": "Corynebacterium",
+          "Hex": "#009E73"
+        },
+        {
+          "Genus": "Staphylococcus",
+          "Hex": "#6A3D9A"
+        },
+        {
+          "Genus": "Anaerococcus",
+          "Hex": "#0072B2"
+        },
+        {
+          "Genus": "Finegoldia",
+          "Hex": "#CC79A7"
+        },
+        {
+          "Genus": "Peptoniphilus_A",
+          "Hex": "#A65628"
+        },
+        {
+          "Genus": "Porphyromonas_A",
+          "Hex": "#17BECF"
+        },
+        {
+          "Genus": "Prevotella",
+          "Hex": "#BCBD22"
+        },
+        {
+          "Genus": "Streptococcus",
+          "Hex": "#332288"
+        },
+        {
+          "Genus": "Acinetobacter",
+          "Hex": "#8C564B"
+        },
+        {
+          "Genus": "Lactobacillus",
+          "Hex": "#41BEA7"
+        },
+        {
+          "Genus": "Lawsonella",
+          "Hex": "#56B4E9"
+        },
+        {
+          "Genus": "Ezakiella",
+          "Hex": "#999933"
+        },
+        {
+          "Genus": "Proteus",
+          "Hex": "#ACA4E2"
+        },
+        {
+          "Genus": "Micrococcus",
+          "Hex": "#38BDBB"
+        },
+        {
+          "Genus": "Campylobacter_B",
+          "Hex": "#CFA373"
+        },
+        {
+          "Genus": "Cutibacterium",
+          "Hex": "#E69F00"
+        },
+        {
+          "Genus": "Other",
+          "Hex": "#D9D9D9"
+        }
+      ],
+      "frames": {
+        "raw": ["figures/McCarthy_2022/raw_t0.1.png", "figures/McCarthy_2022/raw_t0.2.png", "figures/McCarthy_2022/raw_t0.3.png", "figures/McCarthy_2022/raw_t0.4.png", "figures/McCarthy_2022/raw_t0.5.png", "figures/McCarthy_2022/raw_t0.6.png", "figures/McCarthy_2022/raw_t0.7.png", "figures/McCarthy_2022/raw_t0.8.png", "figures/McCarthy_2022/raw_t0.9.png"],
+        "relative": ["figures/McCarthy_2022/relative_t0.1.png", "figures/McCarthy_2022/relative_t0.2.png", "figures/McCarthy_2022/relative_t0.3.png", "figures/McCarthy_2022/relative_t0.4.png", "figures/McCarthy_2022/relative_t0.5.png", "figures/McCarthy_2022/relative_t0.6.png", "figures/McCarthy_2022/relative_t0.7.png", "figures/McCarthy_2022/relative_t0.8.png", "figures/McCarthy_2022/relative_t0.9.png"]
+      },
+      "gifs": {
+        "raw": "figures/McCarthy_2022/McCarthy_2022_raw_20261202.gif",
+        "relative": "figures/McCarthy_2022/McCarthy_2022_relative_20261202.gif"
+      }
+    },
+    "Ring_2017": {
+      "study": "Ring_2017",
+      "inventory": [
+        {
+          "study": "Ring_2017",
+          "input": "result/07_RingData/phyloseq/phy_Ring_2017_preprocessed_ASV.rds",
+          "all_samples": 92,
+          "biological_total": 83,
+          "biological_used": 83,
+          "NC_total": 9,
+          "NC_used": 9,
+          "excluded_zero": 0,
+          "excluded_mock": 0,
+          "ASVs": 3509,
+          "display_genera": 15,
+          "selected_threshold": null
+        }
+      ],
+      "summary": [
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "ASV_removed": 56,
+          "ASV_retained": 3453,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2615241,
+          "biological_retained_pct": 97.98370735432,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 280409,
+          "NC_retained_pct": 84.33733852655,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 98.316221765914
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "ASV_removed": 83,
+          "ASV_retained": 3426,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2500424,
+          "biological_retained_pct": 93.681925863704,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 228719,
+          "NC_retained_pct": 68.790772516053,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 95.429864253394
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "ASV_removed": 106,
+          "ASV_retained": 3403,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2433304,
+          "biological_retained_pct": 91.16718001901,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 195197,
+          "NC_retained_pct": 58.708513166007,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 93.407605192892
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "ASV_removed": 121,
+          "ASV_retained": 3388,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2382208,
+          "biological_retained_pct": 89.252796024963,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 179414,
+          "NC_retained_pct": 53.961532099192,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 92.387229411053
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "ASV_removed": 129,
+          "ASV_retained": 3380,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2301586,
+          "biological_retained_pct": 86.23217863088,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 143664,
+          "NC_retained_pct": 43.209167330857,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 91.574717017027
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "ASV_removed": 304,
+          "ASV_retained": 3205,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 2053827,
+          "biological_retained_pct": 76.949536858898,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 135196,
+          "NC_retained_pct": 40.66228551664,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 82.281286009142
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "ASV_removed": 434,
+          "ASV_retained": 3075,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 1702008,
+          "biological_retained_pct": 63.768139833657,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 81722,
+          "NC_retained_pct": 24.579153946795,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 69.079397672827
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "ASV_removed": 497,
+          "ASV_retained": 3012,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 1456729,
+          "biological_retained_pct": 54.578414773457,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 81654,
+          "NC_retained_pct": 24.558701896326,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 56.88281019384
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "ASV_removed": 526,
+          "ASV_retained": 2983,
+          "biological_reads_before": 2669057,
+          "biological_reads_after": 1106210,
+          "biological_retained_pct": 41.44572408907,
+          "NC_reads_before": 332485,
+          "NC_reads_after": 81654,
+          "NC_retained_pct": 24.558701896326,
+          "biological_zero_after": 0,
+          "NC_zero_after": 0,
+          "biological_sample_median_retained_pct": 44.561553688941
+        }
+      ],
+      "key_taxa": [
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 107335,
+          "biological_retained_pct": 100,
+          "NC_before": 15255,
+          "NC_after": 15255,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 391669,
+          "biological_retained_pct": 99.957635229114,
+          "NC_before": 606,
+          "NC_after": 285,
+          "NC_retained_pct": 47.029702970297
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 445687,
+          "biological_retained_pct": 100,
+          "NC_before": 995,
+          "NC_after": 995,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 185123,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 92554,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 30104,
+          "biological_retained_pct": 100,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.1,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 150231,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 107335,
+          "biological_retained_pct": 100,
+          "NC_before": 15255,
+          "NC_after": 15255,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 391274,
+          "biological_retained_pct": 99.856827491163,
+          "NC_before": 606,
+          "NC_after": 23,
+          "NC_retained_pct": 3.795379537954
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 445283,
+          "biological_retained_pct": 99.909353425162,
+          "NC_before": 995,
+          "NC_after": 867,
+          "NC_retained_pct": 87.13567839196
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 185123,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 92554,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 30104,
+          "biological_retained_pct": 100,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.2,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 150231,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 107335,
+          "biological_retained_pct": 100,
+          "NC_before": 15255,
+          "NC_after": 15255,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 391274,
+          "biological_retained_pct": 99.856827491163,
+          "NC_before": 606,
+          "NC_after": 23,
+          "NC_retained_pct": 3.795379537954
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 445283,
+          "biological_retained_pct": 99.909353425162,
+          "NC_before": 995,
+          "NC_after": 867,
+          "NC_retained_pct": 87.13567839196
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 185123,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 92554,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 30104,
+          "biological_retained_pct": 100,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.3,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 150231,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 98828,
+          "biological_retained_pct": 92.074346671636,
+          "NC_before": 15255,
+          "NC_after": 10928,
+          "NC_retained_pct": 71.635529334644
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 391274,
+          "biological_retained_pct": 99.856827491163,
+          "NC_before": 606,
+          "NC_after": 23,
+          "NC_retained_pct": 3.795379537954
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 445283,
+          "biological_retained_pct": 99.909353425162,
+          "NC_before": 995,
+          "NC_after": 867,
+          "NC_retained_pct": 87.13567839196
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 185123,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 92554,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 30104,
+          "biological_retained_pct": 100,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.4,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 150231,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 98828,
+          "biological_retained_pct": 92.074346671636,
+          "NC_before": 15255,
+          "NC_after": 10928,
+          "NC_retained_pct": 71.635529334644
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 391274,
+          "biological_retained_pct": 99.856827491163,
+          "NC_before": 606,
+          "NC_after": 23,
+          "NC_retained_pct": 3.795379537954
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 445283,
+          "biological_retained_pct": 99.909353425162,
+          "NC_before": 995,
+          "NC_after": 867,
+          "NC_retained_pct": 87.13567839196
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 185123,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 92554,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 30104,
+          "biological_retained_pct": 100,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.5,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 150231,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 98818,
+          "biological_retained_pct": 92.065030046117,
+          "NC_before": 15255,
+          "NC_after": 10928,
+          "NC_retained_pct": 71.635529334644
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 389000,
+          "biological_retained_pct": 99.276481171922,
+          "NC_before": 606,
+          "NC_after": 23,
+          "NC_retained_pct": 3.795379537954
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 350045,
+          "biological_retained_pct": 78.54054527056,
+          "NC_before": 995,
+          "NC_after": 690,
+          "NC_retained_pct": 69.346733668342
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 180756,
+          "biological_retained_pct": 97.641027857154,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 90783,
+          "biological_retained_pct": 98.086522462562,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 24271,
+          "biological_retained_pct": 80.623837363805,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.6,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 113290,
+          "biological_retained_pct": 75.410534443623,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 1711,
+          "biological_retained_pct": 1.59407462617,
+          "NC_before": 15255,
+          "NC_after": 312,
+          "NC_retained_pct": 2.04523107178
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 350976,
+          "biological_retained_pct": 89.572396544464,
+          "NC_before": 606,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 291324,
+          "biological_retained_pct": 65.365155366883,
+          "NC_before": 995,
+          "NC_after": 690,
+          "NC_retained_pct": 69.346733668342
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 174384,
+          "biological_retained_pct": 94.198992021521,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 72622,
+          "biological_retained_pct": 78.46446398859,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 21757,
+          "biological_retained_pct": 72.272787669413,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.7,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 102176,
+          "biological_retained_pct": 68.012593938668,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 1711,
+          "biological_retained_pct": 1.59407462617,
+          "NC_before": 15255,
+          "NC_after": 312,
+          "NC_retained_pct": 2.04523107178
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 349211,
+          "biological_retained_pct": 89.121951841974,
+          "NC_before": 606,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 238149,
+          "biological_retained_pct": 53.434136512844,
+          "NC_before": 995,
+          "NC_after": 690,
+          "NC_retained_pct": 69.346733668342
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 147750,
+          "biological_retained_pct": 79.81180080271,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 40414,
+          "biological_retained_pct": 43.665319705253,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 10187,
+          "biological_retained_pct": 33.839356896094,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.8,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 64947,
+          "biological_retained_pct": 43.231423607644,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Cutibacterium",
+          "biological_before": 107335,
+          "biological_after": 1711,
+          "biological_retained_pct": 1.59407462617,
+          "NC_before": 15255,
+          "NC_after": 312,
+          "NC_retained_pct": 2.04523107178
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Staphylococcus",
+          "biological_before": 391835,
+          "biological_after": 210265,
+          "biological_retained_pct": 53.661617772787,
+          "NC_before": 606,
+          "NC_after": 0,
+          "NC_retained_pct": 0
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Corynebacterium",
+          "biological_before": 445687,
+          "biological_after": 202969,
+          "biological_retained_pct": 45.540704575184,
+          "NC_before": 995,
+          "NC_after": 690,
+          "NC_retained_pct": 69.346733668342
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Peptoniphilus",
+          "biological_before": 185123,
+          "biological_after": 106800,
+          "biological_retained_pct": 57.691372762974,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Porphyromonas",
+          "biological_before": 92554,
+          "biological_after": 8583,
+          "biological_retained_pct": 9.273505196966,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Prevotella",
+          "biological_before": 30104,
+          "biological_after": 10187,
+          "biological_retained_pct": 33.839356896094,
+          "NC_before": 186,
+          "NC_after": 186,
+          "NC_retained_pct": 100
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Finegoldia",
+          "biological_before": 2929,
+          "biological_after": 2929,
+          "biological_retained_pct": 100,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        },
+        {
+          "study": "Ring_2017",
+          "threshold": 0.9,
+          "Genus_family": "Anaerococcus",
+          "biological_before": 150231,
+          "biological_after": 41982,
+          "biological_retained_pct": 27.944964754278,
+          "NC_before": 0,
+          "NC_after": 0,
+          "NC_retained_pct": null
+        }
+      ],
+      "genera": [
+        {
+          "Genus": "Bacteria_k",
+          "Hex": "#333333"
+        },
+        {
+          "Genus": "Corynebacterium",
+          "Hex": "#009E73"
+        },
+        {
+          "Genus": "Staphylococcus",
+          "Hex": "#6A3D9A"
+        },
+        {
+          "Genus": "Acinetobacter",
+          "Hex": "#8C564B"
+        },
+        {
+          "Genus": "Moraxella_A",
+          "Hex": "#4CB9CC"
+        },
+        {
+          "Genus": "Cutibacterium",
+          "Hex": "#E69F00"
+        },
+        {
+          "Genus": "Anaerococcus",
+          "Hex": "#0072B2"
+        },
+        {
+          "Genus": "Peptoniphilus_A",
+          "Hex": "#A65628"
+        },
+        {
+          "Genus": "Cloacibacterium",
+          "Hex": "#BFAA67"
+        },
+        {
+          "Genus": "Porphyromonas_A",
+          "Hex": "#17BECF"
+        },
+        {
+          "Genus": "Diaphorobacter_A_589305",
+          "Hex": "#ABB065"
+        },
+        {
+          "Genus": "Peptoniphilus_B_226159",
+          "Hex": "#8EACE0"
+        },
+        {
+          "Genus": "Ezakiella",
+          "Hex": "#999933"
+        },
+        {
+          "Genus": "Unassigned_k",
+          "Hex": "#E494AF"
+        },
+        {
+          "Genus": "Micrococcus",
+          "Hex": "#38BDBB"
+        },
+        {
+          "Genus": "Other",
+          "Hex": "#D9D9D9"
+        }
+      ],
+      "frames": {
+        "raw": ["figures/Ring_2017/raw_t0.1.png", "figures/Ring_2017/raw_t0.2.png", "figures/Ring_2017/raw_t0.3.png", "figures/Ring_2017/raw_t0.4.png", "figures/Ring_2017/raw_t0.5.png", "figures/Ring_2017/raw_t0.6.png", "figures/Ring_2017/raw_t0.7.png", "figures/Ring_2017/raw_t0.8.png", "figures/Ring_2017/raw_t0.9.png"],
+        "relative": ["figures/Ring_2017/relative_t0.1.png", "figures/Ring_2017/relative_t0.2.png", "figures/Ring_2017/relative_t0.3.png", "figures/Ring_2017/relative_t0.4.png", "figures/Ring_2017/relative_t0.5.png", "figures/Ring_2017/relative_t0.6.png", "figures/Ring_2017/relative_t0.7.png", "figures/Ring_2017/relative_t0.8.png", "figures/Ring_2017/relative_t0.9.png"]
+      },
+      "gifs": {
+        "raw": "figures/Ring_2017/Ring_2017_raw_20261202.gif",
+        "relative": "figures/Ring_2017/Ring_2017_relative_20261202.gif"
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+threshold	all_samples	biological_samples	nonzero_NC	removed_ASVs	retained_ASVs	biological_reads	NC_reads	Cuti_reads	Cuti_retained_pct
+0.5	83	68	12	27	2414	2197173	7624	13049	6.04708281199314
+0.4	83	68	12	25	2416	2407054	8475	215652	99.936048936466

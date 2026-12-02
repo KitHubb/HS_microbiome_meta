@@ -1,0 +1,5 @@
+study	input	all_samples	biological_total	biological_used	NC_total	NC_used	excluded_zero	excluded_mock	ASVs	display_genera	selected_threshold
+Schneider_2020	result/02_preprocessing/phyloseq/phy_Schneider_2020_filtered.rds	133	128	128	4	4	0	1	10887	15	NA
+Naik_2020	result/02_preprocessing/phyloseq/phy_Naik_2020_filtered.rds	83	68	68	15	12	3	0	2441	15	NA
+McCarthy_2022	result/02_preprocessing/phyloseq/phy_McCarthy_2022_filtered.rds	131	130	130	1	1	0	0	4787	16	NA
+Ring_2017	result/07_RingData/phyloseq/phy_Ring_2017_preprocessed_ASV.rds	92	83	83	9	9	0	0	3509	15	NA

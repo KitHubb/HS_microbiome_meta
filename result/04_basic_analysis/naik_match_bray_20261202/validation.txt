@@ -1,0 +1,1 @@
+Independent vegan::vegdist validation; all 4624 cross-source pairs; max error: 5.55111512312578e-16

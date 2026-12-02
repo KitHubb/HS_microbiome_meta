@@ -2,6 +2,31 @@
 
 화농성 한선염(Hidradenitis suppurativa, HS) 피부 16S rRNA amplicon 공개 데이터를 같은 기준으로 다시 처리하여 연구 간 재현되는 신호를 확인하는 메타분석이다. 모든 작업 전에 이 문서를 먼저 읽는다.
 
+
+### 2026-12-02 — 04 Alpha depth 두 버전 저장 및 Git 동기화
+
+- 사용자 승인: 2,000 reads 공통 버전과 연구별 depth 버전을 함께 보존. 현재 `analysis/04_basic_analysis_decom_054.Rmd` / `result/04_basic_analysis_decom_054/`는 공통2,000 버전이며, 새 `analysis/04_basic_analysis_decom_054_study_depth.Rmd` / 동일 이름 result 폴더는 연구별 버전임.
+- 연구별 승인값: Schneider swab30,000 / Naik5,000 / McCarthy8,000 / Hsu baseline30,000 / Schneider glue30,000 / Ring6,000 / Guenin-Macé2,000. Alpha에만 적용하며 beta·taxa 필터·값·색·계산 기준을 변경하지 않음. 서로 다른 depth의 alpha 절대값은 연구 간 직접 비교하지 않음.
+- 두 버전 모두 ns와 비유의 bracket 및 LMM/LM 값은 그림에서 생략, q<0.05 bracket·별표만 표시. 모든 결과는 별도 TSV 유지. Hsu17/10, Naik 대상자 평균paired와 부위 차이 설명, Lam 제외 및 swab/biopsy 층 구성 유지.
+- Hsu run–alias 대응표는 기존 저장소 밖 `02_Meta_papers/metadata_enriched/Hsu2022_PRJNA724864_sample_metadata.tsv`와 동일한 사본을 `data/metadata/`에 포함하여 Git checkout 내에서 읽도록 변경함. 원본 내용은 변경하지 않음.
+- 사용자가 기존에 쌓인 03·04·05·07·99 분석 변경도 모두 commit·push하도록 승인함. 캐시·자동 생성 임시 그림·교체 전 로컬 백업은 재현 분석 산출물과 구분함.
+- 검증 결과: 공통2,000 alpha448시료/181명, 연구별 alpha441시료/181명. Glue는60→53시료(HC14/HSL19/HSN20), 나머지 연구의 유지 시료 수 동일. Beta·taxa 관련23개 표 byte 단위 동일, 두 버전 각각 PNG/PDF41종·HTML 내장41그림 확인. 모든 전체 모형의 수렴 오류·특이적합 없음. `alpha_rarefaction_settings.tsv`와 시료 유지표·통계표를 각 폴더에 저장함.
+
+
+### 2026-12-02 — 04 포스터 Alpha 검정 및 Hsu baseline 확정
+
+- 최신 표시 수정: 포스터에서 ns 및 해당 비유의 bracket, 전체 LMM/LM q 문구를 제거함. q<0.05인 비교의 bracket·별표만 표시. 모든 검정의 p/q·표본수·검정 여부는 현재04 결과 폴더의 `poster_alpha_pairwise.tsv`, `poster_alpha_overall.tsv`에 별도 유지하며 계산 방법·값은 변경하지 않음. 아래 이전 ns/LMM 표시 기록보다 우선함.
+
+- 최신 사용자 승인: 전체 검정은 대상자 반복을 반영한 혼합모형 검토, Naik는 대상자 평균 paired 검정 및 부위 차이 범례 명시, Hsu는 baseline HSL17·HC10임. 이 결정이 이전 Hsu43시료 유지/시점 미확정 기록보다 현재054 분석에서 우선함.
+- 현재 `analysis/04_basic_analysis_decom_054.Rmd`의 alpha·beta·taxa 입력을 Hsu baseline27로 통일함. 공개 run–alias 대응표와 기존 timepoint 열의 일치, 17/10 및 고유27명을 검증. F./T. 후속16시료의 제외 내역을 저장하고 원본 phyloseq/metadata 및 05·06·08은 변경하지 않음. Hsu 음성대조군은 논문 시행 여부와 현재 공개 입력 부재를 구분함.
+- 포스터 전체 검정: 연구·채취법 층·지수별 대상자×군 평균에 `value ~ group + (1|subject)` LMM, Satterthwaite F 검정. Hsu baseline은 반복 대상자가 없어 `value ~ group` LM F 검정으로 명시. 부위 보정 모형이 아니며 부위 교락을 제거한 질환 효과로 해석하지 않음. 수렴·특이적합·잔차 진단 및 실제 모형 입력 저장.
+- 포스터 군 간 비교: HSL–HSN은 완전한 대상자 쌍의 평균 paired Wilcoxon, HC–HSL/HC–HSN은 대상자 평균 rank-sum. 짝 없는 대상자는 paired 비교에서만 제외. 프로젝트 규칙 exact=FALSE 유지. 최소3명/군 또는3쌍, McCarthy HSN2명 관련 검정 생략. Naik는 서로 다른 부위 평균의 대응 비교이며 추정 군 라벨과 부위 차이를 명시. Ring은 병변 인근 약5cm 비병변 채취 설계에 근거한 ID pairing이며 미상 개별 부위 임의 배정 금지.
+- BH family: 모든 채취 층·두 지수의 수행된 포스터 pairwise 검정을 함께 보정, 전체 모형14검정은 별도 보정. 기존 부위별 alpha_tests 표와 혼동하지 않음. p/q·표본수·완전한 쌍·제외 이유 저장. bracket 및 q 기반 */**/***/ns, 패널별 전체 LMM/LM q 표시. 기존 가로형 alpha+taxa 포스터와 색 유지.
+- 계산 검증: 현재054 beta·taxa453시료/182명, alpha448시료/181명, Hsu27시료/27명. baseline 제한 후 공통 taxa≥1%는14개에서11개+Other로 재선정되며 이름별 색 유지. 군 간34검정 p와 BH q 독립 재계산 일치, 전체14모형 수렴 오류·특이적합 없음. Shannon 잔차 정규성 Hsu/Schneider glue/Ring에서 p<0.05이며 소수 반복 대상자 모형은 탐색적으로 기록함. 입력MD5 불변·조성합100% 검증.
+- 최종 시각 검증: 포스터8.2×4.2인치 PNG2460×1260/PDF, 군별 행 정렬 유지, q 문구·bracket 잘림 및 점 겹침 없음. PNG/PDF41종과 HTML 내장41그림을 확인함.
+
+
+
 ## 0. 지침 우선순위
 
 1. 이 문서의 **프로젝트 규칙**(아래 1–9절과 기록)
@@ -85,6 +110,10 @@
 
 ## 5. 처리 기준 (기존 설정, 변경 시 사용자 확인)
 
+**2026-12-02 후속 사용자 결정:** 이번에 생성한 `_decom_0.4` downstream 스크립트·결과(04, Ring 추가 그림, 05 두 비교, 06, 08, 99 육안 비교)는 사용자 요청으로 삭제함. 기존 분석 파일과 03에서 확정한 decontam 0.4 phyloseq 및 07 Ring phyloseq은 보존함. 삭제한 결과를 최종 분석으로 인용하거나 후속 실행의 근거로 사용하지 않음.
+
+Alpha 4,000 reads는 앞서 요청한 설정으로 기록하되, 삭제한 분석 결과가 최종 채택된 것은 아님. Naik 매칭은 사용자 육안 검토 전까지 미확정임. 기존 후보를 임의로 확정하거나, 이를 근거로 06·08을 다시 실행하지 않음. 추가 분석은 후속 사용자 지시에 따름.
+
 이전 분석(`result/old/four_study_combined`)의 설정이다. 재분석의 출발점으로 쓰되, 바꿀 때는 이유를 적고 사용자 확인을 받는다.
 
 | 단계 | 기존 설정 | 확인 필요 사항 |
@@ -111,6 +140,41 @@
 - 핵심 혐기균이 NC에서 검출되는지, 제거 후에도 HS 방향이 유지되는지를 별도로 확인한다.
 
 ## 7. 분석과 그림 계획
+
+### 2026-12-02 현재 04 재작성 결정
+
+- 포스터 Alpha·Taxa 합본 추가: `poster_alpha_taxa_swab_biopsy` 8.2×4.2인치, 기존 포스터 가로형 배치를 사용함. 왼쪽 Observed ASV·Shannon, 오른쪽 taxa, 연구·군 행 공유 및 오른쪽 genus 범례. Alpha는 현재2,000 reads 값의 대상자×군 평균, n<3인 군은 violin 제외. 각 패널의 실제 y축 군 순서 일치를 검증하여 소수군에서 geom layer 순서에 따른 행 뒤바뀜 방지. 기존 alpha·beta·taxa 값과 단독 그림 보존.
+
+- 포스터 taxa 후속 추가: 현재 054의 공통 군 평균 그림 아래에 `poster_taxa_swab_biopsy_group_means`를 추가함. 상단 Swab 4연구, 하단 Schneider glue·Ring·Guenin-Macé 3채취 층, 기존 by-site 포스터와 같은 연구 세로 배열·군별 가로 누적 막대임. 연구 안 위에서 HSL·HSN·HC 순서이며 왼쪽 연구명·Swab/Biopsy 구분과 오른쪽 범례 사용. 부위를 합쳐 대상자×군 평균 후 대상자 동일 가중, 공통14개 genus+Other와 기존 색 유지. 없는 군은 생성하지 않음. 3.9×4.2인치 PNG/PDF, 표시값 TSV, Rmd에서 직접 출력. 직전 12×6.5인치 세로 막대 버전은 사용자의 형식 정정에 따라 교체함. Hsu는 이번 요청에서 baseline만으로 바꾸지 않고 기존43시료를 유지함. 재현 렌더는 UTF-8 문자 인코딩과 `LC_COLLATE=C`를 함께 사용함.
+
+- 최신 사용자 결정(Naik 재포함·biopsy 포스터 전후): Naik 조성 검토 후 기존 추정 군 사용 승인. 99 decontam 0.4 후보표는 기존 후보와 라벨 변경 0개이며 HC20/HSL27/HSN21을 현재 054 alpha·beta·taxa의 군별 그림·검정에 적용함. label_source에 figure_inferred_user_accepted_20261202를 기록하고 원본 group·phyloseq은 보존. 임상 원자료로 확인된 라벨로 격상하지 않음. 이전 Naik 보류 기록을 대체함. Swab 통합은 Schneider·Naik·McCarthy·Hsu 4연구.
+- Biopsy도 swab과 같은 위 보정 전/아래 연구 보정 후, 왼쪽 연구/오른쪽 군의 2×2 포스터로 변경. 각 4.9×3.5인치, 합본4.9×7.4인치. 군을 보존한 대상자 가중 선형모형의 연구 항만 제거. 위·아래 HC 대 HSL 대상자 평균 CLR 거리 통계 표시, 연구 자유/군 연구 내 permutation9999회. Biopsy는 공통 부위 부족으로 모든 부위를 포함한 탐색적 연관성으로 표기하며 부위·채취법 교락을 해소한 질환 효과로 해석하지 않음. 보정 후 p는 추정 보정량 고정 참고값. 부위 shape판과 원형 포스터판 제공. 이전 biopsy 보정 전만 표시 기록을 대체함.
+- 최종 렌더 검증: Naik68시료(HC20/HSL27/HSN21)가 alpha·beta·taxa 군별 출력에 포함되고 Pending 없음. Alpha 수치·공통14개 genus·기존 색·입력 phyloseq 해시 불변. Biopsy 전후166점/91명, HSL대HC 검정88명. 4.9×3.5인치 PNG1470×1050 확인, 총39개 PNG/PDF 및 HTML 내장 그림 검증. 변경은 현재054만 적용하며 05·06·08과 별도with_glue 보고서 보존.
+
+- 최신 후속 요청(biopsy 통합 PCoA): 현재 054에 Schneider glue·Ring·Guenin-Macé 166시료/91명을 genus union·미검출 0·count+0.5 CLR로 통합한 보정 전 PCoA 추가. 점은 대상자×부위×군 평균. 연구 색/HC·HSN·HSL 색의 두 패널과 부위 shape 사용. 기존 swab 보정 전후 그림 위/biopsy 보정 전 통합 그림 아래 합본도 추가. 연구·채취법·부위 차이가 겹치는 탐색 시각화이며 biopsy 연구 보정 및 통합 질환 검정은 하지 않음. 두 자료의 좌표계는 별도. 이전의 biopsy를 연구별 그림에만 표시한다는 054 기록을 대체함. Alpha·taxa 및 swab 통합 결과 유지.
+- 통합 biopsy 렌더 검증: 1,191 genera, 166시료/91명/166점, 축 설명력 13.324%·8.079%. 입력 read 합·phyloseq MD5 일치, 기존 alpha·taxa·swab beta 표 해시 불변, HTML 내장 그림 36개 및 추가 2개 PNG/PDF 시각 검토 완료.
+
+- 최신 후속 사용자 결정(Schneider glue 추가): 현재 `04_basic_analysis_decom_054`에 Schneider glue를 biopsy 계열의 별도 채취법 층으로 추가함. 표기는 `Schneider 2020 (glue biopsy)`, 원래 sampling_method=glue와 subject_uid 유지. source_study_id=Schneider_2020, 표시용 study_id=Schneider_2020_Glue로 분리하되 신규 연구·대상자로 중복 집계하지 않음. 공용 Schneider decontam 0.4 phyloseq에서 true/glue/reads≥1,000 선택, alpha 2,000 적용. Alpha·taxa 및 독립 연구별 beta에 포함하며 swab 통합 beta와 14개 공통 taxa 선정 모집단에는 합치지 않음. Lam 제외·Guenin-Macé 포함·Naik 군별 분석 보류 유지. 기존 별도 with_glue 보고서는 보존함.
+- Glue 추가 렌더 검증 완료: glue beta·taxa 63시료/21명, alpha 60시료(HC18/HSN21/HSL21). 전체 469시료/184고유 대상자, alpha 464시료, 원 연구 6개/채취법별 표시 층 7개. Swab 통합 beta 좌표·통계, 공통 14개 taxa, 기존 색, 입력 phyloseq 해시 불변 확인. 조성 합 100%, PNG/PDF 34종 및 HTML 내장 그림 34개 확인.
+
+- 최신 사용자 결정(Guenin-Macé 추가/Lam 제외): `04_basic_analysis_decom_054`의 alpha·beta·taxa에서 Lam을 완전히 제외하고 Guenin-Macé 2020을 biopsy 탐색 연구로 추가함. Alpha는 모든 연구 2,000 reads로 변경함. Beta·taxa는 기존 true 시료 및 reads≥1,000 기준 유지함. Guenin-Macé는 NC가 없어 공용 02 filtered phyloseq 사용(24개 중 beta·taxa 20개, alpha 18개: HC 8/HSL 4/HSN 6). Guenin-Macé의 BioSample tissue 부위 값을 보존하며 본문 HC armpit 설명과의 불일치, 플랫폼 및 HC 수 불일치를 보고서에 명시함. 부위가 겹치지 않는 HC–HS 비교를 부위 보정 질환 효과로 해석하지 않음.
+- 이 054 버전의 swab 통합 beta는 Schneider·McCarthy·Hsu 3연구이며, Naik를 포함한 보정 전 연구별 분포는 4 swab 연구임. Ring과 Guenin-Macé는 연구별 그림에만 추가함. 공통 taxa는 Lam을 제외한 4 swab 연구 대상자 동일 가중 평균≥1%로 재계산하며 기존 15개를 강제로 유지하지 않음. Naik 군별 분석 보류, 색·nested facet·그림 크기 유지. 05·06·08 및 별도 with_glue 버전은 이번 수정 대상 아님. 아래 이전 4,000 reads/Lam 포함 기록보다 이 결정이 우선함.
+- 이번 재계산 검증: beta·taxa 406시료/184명, alpha 2,000에 404시료 유지. 공통 표시 목록은 swab 114명의 대상자 동일 가중 평균 기준 14개+Other임. Lam은 입력·표·그림에서 제외, Guenin-Macé alpha는 HC 8/HSL 4/HSN 6임. Naik 군 미확정 유지, 조성 합 100%, 입력 phyloseq MD5 불변 확인. 통합 taxa 그림의 좁은 facet에서 부위명이 잘리지 않도록 부위 strip 글자만 세로 배치함. 현재 결과 폴더의 이전 Lam 전용 그림 및 이름이 바뀐 공통 그림만 정리하며 이전 보고서는 보존함.
+
+- Glue 추가 후 beta 후속 요청: 하단 Ring/Glue 개별 ordination 대신 두 연구 146시료/75명의 **통합 보정 전 beta**로 교체함. 전체 genus union·0 채움·count+0.5 CLR·대상자×부위×군 평균, 연구 보정 없음. 왼쪽 연구 색/오른쪽 HC·HSN·HSL 색으로 같은 좌표 표시. Swab 통합 beta는 기존 species 보조 시각화 그대로이며 두 자료의 좌표계는 별도임. 채취법과 연구가 겹친다는 설명 유지. `F_beta_Ring_and_Glue` 및 `F_beta_swab_above_Ring_Glue_site_shapes` PNG/PDF/native PPTX 갱신. Alpha·taxa 구성 유지. 아래 이전 기록의 “각각 독립 ASV CLR beta”는 개별 연구 추가 그림에만 해당하며 합본 하단에는 더 이상 적용하지 않음.
+
+- 후속 Glue 추가(사용자 확인): `analysis/04_basic_analysis_with_glue_20261202.Rmd`와 동일 이름 결과 폴더에 분리 저장함. 기존 054 및 포스터 원본 보존. Schneider Glue와 Ring punch biopsy를 alpha·beta 하단에 나란히 배치하고 taxa에도 Glue를 별도 표시함. Glue는 공용 03 decontam 0.4, reads≥1,000의 63시료/21명, alpha는 기존 4,000 기준의 59시료. Swab과 동일 대상자이므로 6연구/181고유 대상자 유지(총465시료). `source_study_id`는 원래 연구, `study_id`는 표시용 채취법 층을 구분함. Glue와 Ring은 swab 통합 beta·15개 genus 선정에서 제외. 각각 독립 ASV CLR beta이며 좌표계의 직접 비교 금지. 기존 alpha 값 동일, swab beta 좌표·통계 및 15개 목록 수치 일치(1e-10). PNG/PDF/native PPTX 36종, 주요 3종 PowerPoint 렌더 확인. 05·06·08 미변경.
+
+- Facet 표시 후속 수정: 사용자가 facet 영역 식별을 요청하여 alpha·taxa를 모두 `ggh4x::facet_nested()`로 통일함. 연구·부위·군 strip에 단계별 회색/흰 배경과 회색 테두리, 패널 테두리 및 1.5mm 가로 간격을 표시함. 이 파일에서는 이전 strip 배경 없음 규칙보다 우선함. 데이터 색·계산값·연구 포함 기준·그림 크기·막대 간격·x축 이름은 유지.
+- 후속 사용자 정정: Ring 2017을 누락하지 말 것. 공용 03 decontam 0.4의 Ring biopsy 83시료/54명을 alpha·공통 taxa·연구 자체 1% taxa·연구별 beta에 포함하며 `(biopsy)` 표시. Swab 통합 beta와 확정한 swab 127명 기반 공통 15개 선정은 유지. Ring HC는 Axilla, HS의 `axilla_or_groin`은 부위 구별 불가로 유지하고 임의 배정하지 않음. Alpha 4,000 적용 가능(최소 7,023 reads).
+- Ring 추가 렌더 검증 완료: 총 402시료/181명, 그림 PNG/PDF 및 HTML 내장 그림 30개. Ring 자체 평균 ≥1% 항목 11개 + Other. 기존 swab beta 통계 파일과 byte 단위 동일, 6개 입력 MD5 불변, 시료 및 군별 조성 합 100% 확인.
+- `analysis/04_basic_analysis_decom_054.Rmd`와 동일 이름의 result 폴더 사용. `054`는 파일명이며 decontam threshold는 0.4임. 기존 by_site_20261130 원본 보존.
+- 기존 5개 swab 연구 유지. 공통 taxa 표시 목록은 전체 127명에 동일 가중치를 부여한 평균 상대조성 ≥1%의 15개 + Other로 확정. 연구별 교집합 기준은 폐기. 개별 연구 추가 그림은 각 연구의 대상자 동일 가중 평균 ≥1% 목록 사용.
+- Alpha는 4,000 reads, 세로 violin/boxplot. Taxa는 ggplot 세로 누적 막대, 막대 사이 간격 유지, SampleID·군의 모든 x축 눈금과 이름 표시. 연구·부위·군 facet 한 줄, 시료 그림 가로 20인치, 군 평균 가로 12인치.
+- 색은 2026-11-30 확정 Nanopore 팔레트와 기존 04 by-site 정의 유지: HC #007CAA, HSN #F1B3D4, HSL #E6007D. 기존 연구·genus의 이름별 색 유지, 새 표시 taxa만 색 추가.
+- Naik 매칭 확정 전 군별 그림·군 비교 보류(사용자 확인). 전체 taxa 선정 및 군을 나누지 않는 Naik 시료별 조성에는 포함. Naik 후보표 자동 적용 금지. 군 보존 study 보정 beta는 군이 정해진 나머지 4개 연구로 계산하며, 5개 연구의 보정 전 연구 분포는 별도 표시.
+- Beta는 참고본의 2×2 배치, 왼쪽 제목 있는 범례, 위·아래 통계표 및 50% 흰 배경 유지. 부위 shape 유무 두 판의 크기 동일. 05·06·08은 이번 작업 범위 밖임.
+- 군 평균은 최초 요청의 부위 구분을 유지해 연구·부위별 패널에 군 막대를 배치함. `mean_by_site=TRUE`로 명시. 2026-12-02 Rmd 렌더 완료: 26개 그림 PNG/PDF 및 HTML 내장 그림 확인, 319시료/127명 유지, alpha 4,000 미달 0. 시료·군 평균 조성 합 100%, 5개 입력 MD5 불변 검증. 전체 20인치 그림은 모든 SampleID를 표시하되 글자가 작으므로 연구별 20인치 그림을 함께 제공함.
 
 | 그림 | 내용 | 참고 |
 |:--|:--|:--|
@@ -623,3 +687,39 @@
 - 사용자 요청으로 얇은 회색 ROC를 기존 연구 색으로 변경했다: Schneider #007CAA 긴 파선(82), Naik #9FD6E5 점선(13), McCarthy #494999 일점쇄선(4313). Pooled는 #007CAA 굵은 실선을 유지한다. 단독 선 두께 0.65mm(Naik 0.8mm), pooled 0.85mm로 조정하고 범례 선 견본 폭을 14mm로 늘렸다.
 - `render_08_external_validation.R --plots`를 추가해 저장된 TSV만 읽어 그림/HTML을 갱신한다. 모델 적합·예측·bootstrap 함수는 호출하지 않는다. 개별 ROC 및 합본 PNG/PDF/native PPTX와 배포 HTML을 갱신했다.
 - performance.tsv와 subject_predictions.tsv SHA256이 변경 전과 동일함을 확인했고 합본을 실제 PowerPoint로 렌더링해 선 구분·범례를 확인했다. 앞서 작성한 Figure 4 영문 legend의 'single-study models in grey'는 연구별 색/선 종류 표시 설명으로 대체해야 한다.
+
+### 2026-12-01 — Ring alpha·taxa 포스터 그림 추가
+
+- 사용자 요청: v4 포스터 크기·색을 참고해 Ring을 alpha·taxa에 추가하고 편집형 그림을 별도로 출력한다. 원본 포스터 직접 편집 금지. 원본은 읽기만 했으며 beta·05/06/08은 변경하지 않았다.
+- Ring 입력은 사용자 선택에 따라 07 decontam prevalence 0.5 ASV 최종 객체다. Alpha depth 6,000 reads, seed 42, 비복원 rarefaction을 승인했다. NC 9개 제외, biopsy 83시료/54명(HC 24, HSN 29, HSL 30시료)을 모두 유지한다. 대상자×군 안에서 alpha 및 상대조성을 평균한다.
+- 기존 5개 swab 연구는 04 저장값(오염 제거 전 입력)을 재사용했다. Ring만 오염 제거 후이고 연구별 depth도 다르다는 점을 README/inclusion_depth.tsv에 기록한다. 추가 genus prevalence 필터 없이 기존 12개 표시 항목+Other와 전체 genus 분모를 유지한다.
+- 코드: analysis/Rscript/04_alpha_taxa_ring_poster_20261201.R. 기존 04 alpha plot/composition-data 코드를 재사용하며 v4의 Pretendard, Nanopore 팔레트, 교대 회색 행 배경을 따른다. HC/HSN/HSL의 세로 위치를 alpha·taxa에서 맞추고 마지막 Ring 행은 (biopsy)와 점선으로 구분한다.
+- 결과: result/04_basic_analysis/with_ring_poster_20261201/에 합본 420×180 mm, alpha 160×180 mm, taxa 260×180 mm PPTX/PNG/PDF, 값 XLSX/TSV와 설명을 저장했다.
+- 검증: 기존 alpha 값 동일, 기존 5연구 genus 평균 독립 계산 최대 차이 1.11e-16, 조성 합 1, depth 미달 0. PPT native shape 합본 494/alpha 222/taxa 273개, 그림·bitmap 0개, Pretendard 글꼴. 세 파일을 실제 PowerPoint에서 렌더링해 잘림·겹침 없이 확인했다.
+
+### 2026-12-01 — Taxa 상단 Pooled swab 추가
+
+- 사용자 요청으로 연구별 taxa 위에 Pooled swab의 HC·HSN·HSL 막대 3개를 추가했다. Schneider·Naik·Lam·McCarthy·Hsu의 기존 swab만 포함하며 Ring biopsy는 통합에서 제외한다. 원본 포스터는 수정하지 않았다.
+- 동일 대상자×군 안에서 먼저 평균하고 모든 swab 대상자에 동일 가중치를 주는 기술 통합이다. 기존 연구×군 평균에 해당 연구×군 대상자 수를 곱해 합친 후 전체 군 대상자 수로 나누며 미검출 genus의 구조적 0도 분모에 포함한다. 연구를 같은 가중치로 평균한 값이나 study 보정 추정값이 아니다.
+- 319시료/127고유 대상자, 군별 HC 51명(112시료), HSN 27명(46시료, 4연구), HSL 76명(161시료). HSL·HSN 사이에 같은 대상자가 중복되므로 군별 N을 합산하지 않는다. 기존 오염 제거 전 swab 입력·Naik 추정 라벨·색상·개별 연구값은 유지한다.
+- 코드 analysis/Rscript/04_taxa_pooled_swab_poster_20261201.R은 저장된 표와 기존 plotting/export 정의만 재사용한다. Rarefaction·오염 제거·모델 학습은 재실행하지 않고 pooled alpha도 만들지 않는다.
+- 결과 result/04_basic_analysis/pooled_swab_poster_20261201/: 합본 420×220 mm, taxa 260×220 mm, pooled 단독 145×48 mm의 PPTX/PNG/PDF와 XLSX/TSV. PPT native shape 540/318/46개, bitmap 0. 실제 PowerPoint 렌더 확인. 원본 sample-level 조성으로 독립 계산한 pooled 평균 최대 차이 8.33e-17, 군별 합 1 확인.
+
+
+### 2026-12-01 — 05 one-stage에서 Lam 제외 및 Figure 2 별표 정정
+
+- 사용자 지시로 05 one-stage까지 Schneider·Naik·McCarthy 3개 연구로 통일했다. 기존 Figure 2는 점/마름모/heatmap은 3연구였지만 별표/유의성 색은 Lam 포함 4연구 one-stage에서 가져온 불일치가 있었다.
+- Lam 제외 사유는 Sphingomonas 우세 및 피부 상재균 부족에 따른 오염 의심이다. Hsu는 치료 전후 시료를 구분할 메타데이터 부족으로 05에서 제외한다. Hsu의 HS 병변 판정 자체를 취소하지 않으며, 08 외부 검증 사용과 구분한다.
+- analysis/05_meta_analysis.Rmd의 studies_keep와 studies_forest를 동일 3연구로 변경하고 species/genus, one-stage/two-stage/LOSO를 재실행했다. 기존 필터·부위 보정·Naik 추정 라벨·decontam 0.5·CLR pseudocount는 유지한다. CLR taxon universe는 Lam 제외 입력에서 다시 만든다.
+- 결과는 result/05_meta_analysis/three_study_20261201/에 분리 저장했다. 기존 05 historical workbook/merged RDS와 06/08 입력·모델·결과는 보존했다. 05 최신 결과를 사용할 때 이 날짜 폴더를 기준으로 한다.
+- 192시료/81명, HC 95/HSL 97시료. Genus 검정 47개 전체에 BH 보정, 28개 q<0.05. 포스터는 기존 20개 genus를 유지하며 새 결과의 효과·CI·I2·별표·색으로 갱신했다(새 one-stage 순위 top20을 다시 고른 것이 아님).
+- analysis/Rscript/05_genus_nanopore_editable_20261130.R은 새 결과를 읽는다. PPT 366×196mm 및 기존 팔레트/폰트 유지, 연구별 기호 1.3→1.9로 확대. 별표 변경은 Staphylococcus 없음→*, Streptococcus **→*, Ezakiella ***→**.
+- 별도 편집형 PPT/PNG/PDF, HTML/XLSX, 표시값·별표 비교 TSV와 README/validation.json 저장. 47개 genus 독립 재적합 효과/q 최대 차이 1e-7 미만, convergence warning/특이 적합 없음. PPT native shape 4,641개/bitmap 0, 원본과 slide 크기 동일, 실제 PowerPoint 렌더 확인. 원본 포스터는 수정하지 않았다.
+
+
+### 2026-12-01 — 개별 연구 q값 색상 및 사용자 편집 PPT 보존
+
+- 사용자 첨부 Downloads/05_genus_HSL_vs_HC_three_study_editable_20261201.pptx를 기준으로 개별 연구 점/CI만 색 변경했다. 원본을 덮어쓰지 않았다. 연구별 47개 genus p값을 기존 모형에서 산출하고 연구별 BH q<0.05이면 방향색, 나머지는 A6A6A6 회색이다.
+- analysis/Rscript/05_individual_study_colors_20261201.R 및 result/05_meta_analysis/three_study_20261201/individual_study_colors_20261201/에 연구별141검정/표시60검정 TSV와 참조그림, 최종 native PPT/PNG, 검증 JSON/README 저장. 표시20개 기준 유의개수 Schneider12/Naik0/McCarthy10. 특이적합7개는 TSV에 표기, 기존모형을 임의 변경하지 않았다.
+- 원래 벡터/색상참조의 개별 shape 위치를 완전히 대조한 뒤 첨부 PPT에서 stable shape name으로 대응했다. 52개 도형의 색만 변경; 역변환 시 slide XML이 원본과 동일하다. 사용자 편집 글꼴·배경·범례·축·마름모·별표 모두 보존. PowerPoint PNG 4323×2315 렌더 검토.
+- 첨부본 Ezakiella/Paracoccus 별표는 수정 통계표의 **/***와 차이가 있으나 이번 개별 색 변경에서는 원문 유지하고 안내한다.

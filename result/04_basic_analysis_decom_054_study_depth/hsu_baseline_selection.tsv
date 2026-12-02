@@ -1,0 +1,44 @@
+SampleID	Alias	Subject	Original_timepoint	Included_baseline	Group	Decision
+SRR14319257	F.HS01	HS01	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319256	F.HS02	HS02	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319255	F.HS03	HS03	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319254	F.HS04	HS04	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319253	F.HS05	HS05	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319252	F.HS06	HS06	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319250	F.HS08	HS08	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319249	F.HS11	HS11	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319248	F.HS14	HS14	followup_F_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319268	HS 20	HS20	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319267	HS 21	HS21	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319266	HS 22	HS22	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319240	HS01	HS01	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319239	HS02	HS02	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319238	HS04	HS04	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319280	HS05	HS05	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319279	HS06	HS06	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319278	HS07	HS07	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319277	HS08	HS08	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319276	HS09	HS09	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319275	HS10	HS10	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319274	HS11	HS11	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319272	HS12	HS12	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319271	HS13	HS13	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319270	HS14	HS14	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319269	HS19	HS19	baseline	TRUE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319242	NC01	NC01	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319241	NC02	NC02	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319273	NC03	NC03	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319262	NC04	NC04	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319251	NC05	NC05	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319247	NC06	NC06	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319246	NC07	NC07	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319245	NC08	NC08	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319244	NC11	NC11	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319243	NC12	NC12	baseline_control	TRUE	HC	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319265	T.HS01	HS01	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319264	T.HS02	HS02	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319263	T.HS03	HS03	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319261	T.HS04	HS04	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319260	T.HS05	HS05	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319259	T.HS06	HS06	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases
+SRR14319258	T.HS17	HS17	followup_T_unknown	FALSE	HSL	User-confirmed baseline HS17 + HC10; exclude F./T. follow-up aliases

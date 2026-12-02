@@ -1,0 +1,165 @@
+function (seqtab, conc = NULL, neg = NULL, method = c("auto", 
+    "frequency", "prevalence", "combined", "minimum", "either", 
+    "both"), batch = NULL, batch.combine = c("minimum", "product", 
+    "fisher"), threshold = 0.1, normalize = TRUE, detailed = TRUE) 
+{
+    if (!(is(seqtab, "matrix") && is.numeric(seqtab))) 
+        stop("seqtab must be a numeric matrix.")
+    if (any(rowSums(seqtab) == 0)) {
+        zero.count <- rowSums(seqtab) == 0
+        seqtab <- seqtab[!zero.count, ]
+        if (!is.null(conc)) 
+            conc <- conc[!zero.count]
+        if (!is.null(neg)) 
+            neg <- neg[!zero.count]
+        if (!is.null(batch)) 
+            batch <- batch[!zero.count]
+        warning("Removed ", sum(zero.count), " samples with zero total counts (or frequency).")
+    }
+    if (normalize) 
+        seqtab <- sweep(seqtab, 1, rowSums(seqtab), "/")
+    method <- match.arg(method)
+    if (method == "auto") {
+        if (!is.null(conc) && is.null(neg)) 
+            method <- "frequency"
+        else if (is.null(conc) && !is.null(neg)) 
+            method <- "prevalence"
+        else method <- "combined"
+    }
+    do.freq <- FALSE
+    do.prev <- FALSE
+    p.freq <- NA
+    p.prev <- NA
+    if (method %in% c("frequency", "minimum", "combined", "minimum", 
+        "either", "both")) 
+        do.freq <- TRUE
+    if (method %in% c("prevalence", "combined", "minimum", "either", 
+        "both")) 
+        do.prev <- TRUE
+    if (do.prev) {
+        if (is.null(neg)) 
+            stop("neg must be provided to perform prevalence-based contaminant identification.")
+    }
+    if (do.freq) {
+        if (is.null(conc)) 
+            stop("conc must be provided to perform frequency-based contaminant identification.")
+        if (!(is.numeric(conc) && all(conc > 0))) 
+            stop("conc must be positive numeric.")
+        if (nrow(seqtab) != length(conc)) 
+            stop("The length of conc must match the number of samples (the rows of seqtab).")
+        if (is.null(neg)) 
+            neg <- rep(FALSE, length(conc))
+    }
+    if (is.numeric(threshold) && all(threshold >= 0) && all(threshold <= 
+        1)) {
+        if (method %in% c("either", "both")) {
+            if (length(threshold) == 1) {
+                message("Using same threshold value for the frequency and prevalence contaminant identification.")
+                threshold <- c(threshold, threshold)
+            }
+        }
+        else if (length(threshold) != 1) {
+            stop("threshold should be a single value.")
+        }
+    }
+    else {
+        stop("threshold must be a numeric value from 0 to 1 (inclusive).")
+    }
+    if (is.null(batch)) {
+        batch <- factor(rep(1, nrow(seqtab)))
+    }
+    if (nrow(seqtab) != length(batch)) 
+        stop("The length of batch must match the number of samples (the rows of seqtab).")
+    tab.batch <- table(batch)
+    if (min(tab.batch) <= 1) 
+        stop("Some batches contain zero or one samples.")
+    if (min(tab.batch) <= 4) 
+        warning("Some batches have very few (<=4) samples.")
+    batch.combine <- match.arg(batch.combine)
+    batch <- factor(batch)
+    p.freqs <- matrix(NA, nrow = nlevels(batch), ncol = ncol(seqtab))
+    rownames(p.freqs) <- levels(batch)
+    p.prevs <- matrix(NA, nrow = nlevels(batch), ncol = ncol(seqtab))
+    rownames(p.prevs) <- levels(batch)
+    for (bat in levels(batch)) {
+        if (do.freq) {
+            p.freqs[bat, ] <- apply(seqtab[batch == bat & !neg, 
+                ], 2, isContaminantFrequency, conc = conc[batch == 
+                bat & !neg])
+        }
+        if (do.prev) {
+            p.prevs[bat, ] <- apply(seqtab[batch == bat, ], 2, 
+                isContaminantPrevalence, neg = neg[batch == bat])
+        }
+    }
+    if (batch.combine == "minimum") {
+        if (do.freq) {
+            suppressWarnings(p.freq <- apply(p.freqs, 2, min, 
+                na.rm = TRUE))
+            p.freq[is.infinite(p.freq)] <- NA
+        }
+        if (do.prev) {
+            suppressWarnings(p.prev <- apply(p.prevs, 2, min, 
+                na.rm = TRUE))
+            p.prev[is.infinite(p.prev)] <- NA
+        }
+    }
+    else if (batch.combine == "product") {
+        if (do.freq) {
+            suppressWarnings(p.freq <- apply(p.freqs, 2, prod, 
+                na.rm = TRUE))
+        }
+        if (do.prev) {
+            suppressWarnings(p.prev <- apply(p.prevs, 2, prod, 
+                na.rm = TRUE))
+        }
+    }
+    else if (batch.combine == "fisher") {
+        if (do.freq) {
+            p.freq <- apply(p.freqs, 2, fish.combine, na.replace = 0.5)
+        }
+        if (do.prev) {
+            p.prev <- apply(p.prevs, 2, fish.combine, na.replace = 0.5)
+        }
+    }
+    else {
+        stop("Invalid batch.combine value.")
+    }
+    if (method == "frequency") {
+        pval <- p.freq
+    }
+    else if (method == "prevalence") {
+        pval <- p.prev
+    }
+    else if (method == "minimum") {
+        pval <- pmin(p.freq, p.prev)
+    }
+    else if (method == "combined") {
+        pval <- pchisq(-2 * log(p.freq * p.prev), df = 4, lower.tail = FALSE)
+    }
+    else if (method %in% c("either", "both")) {
+        pval <- rep(NA, length(p.freq))
+    }
+    else {
+        stop("Invalid method specified.")
+    }
+    if (method == "either") {
+        isC <- (p.freq < threshold[[1]]) | (p.prev < threshold[[2]])
+    }
+    else if (method == "both") {
+        isC <- (p.freq < threshold[[1]]) & (p.prev < threshold[[2]])
+    }
+    else {
+        isC <- (pval < threshold)
+    }
+    isC[is.na(isC)] <- FALSE
+    if (detailed) {
+        rval <- data.frame(freq = apply(seqtab, 2, mean), prev = apply(seqtab > 
+            0, 2, sum), p.freq = p.freq, p.prev = p.prev, p = pval, 
+            contaminant = isC)
+    }
+    else {
+        rval <- isC
+    }
+    return(rval)
+}

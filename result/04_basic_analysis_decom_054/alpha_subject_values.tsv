@@ -1,0 +1,857 @@
+study_id	site	display_group	subject_uid	index	value	samples
+Schneider_2020	Axilla	HC	Schneider_2020::N001	Observed	91	1
+Schneider_2020	Axilla	HC	Schneider_2020::N001	Shannon	2.04293399982322	1
+Schneider_2020	Axilla	HC	Schneider_2020::N002	Observed	71	1
+Schneider_2020	Axilla	HC	Schneider_2020::N002	Shannon	1.3590991254148	1
+Schneider_2020	Axilla	HC	Schneider_2020::N003	Observed	34	1
+Schneider_2020	Axilla	HC	Schneider_2020::N003	Shannon	1.61265071941722	1
+Schneider_2020	Axilla	HC	Schneider_2020::N004	Observed	56	1
+Schneider_2020	Axilla	HC	Schneider_2020::N004	Shannon	2.08027072193167	1
+Schneider_2020	Axilla	HC	Schneider_2020::N005	Observed	360	1
+Schneider_2020	Axilla	HC	Schneider_2020::N005	Shannon	4.93396827569967	1
+Schneider_2020	Axilla	HC	Schneider_2020::N006	Observed	55	1
+Schneider_2020	Axilla	HC	Schneider_2020::N006	Shannon	2.76479987039585	1
+Schneider_2020	Axilla	HC	Schneider_2020::N007	Observed	268	1
+Schneider_2020	Axilla	HC	Schneider_2020::N007	Shannon	4.0598018169322	1
+Schneider_2020	Axilla	HC	Schneider_2020::N008	Observed	231	1
+Schneider_2020	Axilla	HC	Schneider_2020::N008	Shannon	3.20237309464695	1
+Schneider_2020	Axilla	HC	Schneider_2020::N009	Observed	152	1
+Schneider_2020	Axilla	HC	Schneider_2020::N009	Shannon	2.43608088741631	1
+Schneider_2020	Axilla	HC	Schneider_2020::N010	Observed	50	1
+Schneider_2020	Axilla	HC	Schneider_2020::N010	Shannon	2.40647745873434	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS001	Observed	85	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS001	Shannon	1.98362641532695	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS002	Observed	107	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS002	Shannon	4.02995448250797	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS003	Observed	124	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS003	Shannon	3.6488896013513	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS004	Observed	20	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS004	Shannon	1.16995308359112	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS005	Observed	138	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS005	Shannon	3.87400292083067	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS006	Observed	133	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS006	Shannon	3.50688534288579	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS007	Observed	62	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS007	Shannon	2.55959798860122	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS008	Observed	149	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS008	Shannon	3.63356271781486	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS009	Observed	121	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS009	Shannon	3.75024994143672	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS010	Observed	111	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS010	Shannon	3.83151661816123	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS011	Observed	86	1
+Schneider_2020	Axilla	HSN	Schneider_2020::HS011	Shannon	3.20744121242651	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS001	Observed	32	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS001	Shannon	1.29870058140168	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS002	Observed	199	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS002	Shannon	4.34887794286273	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS003	Observed	116	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS003	Shannon	3.59499218377407	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS004	Observed	81	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS004	Shannon	1.76110150239111	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS005	Observed	99	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS005	Shannon	3.6531531569836	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS006	Observed	136	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS006	Shannon	3.735321905318	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS007	Observed	54	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS007	Shannon	2.70173511813987	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS008	Observed	259	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS008	Shannon	4.2374100272875	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS009	Observed	89	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS009	Shannon	3.60154016334616	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS010	Observed	121	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS010	Shannon	3.8144024984246	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS011	Observed	191	1
+Schneider_2020	Axilla	HSL	Schneider_2020::HS011	Shannon	3.48732003954578	1
+Schneider_2020	Groin	HC	Schneider_2020::N001	Observed	222	1
+Schneider_2020	Groin	HC	Schneider_2020::N001	Shannon	3.83187723381042	1
+Schneider_2020	Groin	HC	Schneider_2020::N002	Observed	133	1
+Schneider_2020	Groin	HC	Schneider_2020::N002	Shannon	3.72039721269919	1
+Schneider_2020	Groin	HC	Schneider_2020::N003	Observed	238	1
+Schneider_2020	Groin	HC	Schneider_2020::N003	Shannon	3.47751679824494	1
+Schneider_2020	Groin	HC	Schneider_2020::N004	Observed	254	1
+Schneider_2020	Groin	HC	Schneider_2020::N004	Shannon	3.92888738355851	1
+Schneider_2020	Groin	HC	Schneider_2020::N005	Observed	332	1
+Schneider_2020	Groin	HC	Schneider_2020::N005	Shannon	4.81785440273725	1
+Schneider_2020	Groin	HC	Schneider_2020::N006	Observed	71	1
+Schneider_2020	Groin	HC	Schneider_2020::N006	Shannon	1.67705417058318	1
+Schneider_2020	Groin	HC	Schneider_2020::N007	Observed	255	1
+Schneider_2020	Groin	HC	Schneider_2020::N007	Shannon	3.6083220561828	1
+Schneider_2020	Groin	HC	Schneider_2020::N008	Observed	139	1
+Schneider_2020	Groin	HC	Schneider_2020::N008	Shannon	2.89829475353694	1
+Schneider_2020	Groin	HC	Schneider_2020::N009	Observed	66	1
+Schneider_2020	Groin	HC	Schneider_2020::N009	Shannon	1.44129369235119	1
+Schneider_2020	Groin	HC	Schneider_2020::N010	Observed	142	1
+Schneider_2020	Groin	HC	Schneider_2020::N010	Shannon	3.47074935366448	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS002	Observed	68	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS002	Shannon	2.50971149053973	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS003	Observed	105	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS003	Shannon	3.75506790762364	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS005	Observed	87	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS005	Shannon	3.10487447734802	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS006	Observed	234	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS006	Shannon	4.37534987447474	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS007	Observed	187	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS007	Shannon	4.23729633237661	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS008	Observed	125	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS008	Shannon	3.26642550396179	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS009	Observed	176	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS009	Shannon	4.16525624899815	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS010	Observed	142	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS010	Shannon	3.88673442056224	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS011	Observed	152	1
+Schneider_2020	Groin	HSN	Schneider_2020::HS011	Shannon	3.85594656666369	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS001	Observed	58	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS001	Shannon	1.69001256611296	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS002	Observed	99	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS002	Shannon	3.56027259289195	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS003	Observed	85	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS003	Shannon	3.2597876110849	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS004	Observed	48	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS004	Shannon	2.716633105713	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS005	Observed	151	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS005	Shannon	2.73392202844556	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS006	Observed	385	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS006	Shannon	5.04903698331062	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS007	Observed	106	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS007	Shannon	3.39244653495521	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS008	Observed	138	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS008	Shannon	3.56138778930529	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS009	Observed	132	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS009	Shannon	3.92183646067916	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS010	Observed	76	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS010	Shannon	3.09953914540386	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS011	Observed	177	1
+Schneider_2020	Groin	HSL	Schneider_2020::HS011	Shannon	4.14226847496482	1
+Naik_2020	Axilla	HC	Naik_2020::HV0001	Observed	60	1
+Naik_2020	Axilla	HC	Naik_2020::HV0001	Shannon	2.92058766914997	1
+Naik_2020	Axilla	HC	Naik_2020::HV0002	Observed	30	1
+Naik_2020	Axilla	HC	Naik_2020::HV0002	Shannon	2.54797430926419	1
+Naik_2020	Axilla	HC	Naik_2020::HV0003	Observed	41	1
+Naik_2020	Axilla	HC	Naik_2020::HV0003	Shannon	2.60762211193859	1
+Naik_2020	Axilla	HC	Naik_2020::HV0004	Observed	95	1
+Naik_2020	Axilla	HC	Naik_2020::HV0004	Shannon	2.7698689232828	1
+Naik_2020	Axilla	HC	Naik_2020::HV0005	Observed	12	1
+Naik_2020	Axilla	HC	Naik_2020::HV0005	Shannon	1.43865663726184	1
+Naik_2020	Axilla	HSN	Naik_2020::HS0008	Observed	12	1
+Naik_2020	Axilla	HSN	Naik_2020::HS0008	Shannon	1.88544171390556	1
+Naik_2020	Axilla	HSN	Naik_2020::HS0013	Observed	16	1
+Naik_2020	Axilla	HSN	Naik_2020::HS0013	Shannon	2.0997280616611	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0003	Observed	17	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0003	Shannon	0.920527053310287	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0004	Observed	33	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0004	Shannon	2.46160317360118	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0005	Observed	107	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0005	Shannon	3.40113027364611	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0006	Observed	21	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0006	Shannon	0.681376080578715	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0007	Observed	103	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0007	Shannon	3.46248906101122	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0009	Observed	48	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0009	Shannon	1.82375950468403	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0010	Observed	55	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0010	Shannon	2.49179914006303	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0011	Observed	25	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0011	Shannon	1.97277295478482	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0012	Observed	26	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0012	Shannon	2.10699258925266	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0014	Observed	34	1
+Naik_2020	Axilla	HSL	Naik_2020::HS0014	Shannon	2.26572276999121	1
+Naik_2020	Groin	HC	Naik_2020::HV0001	Observed	58	1
+Naik_2020	Groin	HC	Naik_2020::HV0001	Shannon	2.05836584338651	1
+Naik_2020	Groin	HC	Naik_2020::HV0002	Observed	81	1
+Naik_2020	Groin	HC	Naik_2020::HV0002	Shannon	2.25009396956893	1
+Naik_2020	Groin	HC	Naik_2020::HV0003	Observed	44	1
+Naik_2020	Groin	HC	Naik_2020::HV0003	Shannon	2.46878390244752	1
+Naik_2020	Groin	HC	Naik_2020::HV0004	Observed	100	1
+Naik_2020	Groin	HC	Naik_2020::HV0004	Shannon	2.96007921721093	1
+Naik_2020	Groin	HC	Naik_2020::HV0005	Observed	57	1
+Naik_2020	Groin	HC	Naik_2020::HV0005	Shannon	0.952446166104861	1
+Naik_2020	Groin	HSN	Naik_2020::HS0004	Observed	40	1
+Naik_2020	Groin	HSN	Naik_2020::HS0004	Shannon	2.39293287739834	1
+Naik_2020	Groin	HSN	Naik_2020::HS0005	Observed	124	1
+Naik_2020	Groin	HSN	Naik_2020::HS0005	Shannon	3.19423202617781	1
+Naik_2020	Groin	HSN	Naik_2020::HS0008	Observed	42	1
+Naik_2020	Groin	HSN	Naik_2020::HS0008	Shannon	1.68302719476934	1
+Naik_2020	Groin	HSN	Naik_2020::HS0010	Observed	98	1
+Naik_2020	Groin	HSN	Naik_2020::HS0010	Shannon	3.48546938528343	1
+Naik_2020	Groin	HSN	Naik_2020::HS0011	Observed	46	1
+Naik_2020	Groin	HSN	Naik_2020::HS0011	Shannon	2.12936135801484	1
+Naik_2020	Groin	HSL	Naik_2020::HS0003	Observed	36	1
+Naik_2020	Groin	HSL	Naik_2020::HS0003	Shannon	3.05702173058096	1
+Naik_2020	Groin	HSL	Naik_2020::HS0006	Observed	44	1
+Naik_2020	Groin	HSL	Naik_2020::HS0006	Shannon	2.53450568863268	1
+Naik_2020	Groin	HSL	Naik_2020::HS0007	Observed	118	1
+Naik_2020	Groin	HSL	Naik_2020::HS0007	Shannon	3.58622191499105	1
+Naik_2020	Groin	HSL	Naik_2020::HS0009	Observed	101	1
+Naik_2020	Groin	HSL	Naik_2020::HS0009	Shannon	3.72232065806801	1
+Naik_2020	Groin	HSL	Naik_2020::HS0012	Observed	101	1
+Naik_2020	Groin	HSL	Naik_2020::HS0012	Shannon	3.47470750480539	1
+Naik_2020	Groin	HSL	Naik_2020::HS0013	Observed	58	1
+Naik_2020	Groin	HSL	Naik_2020::HS0013	Shannon	2.92281554965879	1
+Naik_2020	Groin	HSL	Naik_2020::HS0014	Observed	89	1
+Naik_2020	Groin	HSL	Naik_2020::HS0014	Shannon	3.43078398427471	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0001	Observed	60	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0001	Shannon	2.84009103575128	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0002	Observed	70	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0002	Shannon	2.76873139538791	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0003	Observed	61	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0003	Shannon	2.53873418473077	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0004	Observed	110	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0004	Shannon	2.94444689849541	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0005	Observed	160	1
+Naik_2020	Gluteal	HC	Naik_2020::HV0005	Shannon	3.94251820493036	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0004	Observed	85	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0004	Shannon	3.35981204683214	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0005	Observed	165	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0005	Shannon	4.18094716746385	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0006	Observed	18	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0006	Shannon	0.694524343975501	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0007	Observed	135	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0007	Shannon	4.04722155417739	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0008	Observed	55	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0008	Shannon	2.69430095253755	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0009	Observed	107	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0009	Shannon	3.53887563126455	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0010	Observed	101	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0010	Shannon	3.48227824639562	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0011	Observed	78	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0011	Shannon	2.32267496003536	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0012	Observed	72	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0012	Shannon	2.7146717530276	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0014	Observed	102	1
+Naik_2020	Gluteal	HSN	Naik_2020::HS0014	Shannon	3.46310315187145	1
+Naik_2020	Gluteal	HSL	Naik_2020::HS0003	Observed	60	1
+Naik_2020	Gluteal	HSL	Naik_2020::HS0003	Shannon	3.46747047262052	1
+Naik_2020	Gluteal	HSL	Naik_2020::HS0013	Observed	72	1
+Naik_2020	Gluteal	HSL	Naik_2020::HS0013	Shannon	3.62573631844374	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0001	Observed	37	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0001	Shannon	1.43019931826146	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0002	Observed	28	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0002	Shannon	2.44545450293249	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0003	Observed	64	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0003	Shannon	1.8141332710944	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0004	Observed	16	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0004	Shannon	1.58964041205175	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0005	Observed	9	1
+Naik_2020	Inframammary	HC	Naik_2020::HV0005	Shannon	0.102840406411966	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0004	Observed	40	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0004	Shannon	2.61193164619287	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0006	Observed	27	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0006	Shannon	2.07746553241115	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0012	Observed	130	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0012	Shannon	3.5495219925836	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0013	Observed	89	1
+Naik_2020	Inframammary	HSN	Naik_2020::HS0013	Shannon	3.51667938831425	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0003	Observed	26	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0003	Shannon	1.54986939253124	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0005	Observed	107	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0005	Shannon	3.09533336027013	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0007	Observed	115	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0007	Shannon	2.71327583610016	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0008	Observed	24	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0008	Shannon	1.57631798683789	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0009	Observed	42	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0009	Shannon	2.22529698014374	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0010	Observed	27	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0010	Shannon	1.0024788695885	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0011	Observed	22	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0011	Shannon	1.0343257755453	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0014	Observed	28	1
+Naik_2020	Inframammary	HSL	Naik_2020::HS0014	Shannon	0.650067480253936	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC08	Observed	121	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC08	Shannon	3.33208867796573	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC09	Observed	105	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC09	Shannon	2.53771553278171	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC11	Observed	31	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC11	Shannon	1.86910377452629	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC12	Observed	62	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC12	Shannon	2.78571494433465	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC14	Observed	18	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC14	Shannon	1.47002894974314	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC20	Observed	33	1
+McCarthy_2022	Axilla	HC	McCarthy_2022::HC20	Shannon	2.35544588011725	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS01	Observed	93	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS01	Shannon	3.26813724526991	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS03	Observed	41	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS03	Shannon	2.74950778181826	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS04	Observed	51	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS04	Shannon	3.27309929671953	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS05	Observed	77.5	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS05	Shannon	2.93030027825988	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS06	Observed	18	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS06	Shannon	1.544270087609	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS08	Observed	38	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS08	Shannon	1.67828775830186	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS09	Observed	69	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS09	Shannon	3.25831240545965	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS10	Observed	40	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS10	Shannon	2.11268743287544	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS12	Observed	53	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS12	Shannon	2.50063450830505	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS13	Observed	112.5	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS13	Shannon	2.93575156246153	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS16	Observed	94	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS16	Shannon	2.81190723111373	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS17	Observed	115.5	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS17	Shannon	4.23012514931177	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS19	Observed	23	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS19	Shannon	1.05467890981885	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS20	Observed	40.5	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS20	Shannon	1.57124969650203	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS21	Observed	92	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS21	Shannon	4.20193106599803	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS23	Observed	30	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS23	Shannon	2.49746231506346	2
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS29	Observed	46	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS29	Shannon	2.12392923701915	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS30	Observed	42	1
+McCarthy_2022	Axilla	HSL	McCarthy_2022::HS30	Shannon	2.75753463254934	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC01	Observed	114	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC01	Shannon	2.54834240250672	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC04	Observed	159	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC04	Shannon	3.17516114181422	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC05	Observed	49	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC05	Shannon	1.84554430433763	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC06	Observed	300	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC06	Shannon	5.00759869375729	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC07	Observed	58	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC07	Shannon	2.03834920285065	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC08	Observed	165	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC08	Shannon	4.33929114171996	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC09	Observed	141	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC09	Shannon	3.45946521083646	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC10	Observed	40	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC10	Shannon	1.1270695659094	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC11	Observed	44	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC11	Shannon	2.69775947580499	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC12	Observed	35	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC12	Shannon	2.13007701824958	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC13	Observed	91	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC13	Shannon	3.24794051666231	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC14	Observed	46	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC14	Shannon	2.35126996576079	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC15	Observed	100	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC15	Shannon	2.57721537925248	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC16	Observed	45	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC16	Shannon	2.25256626821359	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC17	Observed	107	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC17	Shannon	2.5333184114357	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC18	Observed	111	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC18	Shannon	2.90371382478655	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC20	Observed	32	1
+McCarthy_2022	Groin	HC	McCarthy_2022::HC20	Shannon	1.55653830448496	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS02	Observed	22	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS02	Shannon	1.26848368214452	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS04	Observed	146.5	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS04	Shannon	4.126405310279	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS05	Observed	92	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS05	Shannon	3.35853303035919	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS07	Observed	58.5	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS07	Shannon	2.82774906406688	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS09	Observed	111	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS09	Shannon	3.66472037428625	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS10	Observed	82	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS10	Shannon	3.36607947866638	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS11	Observed	72	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS11	Shannon	2.81354704062828	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS18	Observed	55	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS18	Shannon	3.15619774938236	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS19	Observed	65	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS19	Shannon	2.97386930343341	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS25	Observed	28	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS25	Shannon	2.43481206317704	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS28	Observed	66	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS28	Shannon	2.93495048390338	2
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS30	Observed	72	1
+McCarthy_2022	Groin	HSL	McCarthy_2022::HS30	Shannon	2.80075896796632	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC01	Observed	141	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC01	Shannon	4.42027451092031	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC03	Observed	119	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC03	Shannon	2.62595446034632	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC04	Observed	117	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC04	Shannon	2.89217114845149	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC06	Observed	159	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC06	Shannon	2.87133456041298	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC07	Observed	21	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC07	Shannon	1.26480726414803	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC09	Observed	216	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC09	Shannon	4.25683999480751	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC10	Observed	81	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC10	Shannon	1.64501390056456	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC13	Observed	70	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC13	Shannon	0.927281450619657	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC16	Observed	28	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC16	Shannon	1.30250915213693	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC17	Observed	114	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC17	Shannon	3.11216070308385	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC18	Observed	67	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC18	Shannon	1.61167285950232	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC19	Observed	30	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC19	Shannon	1.94882886819534	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC20	Observed	38	1
+McCarthy_2022	Inframammary	HC	McCarthy_2022::HC20	Shannon	1.41931135906686	1
+McCarthy_2022	Inframammary	HSL	McCarthy_2022::HS01	Observed	45	1
+McCarthy_2022	Inframammary	HSL	McCarthy_2022::HS01	Shannon	2.89198370735787	1
+McCarthy_2022	Inframammary	HSL	McCarthy_2022::HS03	Observed	43	1
+McCarthy_2022	Inframammary	HSL	McCarthy_2022::HS03	Shannon	2.79624538729971	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC01	Observed	74	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC01	Shannon	2.60753813731473	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC03	Observed	71	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC03	Shannon	1.66387613125021	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC04	Observed	66	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC04	Shannon	2.26618422005565	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC05	Observed	100	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC05	Shannon	2.68319432975571	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC06	Observed	71	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC06	Shannon	2.35993140647696	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC07	Observed	53	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC07	Shannon	1.72323459899754	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC08	Observed	119	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC08	Shannon	3.34316521801366	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC09	Observed	163	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC09	Shannon	3.61252726271397	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC10	Observed	52	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC10	Shannon	2.32240347766111	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC11	Observed	241	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC11	Shannon	4.63655467763554	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC12	Observed	109	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC12	Shannon	3.00612334895824	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC13	Observed	177	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC13	Shannon	4.25321965892154	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC14	Observed	85	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC14	Shannon	3.03563673369711	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC15	Observed	54	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC15	Shannon	2.31768932223815	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC16	Observed	182	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC16	Shannon	3.05596328948898	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC17	Observed	118	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC17	Shannon	3.30267579198765	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC18	Observed	47	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC18	Shannon	2.52751492468159	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC19	Observed	86	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC19	Shannon	3.38508893876551	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC20	Observed	70	1
+McCarthy_2022	Back	HC	McCarthy_2022::HC20	Shannon	2.79863317707012	1
+McCarthy_2022	Back	HSL	McCarthy_2022::HS01	Observed	93	1
+McCarthy_2022	Back	HSL	McCarthy_2022::HS01	Shannon	2.91914503390419	1
+McCarthy_2022	Back	HSL	McCarthy_2022::HS02	Observed	115.5	2
+McCarthy_2022	Back	HSL	McCarthy_2022::HS02	Shannon	3.35192418329221	2
+McCarthy_2022	Back	HSL	McCarthy_2022::HS05	Observed	91.5	2
+McCarthy_2022	Back	HSL	McCarthy_2022::HS05	Shannon	3.35938977336344	2
+McCarthy_2022	Unknown (McCarthy)	HSN	McCarthy_2022::HS12	Observed	87	1
+McCarthy_2022	Unknown (McCarthy)	HSN	McCarthy_2022::HS12	Shannon	1.99960717292346	1
+McCarthy_2022	Unknown (McCarthy)	HSN	McCarthy_2022::HS23	Observed	57	1
+McCarthy_2022	Unknown (McCarthy)	HSN	McCarthy_2022::HS23	Shannon	3.23778973546569	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS01	Observed	50	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS01	Shannon	2.71164153368972	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS02	Observed	109	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS02	Shannon	3.8007057768371	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS03	Observed	31	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS03	Shannon	2.42171766263026	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS04	Observed	47	2
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS04	Shannon	1.77339197892926	2
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS06	Observed	45	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS06	Shannon	2.05865386483636	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS07	Observed	55	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS07	Shannon	2.58245046205001	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS08	Observed	43.75	4
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS08	Shannon	1.94131892570969	4
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS09	Observed	78	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS09	Shannon	3.50866618173135	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS11	Observed	46	2
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS11	Shannon	2.05680874337793	2
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS12	Observed	43.3333333333333	3
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS12	Shannon	2.03282386906047	3
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS13	Observed	17	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS13	Shannon	0.581141753226742	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS16	Observed	101	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS16	Shannon	3.04790434343526	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS22	Observed	76	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS22	Shannon	2.56282487497383	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS23	Observed	53	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS23	Shannon	3.31265703516839	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS24	Observed	92	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS24	Shannon	3.25029895180089	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS26	Observed	45	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS26	Shannon	2.26456875186577	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS27	Observed	9	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS27	Shannon	0.252980331916307	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS29	Observed	5	1
+McCarthy_2022	Unknown (McCarthy)	HSL	McCarthy_2022::HS29	Shannon	1.0124660491844	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC01	Observed	65	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC01	Shannon	2.50178860609957	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC02	Observed	222	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC02	Shannon	4.27938602754255	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC03	Observed	149	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC03	Shannon	3.99824108591804	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC04	Observed	295	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC04	Shannon	4.72988384265193	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC05	Observed	189	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC05	Shannon	4.19750363286538	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC06	Observed	34	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC06	Shannon	1.83427277035722	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC07	Observed	342	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC07	Shannon	4.92822441258396	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC08	Observed	257	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC08	Shannon	4.66728081500337	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC11	Observed	363	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC11	Shannon	4.76804932794377	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC12	Observed	173	1
+Hsu_2022	Unknown (Hsu)	HC	Hsu_2022::NC12	Shannon	3.04623505447443	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS01	Observed	130	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS01	Shannon	3.7681414202759	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS02	Observed	130	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS02	Shannon	3.80753437292324	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS04	Observed	80	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS04	Shannon	3.17274730680657	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS05	Observed	94	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS05	Shannon	3.75123408311572	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS06	Observed	144	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS06	Shannon	2.99515975873239	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS07	Observed	86	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS07	Shannon	3.52800389032499	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS08	Observed	298	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS08	Shannon	3.84555544687528	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS09	Observed	429	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS09	Shannon	5.13124142305399	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS10	Observed	103	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS10	Shannon	3.79777843185726	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS11	Observed	299	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS11	Shannon	4.24250759655649	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS12	Observed	114	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS12	Shannon	3.64446455184198	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS13	Observed	304	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS13	Shannon	4.47403041775534	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS14	Observed	229	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS14	Shannon	3.76078128271159	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS19	Observed	159	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS19	Shannon	2.96091804788985	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS20	Observed	61	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS20	Shannon	3.25158569006197	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS21	Observed	59	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS21	Shannon	2.06632472841353	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS22	Observed	34	1
+Hsu_2022	Unknown (Hsu)	HSL	Hsu_2022::HS22	Shannon	0.412388325425243	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N001	Observed	38	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N001	Shannon	1.11860472415238	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N002	Observed	97	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N002	Shannon	2.40571467109003	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N003	Observed	30	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N003	Shannon	1.76337181066922	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N004	Observed	17	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N004	Shannon	0.832585115101583	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N005	Observed	109	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N005	Shannon	2.06319267673919	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N006	Observed	40	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N006	Shannon	1.08887125633326	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N008	Observed	40	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N008	Shannon	0.327220755705467	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N009	Observed	9	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N009	Shannon	0.239220587078715	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N010	Observed	26	1
+Schneider_2020_Glue	Axilla	HC	Schneider_2020::N010	Shannon	2.22210077802933	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS001	Observed	66	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS001	Shannon	1.62318344584514	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS002	Observed	204	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS002	Shannon	4.75587348783225	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS003	Observed	100	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS003	Shannon	3.58990315087873	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS004	Observed	53	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS004	Shannon	1.66673572236045	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS005	Observed	186	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS005	Shannon	4.53002864057254	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS006	Observed	86	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS006	Shannon	1.28915250568726	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS007	Observed	36	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS007	Shannon	2.21508261371527	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS008	Observed	85	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS008	Shannon	2.1966771873663	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS009	Observed	35	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS009	Shannon	1.23957214586809	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS010	Observed	126	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS010	Shannon	3.80963451807435	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS011	Observed	87	1
+Schneider_2020_Glue	Axilla	HSN	Schneider_2020::HS011	Shannon	4.07165530122459	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS001	Observed	44	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS001	Shannon	1.34302448664118	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS003	Observed	101	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS003	Shannon	3.67852814168973	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS004	Observed	12	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS004	Shannon	1.35925005977911	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS005	Observed	98	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS005	Shannon	3.43219270548905	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS006	Observed	135	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS006	Shannon	4.20486334735939	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS007	Observed	118	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS007	Shannon	3.49511905107321	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS008	Observed	46	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS008	Shannon	1.78969683076104	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS009	Observed	118	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS009	Shannon	4.03483162318418	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS010	Observed	101	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS010	Shannon	3.54815226442666	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS011	Observed	89	1
+Schneider_2020_Glue	Axilla	HSL	Schneider_2020::HS011	Shannon	3.32211184351197	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N001	Observed	125	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N001	Shannon	4.12026045226726	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N002	Observed	90	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N002	Shannon	4.06585595481964	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N003	Observed	135	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N003	Shannon	4.40398591538471	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N005	Observed	146	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N005	Shannon	4.35529747614112	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N006	Observed	37	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N006	Shannon	1.07042841615114	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N007	Observed	37	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N007	Shannon	3.23063647787169	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N008	Observed	44	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N008	Shannon	3.42602437988225	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N009	Observed	45	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N009	Shannon	3.2593749169437	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N010	Observed	73	1
+Schneider_2020_Glue	Groin	HC	Schneider_2020::N010	Shannon	3.55444764984584	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS001	Observed	46	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS001	Shannon	0.873083299429974	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS002	Observed	103	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS002	Shannon	2.80986976093678	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS003	Observed	146	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS003	Shannon	3.88539993265507	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS004	Observed	53	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS004	Shannon	2.61257203319886	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS005	Observed	141	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS005	Shannon	3.36669747248299	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS007	Observed	309	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS007	Shannon	5.3870999323061	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS008	Observed	120	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS008	Shannon	3.61843620759791	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS009	Observed	52	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS009	Shannon	0.608363800499028	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS010	Observed	112	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS010	Shannon	3.81225598269628	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS011	Observed	130	1
+Schneider_2020_Glue	Groin	HSN	Schneider_2020::HS011	Shannon	4.14838439912389	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS001	Observed	57	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS001	Shannon	1.46720372693469	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS002	Observed	106	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS002	Shannon	2.78852981720426	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS003	Observed	109	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS003	Shannon	3.48637263486147	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS004	Observed	63	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS004	Shannon	3.30266765027916	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS005	Observed	136	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS005	Shannon	2.54418915145237	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS006	Observed	79	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS006	Shannon	4.0128977979508	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS007	Observed	323	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS007	Shannon	5.26074302845147	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS008	Observed	71	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS008	Shannon	3.55687861320028	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS009	Observed	65	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS009	Shannon	3.28652059984889	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS010	Observed	103	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS010	Shannon	3.46276053726853	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS011	Observed	51	1
+Schneider_2020_Glue	Groin	HSL	Schneider_2020::HS011	Shannon	2.31507270407373	1
+Ring_2017	Axilla	HC	Ring_2017::HC01	Observed	43	1
+Ring_2017	Axilla	HC	Ring_2017::HC01	Shannon	1.8341034710047	1
+Ring_2017	Axilla	HC	Ring_2017::HC02	Observed	59	1
+Ring_2017	Axilla	HC	Ring_2017::HC02	Shannon	2.8574964622575	1
+Ring_2017	Axilla	HC	Ring_2017::HC05	Observed	44	1
+Ring_2017	Axilla	HC	Ring_2017::HC05	Shannon	2.15149395796177	1
+Ring_2017	Axilla	HC	Ring_2017::HC06	Observed	43	1
+Ring_2017	Axilla	HC	Ring_2017::HC06	Shannon	2.72937581614429	1
+Ring_2017	Axilla	HC	Ring_2017::HC07	Observed	47	1
+Ring_2017	Axilla	HC	Ring_2017::HC07	Shannon	1.32412241120969	1
+Ring_2017	Axilla	HC	Ring_2017::HC08	Observed	59	1
+Ring_2017	Axilla	HC	Ring_2017::HC08	Shannon	2.99334615844751	1
+Ring_2017	Axilla	HC	Ring_2017::HC09	Observed	55	1
+Ring_2017	Axilla	HC	Ring_2017::HC09	Shannon	2.12388664777664	1
+Ring_2017	Axilla	HC	Ring_2017::HC10	Observed	66	1
+Ring_2017	Axilla	HC	Ring_2017::HC10	Shannon	2.32496026640993	1
+Ring_2017	Axilla	HC	Ring_2017::HC11	Observed	53	1
+Ring_2017	Axilla	HC	Ring_2017::HC11	Shannon	1.62706338422081	1
+Ring_2017	Axilla	HC	Ring_2017::HC12	Observed	36	1
+Ring_2017	Axilla	HC	Ring_2017::HC12	Shannon	1.96112070643556	1
+Ring_2017	Axilla	HC	Ring_2017::HC13	Observed	51	1
+Ring_2017	Axilla	HC	Ring_2017::HC13	Shannon	2.49774409122206	1
+Ring_2017	Axilla	HC	Ring_2017::HC14	Observed	55	1
+Ring_2017	Axilla	HC	Ring_2017::HC14	Shannon	2.74580986470184	1
+Ring_2017	Axilla	HC	Ring_2017::HC15	Observed	74	1
+Ring_2017	Axilla	HC	Ring_2017::HC15	Shannon	3.2921034255886	1
+Ring_2017	Axilla	HC	Ring_2017::HC16	Observed	43	1
+Ring_2017	Axilla	HC	Ring_2017::HC16	Shannon	2.37044413837338	1
+Ring_2017	Axilla	HC	Ring_2017::HC17	Observed	40	1
+Ring_2017	Axilla	HC	Ring_2017::HC17	Shannon	1.51937148794702	1
+Ring_2017	Axilla	HC	Ring_2017::HC18	Observed	48	1
+Ring_2017	Axilla	HC	Ring_2017::HC18	Shannon	2.90773825673945	1
+Ring_2017	Axilla	HC	Ring_2017::HC19	Observed	44	1
+Ring_2017	Axilla	HC	Ring_2017::HC19	Shannon	2.31315534181033	1
+Ring_2017	Axilla	HC	Ring_2017::HC20	Observed	24	1
+Ring_2017	Axilla	HC	Ring_2017::HC20	Shannon	1.41828360774476	1
+Ring_2017	Axilla	HC	Ring_2017::HC21	Observed	59	1
+Ring_2017	Axilla	HC	Ring_2017::HC21	Shannon	3.33024650329831	1
+Ring_2017	Axilla	HC	Ring_2017::HC22	Observed	50	1
+Ring_2017	Axilla	HC	Ring_2017::HC22	Shannon	2.38478500804411	1
+Ring_2017	Axilla	HC	Ring_2017::HC23	Observed	67	1
+Ring_2017	Axilla	HC	Ring_2017::HC23	Shannon	2.64874545465372	1
+Ring_2017	Axilla	HC	Ring_2017::HC24	Observed	54	1
+Ring_2017	Axilla	HC	Ring_2017::HC24	Shannon	2.86289157575122	1
+Ring_2017	Axilla	HC	Ring_2017::HC25	Observed	33	1
+Ring_2017	Axilla	HC	Ring_2017::HC25	Shannon	2.21377535316789	1
+Ring_2017	Axilla	HC	Ring_2017::HC26	Observed	13	1
+Ring_2017	Axilla	HC	Ring_2017::HC26	Shannon	1.5012274026854	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS01	Observed	40	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS01	Shannon	2.72582682219582	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS02	Observed	51	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS02	Shannon	2.60712035483502	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS03	Observed	44	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS03	Shannon	2.53589318467197	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS04	Observed	52	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS04	Shannon	3.14648950948801	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS05	Observed	55	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS05	Shannon	3.3499203460354	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS06	Observed	42	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS06	Shannon	3.24898134235401	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS07	Observed	64	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS07	Shannon	3.64427862585609	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS08	Observed	42	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS08	Shannon	1.81127910422671	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS09	Observed	61	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS09	Shannon	2.98566489861287	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS10	Observed	57	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS10	Shannon	2.32083557097764	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS11	Observed	62	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS11	Shannon	3.50619148027521	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS12	Observed	30	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS12	Shannon	0.412116291450259	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS14	Observed	64	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS14	Shannon	3.20057364975619	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS15	Observed	39	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS15	Shannon	2.70693465079092	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS16	Observed	38	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS16	Shannon	2.82161864780558	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS17	Observed	51	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS17	Shannon	2.70510782865078	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS18	Observed	55	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS18	Shannon	3.27716493242001	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS19	Observed	51	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS19	Shannon	3.34144633941532	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS20	Observed	59	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS20	Shannon	3.28862099609629	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS21	Observed	52	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS21	Shannon	3.06127586443381	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS22	Observed	76	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS22	Shannon	2.722438227232	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS24	Observed	73	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS24	Shannon	3.32341811304478	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS25	Observed	51	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS25	Shannon	2.97473031595901	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS26	Observed	47	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS26	Shannon	3.30414408359032	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS27	Observed	52	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS27	Shannon	2.97426404749965	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS28	Observed	37	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS28	Shannon	3.15857559175104	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS29	Observed	44	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS29	Shannon	3.31188186837798	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS30	Observed	72	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS30	Shannon	3.43319540381297	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS31	Observed	37	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSN	Ring_2017::HS31	Shannon	3.28162640678506	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS01	Observed	72	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS01	Shannon	3.5114925059735	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS02	Observed	39	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS02	Shannon	2.50548499643306	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS03	Observed	40	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS03	Shannon	1.90889996414101	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS04	Observed	62	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS04	Shannon	3.121326436658	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS05	Observed	33	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS05	Shannon	0.610595261100987	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS06	Observed	77	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS06	Shannon	3.38696519347161	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS07	Observed	43	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS07	Shannon	2.98803935912485	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS08	Observed	45	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS08	Shannon	2.73770446459557	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS09	Observed	55	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS09	Shannon	2.61777483524078	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS10	Observed	41	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS10	Shannon	1.31064378839153	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS11	Observed	68	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS11	Shannon	3.18857780741395	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS12	Observed	55	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS12	Shannon	1.83324039490102	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS14	Observed	42	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS14	Shannon	2.69460462666407	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS15	Observed	66	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS15	Shannon	3.03179748740348	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS16	Observed	42	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS16	Shannon	2.41019135477915	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS17	Observed	107	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS17	Shannon	3.17001047609786	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS18	Observed	53	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS18	Shannon	1.71405168830868	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS19	Observed	89	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS19	Shannon	3.00324988915875	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS20	Observed	66	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS20	Shannon	3.36666093651402	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS21	Observed	43	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS21	Shannon	2.29561463098119	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS22	Observed	92	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS22	Shannon	2.67923485528546	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS23	Observed	77	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS23	Shannon	3.22447701838055	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS24	Observed	76	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS24	Shannon	3.06290881076367	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS25	Observed	50	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS25	Shannon	1.47973863039101	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS26	Observed	47	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS26	Shannon	2.50545061528984	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS27	Observed	60	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS27	Shannon	2.99890128769976	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS28	Observed	40	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS28	Shannon	1.08848565106419	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS29	Observed	70	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS29	Shannon	3.71966298601676	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS30	Observed	84	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS30	Shannon	3.38088708529846	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS31	Observed	51	1
+Ring_2017	Unknown (Ring: axilla/groin)	HSL	Ring_2017::HS31	Shannon	2.79589021897457	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS1	Observed	46	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS1	Shannon	2.7795320170598	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS2	Observed	45	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS2	Shannon	2.93282133977279	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS4	Observed	30	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS4	Shannon	1.90781176743307	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS6	Observed	6	1
+GueninMace_2020	Groin	HSN	GueninMace_2020::HS6	Shannon	1.07476285815149	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS1	Observed	41	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS1	Shannon	2.42000684596506	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS2	Observed	31	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS2	Shannon	2.53441544962199	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS4	Observed	6	1
+GueninMace_2020	Groin	HSL	GueninMace_2020::HS4	Shannon	0.541323932935339	1
+GueninMace_2020	Gluteal	HSN	GueninMace_2020::HS5	Observed	5	1
+GueninMace_2020	Gluteal	HSN	GueninMace_2020::HS5	Shannon	0.896169387193527	1
+GueninMace_2020	Gluteal	HSN	GueninMace_2020::HS8	Observed	12	1
+GueninMace_2020	Gluteal	HSN	GueninMace_2020::HS8	Shannon	0.969143732118518	1
+GueninMace_2020	Gluteal	HSL	GueninMace_2020::HS3	Observed	19	1
+GueninMace_2020	Gluteal	HSL	GueninMace_2020::HS3	Shannon	1.94872590141089	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC1	Observed	88	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC1	Shannon	3.56602449674826	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC2	Observed	39	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC2	Shannon	2.15588586752661	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC3	Observed	29	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC3	Shannon	2.45304931583244	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC6	Observed	49	1
+GueninMace_2020	Abdomen	HC	GueninMace_2020::HC6	Shannon	3.29879322725177	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC4	Observed	35	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC4	Shannon	2.86383897956791	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC5	Observed	35	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC5	Shannon	2.63001297289757	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC9	Observed	5	1
+GueninMace_2020	Thigh	HC	GueninMace_2020::HC9	Shannon	0.9364624527509	1
+GueninMace_2020	Calf	HC	GueninMace_2020::HC10	Observed	8	1
+GueninMace_2020	Calf	HC	GueninMace_2020::HC10	Shannon	1.43844411013512	1

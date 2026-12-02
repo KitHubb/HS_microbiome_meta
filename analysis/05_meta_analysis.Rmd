@@ -7,16 +7,16 @@ output:
     toc_float: true
 ---
 
-## 1. 범위와 결정 (2026-11-30)
+## 1. 범위와 결정 (2026-12-01)
 
 - **주 비교: 병변(HSL) vs 건강 대조군(HC)** (2026-11-30 사용자 결정). HSN과 병변 미상(HSU)은 주 비교에 넣지 않는다.
-- Hsu 2022는 병변 여부가 시료별로 확인되지 않아 05에서 뺀다(2026-11-30 사용자 결정). 분석 연구는 Schneider, Naik, Lam, McCarthy의 4개다.
+- 분석 연구는 Schneider, Naik, McCarthy의 3개다(2026-12-01 사용자 결정). Lam은 Sphingomonas 우세 및 피부 상재균 부족에 따른 오염 의심으로 제외한다. Hsu는 치료 전후 시료를 구분할 메타데이터가 부족해 제외하며, 외부 검증 사용 여부와는 구분한다.
 - **Naik 병변 라벨은 미검증 후보**다(`data/metadata/naik_figure_status_candidates_20261130.tsv`: 논문 Fig. 1a 막대와 우리 시료 조성을 맞춰 추정, HSL 27·HSN 21·HC 20시료). 사용자 결정으로 주 분석에 쓴다. 원래 군은 `group_original`, 출처는 `label_source`에 남긴다. 라벨을 조성 유사성으로 붙였으므로 Naik의 HSL–HC 차이는 과대 추정될 수 있다.
-- 입력은 **decontam 버전만** 쓴다. NC가 있는 Schneider·Naik·McCarthy는 03의 prevalence 0.5 결과, NC가 없는 Lam은 02 객체 그대로다. 따라서 "모든 연구 decontam 완료"라고 쓰지 않는다.
+- 입력은 **decontam 버전만** 쓴다. Schneider·Naik·McCarthy 모두 03의 prevalence 0.5 결과를 사용한다.
 - ASV는 연구 간에 합치지 않는다(Naik은 V1–V3, 나머지는 V3–V4). 연구별로 **species**로 묶은 뒤 species 이름으로 합친다. 검정은 species와 genus(합친 species를 genus로 더한 것) 두 수준에서 한다.
 - CLR은 각 수준의 **전체 taxon**으로 계산하고, 검정은 core taxon만 한다.
 - Core: Lam을 뺀 3개 연구(Schneider·Naik·McCarthy) **모두에서** prevalence ≥ 10%이고 total ≥ 10인 taxon.
-- 주 분석(one-stage): 4개 연구 시료 전체로 `CLR ~ group + study + body_site + (1 | subject)`, BH.
+- 주 분석(one-stage): 3개 연구 시료 전체로 `CLR ~ group + study + body_site + (1 | subject)`, BH.
 - 민감도 분석(two-stage): Lam을 뺀 3개 연구별 효과를 `metafor` random-effects로 합친다. forest plot은 이 3개 연구와 통합값이다.
 - 견고성: 연구 하나씩 뺀 one-stage(leave-one-study-out).
 - 이전 결과: `result/old/four_study_combined/`(genus core4 17개 중 13개 FDR < 0.05).
@@ -48,11 +48,11 @@ library(ggplot2)
 
 project_root <- rprojroot::find_root(rprojroot::has_file("04_Analysis.Rproj"))
 source(file.path(project_root, "analysis", "Rscript", "plot_style.R"))
-out <- file.path(project_root, "result", "05_meta_analysis")
+out <- file.path(project_root, "result", "05_meta_analysis", "three_study_20261201")
 set.seed(42)
 
-studies_keep <- c("Schneider_2020", "Naik_2020", "Lam_2021", "McCarthy_2022")   # Hsu 제외 (2026-11-30)
-studies_forest <- setdiff(studies_keep, "Lam_2021")   # core 기준·two-stage·forest plot (2026-11-30 사용자 결정)
+studies_keep <- c("Schneider_2020", "Naik_2020", "McCarthy_2022")   # Lam/Hsu 제외 (2026-12-01)
+studies_forest <- studies_keep   # one-stage, core, two-stage, forest 모두 동일 3연구
 hs_case_groups <- "HSL"   # 주 비교: 병변 vs HC
 sampling_method_pattern <- "swab"   # 대소문자 무시. Hsu는 "skin swab"
 min_reads <- 1000
@@ -114,7 +114,9 @@ primary_meta <- sample_meta %>%
   dplyr::ungroup() %>%
   dplyr::mutate(model_group = factor(model_group, levels = c("HC", "HSL")),
                 study_id = factor(study_id, levels = studies_keep))
-stopifnot(!anyDuplicated(primary_meta$sample_uid))
+stopifnot(!anyDuplicated(primary_meta$sample_uid),
+          setequal(as.character(unique(primary_meta$study_id)), studies_keep),
+          !any(primary_meta$study_id %in% c("Lam_2021", "Hsu_2022")))
 
 primary_meta %>%
   dplyr::group_by(study_id) %>%
@@ -190,7 +192,7 @@ clr <- purrr::map(counts, function(m) {
 
 ## 5. 주 분석: one-stage mixed model
 
-`CLR ~ model_group + study_id + body_site_harmonized + (1 | subject_uid)`, 4개 연구 전체 시료. BH 검정군은 수준별 core taxon 전체다.
+`CLR ~ model_group + study_id + body_site_harmonized + (1 | subject_uid)`, 3개 연구 전체 시료. BH 검정군은 수준별 core taxon 전체다.
 
 ```{r mixed}
 fit_one_stage <- function(level, taxon, meta) {
@@ -323,7 +325,7 @@ plot_forest <- function(dd, base_size = 10, scale = 1) {
                    position = position_dodge(width = 0.6), linewidth = 0.3 * scale, alpha = 0.6) +
     geom_point(data = dd$studies, aes(x = effect_clr, y = label, colour = direction, shape = study_id,
                                       group = study_id),
-               position = position_dodge(width = 0.6), size = 1.3 * scale, alpha = 0.85) +
+               position = position_dodge(width = 0.6), size = 1.9 * scale, alpha = 0.85) +
     geom_errorbarh(data = dd$pooled, aes(xmin = pooled_effect - 1.96 * pooled_se,
                                          xmax = pooled_effect + 1.96 * pooled_se, y = label, colour = direction),
                    height = 0, linewidth = 0.7 * scale, show.legend = FALSE) +

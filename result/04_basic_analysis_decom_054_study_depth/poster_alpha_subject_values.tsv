@@ -1,0 +1,539 @@
+study_id	study_label	display_group	subject_uid	index	value
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N001	Observed	338
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N001	Shannon	3.01677131743009
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N002	Observed	177.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N002	Shannon	2.57046799025034
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N003	Observed	252.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N003	Shannon	2.61434571519344
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N004	Observed	263.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N004	Shannon	3.01762657662033
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N005	Observed	727.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N005	Shannon	5.07265600108551
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N006	Observed	84
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N006	Shannon	2.22290095925351
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N007	Observed	546
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N007	Shannon	3.93786375027085
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N008	Observed	341
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N008	Shannon	3.07906481233304
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N009	Observed	202.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N009	Shannon	2.04716053579357
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N010	Observed	161.5
+Schneider_2020	Schneider 2020	HC	Schneider_2020::N010	Shannon	2.98780210593744
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS001	Observed	177
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS001	Shannon	2.05075154052287
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS002	Observed	128
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS002	Shannon	3.30158843838495
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS003	Observed	161
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS003	Shannon	3.70202404650797
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS004	Observed	36
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS004	Shannon	1.18445294762495
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS005	Observed	181
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS005	Shannon	3.51523636900644
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS006	Observed	276
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS006	Shannon	3.99282765289944
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS007	Observed	184
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS007	Shannon	3.40122823275448
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS008	Observed	220.5
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS008	Shannon	3.49396302799668
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS009	Observed	274
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS009	Shannon	4.00262501014479
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS010	Observed	171.5
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS010	Shannon	3.91879457345137
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS011	Observed	155.5
+Schneider_2020	Schneider 2020	HSN	Schneider_2020::HS011	Shannon	3.59767811715341
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS001	Observed	92.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS001	Shannon	1.51696895127124
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS002	Observed	272.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS002	Shannon	4.02681046371746
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS003	Observed	130
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS003	Shannon	3.45679529585131
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS004	Observed	111.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS004	Shannon	2.24276226291033
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS005	Observed	202.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS005	Shannon	3.19731534128964
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS006	Observed	534
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS006	Shannon	4.54909434395508
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS007	Observed	138.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS007	Shannon	3.07446381472102
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS008	Observed	369
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS008	Shannon	3.98501246886803
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS009	Observed	215
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS009	Shannon	3.82940840793329
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS010	Observed	144.5
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS010	Shannon	3.52000029631166
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS011	Observed	276
+Schneider_2020	Schneider 2020	HSL	Schneider_2020::HS011	Shannon	3.85247135958404
+Naik_2020	Naik 2020	HC	Naik_2020::HV0001	Observed	57.25
+Naik_2020	Naik 2020	HC	Naik_2020::HV0001	Shannon	2.32305273424319
+Naik_2020	Naik 2020	HC	Naik_2020::HV0002	Observed	59
+Naik_2020	Naik 2020	HC	Naik_2020::HV0002	Shannon	2.53184947097336
+Naik_2020	Naik 2020	HC	Naik_2020::HV0003	Observed	56.25
+Naik_2020	Naik 2020	HC	Naik_2020::HV0003	Shannon	2.39867078089068
+Naik_2020	Naik 2020	HC	Naik_2020::HV0004	Observed	93
+Naik_2020	Naik 2020	HC	Naik_2020::HV0004	Shannon	2.579565958001
+Naik_2020	Naik 2020	HC	Naik_2020::HV0005	Observed	70.25
+Naik_2020	Naik 2020	HC	Naik_2020::HV0005	Shannon	1.61913795802146
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0004	Observed	58.3333333333333
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0004	Shannon	2.805079195794
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0005	Observed	163.5
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0005	Shannon	3.72913157586963
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0006	Observed	32.5
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0006	Shannon	1.4152316544314
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0007	Observed	160
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0007	Shannon	4.04001981202638
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0008	Observed	43
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0008	Shannon	2.09763714879614
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0009	Observed	114
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0009	Shannon	3.50795173566658
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0010	Observed	109.5
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0010	Shannon	3.50609407586145
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0011	Observed	66.5
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0011	Shannon	2.190116967074
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0012	Observed	109.5
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0012	Shannon	3.1502494735718
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0013	Observed	54
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0013	Shannon	2.83019299284685
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0014	Observed	107
+Naik_2020	Naik 2020	HSN	Naik_2020::HS0014	Shannon	3.46348585052329
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0003	Observed	37.25
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0003	Shannon	2.26626700775708
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0004	Observed	34
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0004	Shannon	2.46963714611005
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0005	Observed	127
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0005	Shannon	3.27521266796374
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0006	Observed	36.5
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0006	Shannon	1.6130719845563
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0007	Observed	133
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0007	Shannon	3.29110087927156
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0008	Observed	34
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0008	Shannon	1.559065911523
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0009	Observed	69.6666666666667
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0009	Shannon	2.5835860530352
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0010	Observed	45
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0010	Shannon	1.71139480132761
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0011	Observed	24
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0011	Shannon	1.50207493651416
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0012	Observed	69
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0012	Shannon	2.82997475958845
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0013	Observed	73.5
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0013	Shannon	3.3019048916292
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0014	Observed	52.6666666666667
+Naik_2020	Naik 2020	HSL	Naik_2020::HS0014	Shannon	2.13527886526617
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC01	Observed	130.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC01	Shannon	3.22212333193834
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC03	Observed	115.5
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC03	Shannon	2.176728936452
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC04	Observed	153.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC04	Shannon	2.78258985485972
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC05	Observed	101.5
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC05	Shannon	2.31141306582823
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC06	Observed	214
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC06	Shannon	3.47362779707259
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC07	Observed	61.3333333333333
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC07	Shannon	1.70151810438908
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC08	Observed	165.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC08	Shannon	3.71260977634052
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC09	Observed	211.25
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC09	Shannon	3.50147861981934
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC10	Observed	72.6666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC10	Shannon	1.72049876076747
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC11	Observed	142.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC11	Shannon	3.14125597231373
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC12	Observed	85.3333333333333
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC12	Shannon	2.65538850158362
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC13	Observed	147
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC13	Shannon	2.82335719456174
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC14	Observed	60
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC14	Shannon	2.32042243494952
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC15	Observed	102
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC15	Shannon	2.43655217291483
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC16	Observed	118.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC16	Shannon	2.22209441026895
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC17	Observed	141.666666666667
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC17	Shannon	2.9714640436872
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC18	Observed	106
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC18	Shannon	2.41150579476656
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC19	Observed	70
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC19	Shannon	2.68736848576382
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC20	Observed	52.5
+McCarthy_2022	McCarthy 2022	HC	McCarthy_2022::HC20	Shannon	2.0376158892753
+McCarthy_2022	McCarthy 2022	HSN	McCarthy_2022::HS12	Observed	94
+McCarthy_2022	McCarthy 2022	HSN	McCarthy_2022::HS12	Shannon	2.05779859136089
+McCarthy_2022	McCarthy 2022	HSN	McCarthy_2022::HS23	Observed	64
+McCarthy_2022	McCarthy 2022	HSN	McCarthy_2022::HS23	Shannon	3.26940644330758
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS01	Observed	82.5
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS01	Shannon	2.92958334493816
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS02	Observed	110
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS02	Shannon	2.98969736190794
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS03	Observed	45.6666666666667
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS03	Shannon	2.65661354226313
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS04	Observed	106.6
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS04	Shannon	3.03064368312015
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS05	Observed	99.5
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS05	Shannon	3.23296954133009
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS06	Observed	37.5
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS06	Shannon	1.80551196605938
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS07	Observed	72.3333333333333
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS07	Shannon	2.74627657814497
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS08	Observed	56
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS08	Shannon	1.89212143525822
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS09	Observed	96.75
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS09	Shannon	3.45530286598938
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS10	Observed	70
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS10	Shannon	2.76613845619779
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS11	Observed	71
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS11	Shannon	2.31318747650484
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS12	Observed	55
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS12	Shannon	2.13911475501772
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS13	Observed	107.666666666667
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS13	Shannon	2.13320720732237
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS16	Observed	139
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS16	Shannon	2.93343525578031
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS17	Observed	120
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS17	Shannon	4.25005230085231
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS18	Observed	66
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS18	Shannon	3.1849740887102
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS19	Observed	58
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS19	Shannon	2.35786871943738
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS20	Observed	64
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS20	Shannon	1.60214773054232
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS21	Observed	94
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS21	Shannon	4.20906813487513
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS22	Observed	92
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS22	Shannon	2.59922645437119
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS23	Observed	42.6666666666667
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS23	Shannon	2.78040927513773
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS24	Observed	106
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS24	Shannon	3.29555043924264
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS25	Observed	34
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS25	Shannon	2.43667323370101
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS26	Observed	51
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS26	Shannon	2.27851938705654
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS27	Observed	15
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS27	Shannon	0.288197024757662
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS28	Observed	75
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS28	Shannon	2.90605435729978
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS29	Observed	34.5
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS29	Shannon	1.5813734651296
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS30	Observed	68.5
+McCarthy_2022	McCarthy 2022	HSL	McCarthy_2022::HS30	Shannon	2.80049916679299
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC01	Observed	105
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC01	Shannon	2.52715982216753
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC02	Observed	277
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC02	Shannon	4.39221645811104
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC03	Observed	171
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC03	Shannon	4.05934617765365
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC04	Observed	376
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC04	Shannon	4.77293616294027
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC05	Observed	242
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC05	Shannon	4.20021554804048
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC06	Observed	60
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC06	Shannon	1.79521127499392
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC07	Observed	479
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC07	Shannon	5.10193598665203
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC08	Observed	319
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC08	Shannon	4.7469538653327
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC11	Observed	507
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC11	Shannon	4.85478526112739
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC12	Observed	284
+Hsu_2022	Hsu 2022	HC	Hsu_2022::NC12	Shannon	3.148145412634
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS01	Observed	151
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS01	Shannon	3.79181992743137
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS02	Observed	168
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS02	Shannon	3.89468306731668
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS04	Observed	137
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS04	Shannon	3.16058430894626
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS05	Observed	143
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS05	Shannon	3.82047443679927
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS06	Observed	300
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS06	Shannon	3.04462422543907
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS07	Observed	144
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS07	Shannon	3.59152216032392
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS08	Observed	414
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS08	Shannon	3.956972186543
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS09	Observed	671
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS09	Shannon	5.23212242147374
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS10	Observed	193
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS10	Shannon	3.79763779986349
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS11	Observed	436
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS11	Shannon	4.28175130544522
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS12	Observed	218
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS12	Shannon	3.64537417224889
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS13	Observed	395
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS13	Shannon	4.57757584418386
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS14	Observed	345
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS14	Shannon	3.82214755172739
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS19	Observed	277
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS19	Shannon	2.98285410457153
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS20	Observed	86
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS20	Shannon	3.25289970671403
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS21	Observed	147
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS21	Shannon	2.09639002867509
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS22	Observed	69
+Hsu_2022	Hsu 2022	HSL	Hsu_2022::HS22	Shannon	0.437277116511409
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N001	Observed	116.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N001	Shannon	2.635483744137
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N002	Observed	94
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N002	Shannon	4.07791708042124
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N003	Observed	115.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N003	Shannon	3.11988021992273
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N004	Observed	33
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N004	Shannon	0.785279396043522
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N005	Observed	169.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N005	Shannon	3.28548787667294
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N006	Observed	70
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N006	Shannon	1.11883953777537
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N007	Observed	39
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N007	Shannon	3.22581131411465
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N008	Observed	70
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N008	Shannon	0.358350651415768
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N009	Observed	49
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N009	Shannon	3.3097811094062
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N010	Observed	32
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HC	Schneider_2020::N010	Shannon	2.22542589981503
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS001	Observed	120
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS001	Shannon	1.28174087141226
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS002	Observed	193.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS002	Shannon	3.80190020627672
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS003	Observed	188
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS003	Shannon	3.80293593558577
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS004	Observed	86
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS004	Shannon	2.15325903976905
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS005	Observed	191
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS005	Shannon	3.95724140404587
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS006	Observed	107
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS006	Shannon	1.31426667966767
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS007	Observed	231.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS007	Shannon	3.85155717876316
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS008	Observed	126
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS008	Shannon	2.93865531708405
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS009	Observed	100
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS009	Shannon	0.633460692393913
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS010	Observed	156
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS010	Shannon	3.88878831296967
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS011	Observed	126
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSN	Schneider_2020::HS011	Shannon	4.10864087097777
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS001	Observed	128.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS001	Shannon	1.41131021962645
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS002	Observed	158
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS002	Shannon	2.83231773466014
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS003	Observed	142
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS003	Shannon	3.61500607732102
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS004	Observed	55
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS004	Shannon	2.36142536861722
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS005	Observed	176
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS005	Shannon	3.05138324127096
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS006	Observed	149
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS006	Shannon	4.20309533773079
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS007	Observed	270
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS007	Shannon	4.41780738385421
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS008	Observed	71.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS008	Shannon	2.69411415752907
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS009	Observed	130
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS009	Shannon	4.05105293318852
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS010	Observed	143
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS010	Shannon	3.55448549119708
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS011	Observed	90.5
+Schneider_2020_Glue	Schneider 2020 (glue biopsy)	HSL	Schneider_2020::HS011	Shannon	2.8386898059404
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC01	Observed	48
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC01	Shannon	1.81020941875634
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC02	Observed	63
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC02	Shannon	2.90464982464285
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC05	Observed	50
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC05	Shannon	2.10799439773754
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC06	Observed	50
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC06	Shannon	2.72549467235135
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC07	Observed	56
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC07	Shannon	1.36121543199252
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC08	Observed	63
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC08	Shannon	3.0155466292596
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC09	Observed	56
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC09	Shannon	2.13370402055387
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC10	Observed	70
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC10	Shannon	2.27053323557892
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC11	Observed	60
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC11	Shannon	1.66643030770453
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC12	Observed	42
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC12	Shannon	1.96459138866357
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC13	Observed	52
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC13	Shannon	2.53666914749922
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC14	Observed	60
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC14	Shannon	2.72975487488912
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC15	Observed	77
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC15	Shannon	3.37465008831863
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC16	Observed	43
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC16	Shannon	2.45129898790352
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC17	Observed	47
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC17	Shannon	1.53471329999289
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC18	Observed	50
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC18	Shannon	2.93715482520676
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC19	Observed	52
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC19	Shannon	2.28952489876874
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC20	Observed	34
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC20	Shannon	1.45136301589299
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC21	Observed	63
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC21	Shannon	3.33907208629343
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC22	Observed	51
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC22	Shannon	2.40056713006639
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC23	Observed	69
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC23	Shannon	2.60550895239789
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC24	Observed	62
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC24	Shannon	2.84773470023074
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC25	Observed	36
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC25	Shannon	2.20508422408648
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC26	Observed	22
+Ring_2017	Ring 2017 (biopsy)	HC	Ring_2017::HC26	Shannon	1.51055362842988
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS01	Observed	45
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS01	Shannon	2.75167272742125
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS02	Observed	55
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS02	Shannon	2.6055464458348
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS03	Observed	49
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS03	Shannon	2.55547129750308
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS04	Observed	54
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS04	Shannon	3.17367043446256
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS05	Observed	60
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS05	Shannon	3.37602515252131
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS06	Observed	44
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS06	Shannon	3.26388001365773
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS07	Observed	66
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS07	Shannon	3.68256181454836
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS08	Observed	45
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS08	Shannon	1.82687436757636
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS09	Observed	63
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS09	Shannon	3.02325027969897
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS10	Observed	61
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS10	Shannon	2.25801447629358
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS11	Observed	64
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS11	Shannon	3.49314625581064
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS12	Observed	35
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS12	Shannon	0.386643803408356
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS14	Observed	70
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS14	Shannon	3.2371228997271
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS15	Observed	45
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS15	Shannon	2.72063368725497
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS16	Observed	39
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS16	Shannon	2.8074508657241
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS17	Observed	57
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS17	Shannon	2.67271986801216
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS18	Observed	63
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS18	Shannon	3.27023086088326
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS19	Observed	58
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS19	Shannon	3.3927480480416
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS20	Observed	67
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS20	Shannon	3.29917813442656
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS21	Observed	52
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS21	Shannon	3.04859851538774
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS22	Observed	79
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS22	Shannon	2.69839509246462
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS24	Observed	76
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS24	Shannon	3.39920391307032
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS25	Observed	53
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS25	Shannon	3.00501127650444
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS26	Observed	49
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS26	Shannon	3.29869552660973
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS27	Observed	52
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS27	Shannon	2.98564105653463
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS28	Observed	38
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS28	Shannon	3.15508301468155
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS29	Observed	46
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS29	Shannon	3.30520315938363
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS30	Observed	75
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS30	Shannon	3.4829795158657
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS31	Observed	38
+Ring_2017	Ring 2017 (biopsy)	HSN	Ring_2017::HS31	Shannon	3.24725870670542
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS01	Observed	81
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS01	Shannon	3.49572967325221
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS02	Observed	42
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS02	Shannon	2.53699935900387
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS03	Observed	51
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS03	Shannon	1.9485981313887
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS04	Observed	70
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS04	Shannon	3.11404629020884
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS05	Observed	41
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS05	Shannon	0.616122119339645
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS06	Observed	80
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS06	Shannon	3.41437267909133
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS07	Observed	44
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS07	Shannon	2.96532537804722
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS08	Observed	56
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS08	Shannon	2.79370638566428
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS09	Observed	65
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS09	Shannon	2.64698127818994
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS10	Observed	42
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS10	Shannon	1.27186233338529
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS11	Observed	74
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS11	Shannon	3.24505665871383
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS12	Observed	56
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS12	Shannon	1.90340938407802
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS14	Observed	60
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS14	Shannon	2.72589853517418
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS15	Observed	76
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS15	Shannon	3.05032290437563
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS16	Observed	51
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS16	Shannon	2.38970526486236
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS17	Observed	171
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS17	Shannon	3.2618418288142
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS18	Observed	57
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS18	Shannon	1.71219222345358
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS19	Observed	106
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS19	Shannon	3.02006800263643
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS20	Observed	71
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS20	Shannon	3.37340815377861
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS21	Observed	55
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS21	Shannon	2.38526960536944
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS22	Observed	95
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS22	Shannon	2.58912374555552
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS23	Observed	98
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS23	Shannon	3.26858309220368
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS24	Observed	89
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS24	Shannon	3.11583261643821
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS25	Observed	52
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS25	Shannon	1.52043601455165
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS26	Observed	47
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS26	Shannon	2.5100373725417
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS27	Observed	62
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS27	Shannon	3.05254579844568
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS28	Observed	48
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS28	Shannon	1.01654547278446
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS29	Observed	74
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS29	Shannon	3.74432277330014
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS30	Observed	98
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS30	Shannon	3.41141776571583
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS31	Observed	76
+Ring_2017	Ring 2017 (biopsy)	HSL	Ring_2017::HS31	Shannon	2.77951970392147
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC1	Observed	88
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC1	Shannon	3.56602449674826
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC10	Observed	8
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC10	Shannon	1.43844411013512
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC2	Observed	39
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC2	Shannon	2.15588586752661
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC3	Observed	29
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC3	Shannon	2.45304931583244
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC4	Observed	35
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC4	Shannon	2.86383897956791
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC5	Observed	35
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC5	Shannon	2.63001297289757
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC6	Observed	49
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC6	Shannon	3.29879322725177
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC9	Observed	5
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HC	GueninMace_2020::HC9	Shannon	0.9364624527509
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS1	Observed	46
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS1	Shannon	2.7795320170598
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS2	Observed	45
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS2	Shannon	2.93282133977279
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS4	Observed	30
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS4	Shannon	1.90781176743307
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS5	Observed	5
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS5	Shannon	0.896169387193527
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS6	Observed	6
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS6	Shannon	1.07476285815149
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS8	Observed	12
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSN	GueninMace_2020::HS8	Shannon	0.969143732118518
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS1	Observed	41
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS1	Shannon	2.42000684596506
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS2	Observed	31
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS2	Shannon	2.53441544962199
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS3	Observed	19
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS3	Shannon	1.94872590141089
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS4	Observed	6
+GueninMace_2020	Guenin-Macé 2020 (biopsy)	HSL	GueninMace_2020::HS4	Shannon	0.541323932935339

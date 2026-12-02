@@ -1,0 +1,18 @@
+study_id	display_group	samples	subjects	min_reads	alpha_depth	preprocessing
+Hsu_2022	HC	10	10	48786	30000	original 04 pre-decontam
+Hsu_2022	HSL	33	19	35835	30000	original 04 pre-decontam
+Lam_2021	HC	7	7	5754	4000	original 04 pre-decontam
+Lam_2021	HSL	6	6	4226	4000	original 04 pre-decontam
+Lam_2021	HSN	3	3	8413	4000	original 04 pre-decontam
+McCarthy_2022	HC	55	19	19739	8000	original 04 pre-decontam
+McCarthy_2022	HSL	73	28	8705	8000	original 04 pre-decontam
+McCarthy_2022	HSN	2	2	49033	8000	original 04 pre-decontam
+Naik_2020	HC	20	5	8627	5000	original 04 pre-decontam
+Naik_2020	HSL	27	12	5253	5000	original 04 pre-decontam
+Naik_2020	HSN	21	11	7378	5000	original 04 pre-decontam
+Ring_2017	HC	24	24	10273	6000	decontam prevalence 0.5
+Ring_2017	HSL	30	30	6939	6000	decontam prevalence 0.5
+Ring_2017	HSN	29	29	6525	6000	decontam prevalence 0.5
+Schneider_2020	HC	20	10	58188	30000	original 04 pre-decontam
+Schneider_2020	HSL	22	11	48402	30000	original 04 pre-decontam
+Schneider_2020	HSN	20	11	37828	30000	original 04 pre-decontam
